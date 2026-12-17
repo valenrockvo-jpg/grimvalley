@@ -5,7 +5,7 @@ package main
 
 import (
 	"crypto/sha256"
-	_ "embed"
+	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -27,6 +27,11 @@ var juegoIncluido []byte
 //go:embed juego/version.json
 var versionIncluida []byte
 
+// Portada: la pantalla de entrada que se ve mientras carga el juego.
+//
+//go:embed portada
+var portadaFS embed.FS
+
 // Se fija al compilar: -ldflags "-X main.urlActualizacion=https://.../version.json"
 var urlActualizacion = ""
 
@@ -45,7 +50,7 @@ type infoVersion struct {
 }
 
 // Versión del lanzador (.exe). Sube cuando cambia el código en Go.
-const versionApp = 2
+const versionApp = 3
 
 var (
 	dirDatos  string
@@ -92,6 +97,20 @@ func juegoValido(h []byte) bool {
 
 func rutas() http.Handler {
 	m := http.NewServeMux()
+	m.HandleFunc("/portada", func(w http.ResponseWriter, r *http.Request) {
+		b, _ := portadaFS.ReadFile("portada/index.html")
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(b)
+	})
+	m.Handle("/portada/", http.FileServer(http.FS(portadaFS)))
+	m.HandleFunc("/__version", func(w http.ResponseWriter, r *http.Request) {
+		mu.RLock()
+		v := actual
+		mu.RUnlock()
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]interface{}{"version": v.Version, "build": v.Build, "app": versionApp})
+	})
 	m.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" && r.URL.Path != "/index.html" {
 			http.NotFound(w, r)

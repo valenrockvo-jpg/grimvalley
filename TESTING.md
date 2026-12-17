@@ -63,3 +63,8 @@ node tAudit.js http://127.0.0.1:8765/grimvalley-pc.html 60
 node tAnim.js http://127.0.0.1:8765/grimvalley-pc.html /tmp
 node tTiras.js http://127.0.0.1:8765/grimvalley-pc.html /tmp/tiras.png
 ```
+
+### Build 5 (17 dic 2026)
+- `tPortada` con el servidor Linux en 47317: la portada muestra la versión, pasa al juego (`GV_VERSION` cargado) y no da errores.
+- `tGuardado` por http: 10 de 10 bien. `tMecanicas`: OK, sin errores.
+- `GOOS=windows go vet`: OK. No probado en Windows real: el ícono, la portada dentro de WebView2 y la actualización de la app 2 a la 3.

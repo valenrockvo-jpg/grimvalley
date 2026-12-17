@@ -30,7 +30,7 @@ func main() {
 		DataPath:  filepath.Join(dirDatos, "navegador"),
 		AutoFocus: true,
 		WindowOptions: webview2.WindowOptions{
-			Title: "Grimvalley", Width: 1280, Height: 800, Center: true,
+			Title: "Grimvalley", Width: 1280, Height: 800, Center: true, IconId: 1,
 		},
 	})
 	if w == nil {
@@ -40,7 +40,7 @@ func main() {
 	defer w.Destroy()
 	w.SetTitle("Grimvalley " + actual.Version)
 	w.Init(scriptRespaldo)
-	w.Navigate("http://127.0.0.1:" + puerto + "/")
+	w.Navigate("http://127.0.0.1:" + puerto + "/portada")
 	go buscarActualizacion(func(t string) {
 		msg, _ := json.Marshal(t)
 		w.Dispatch(func() { w.Eval("window.__gvAvisoApp&&window.__gvAvisoApp(" + string(msg) + ")") })

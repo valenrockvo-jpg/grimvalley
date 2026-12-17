@@ -9,6 +9,10 @@ B="$1"; V="$2"; [ -n "$B" ] && [ -n "$V" ] || { echo "uso: $0 <build> <version>"
 RAW=https://raw.githubusercontent.com/valenrockvo-jpg/grimvalley/main
 mkdir -p publicado descargas
 cp grimvalley-pc.html publicado/grimvalley.html
+# el juego que viaja dentro del .exe es siempre el último (sirve la primera vez, aunque no haya internet)
+chmod u+w app-windows/juego/grimvalley.html 2>/dev/null || true
+cp grimvalley-pc.html app-windows/juego/grimvalley.html
+printf '{"build":%s,"version":"%s"}\n' "$B" "$V" > app-windows/juego/version.json
 (cd app-windows && GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w -X main.urlActualizacion=$RAW/publicado/version.json" -o ../descargas/Grimvalley.exe .)
 APP=$(grep -o 'const versionApp = [0-9]*' app-windows/main.go | grep -o '[0-9]*$')
 H=$(sha256sum publicado/grimvalley.html | cut -d' ' -f1)

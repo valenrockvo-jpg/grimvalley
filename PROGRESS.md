@@ -74,3 +74,6 @@
    - Para cambiar el motor: editar `arte/gvanim.js` y correr `python3 tools/insertar_anim.py`.
 2. Seguir con los P0 en el orden de la lista. Lo siguiente es una prueba automática de enemigos atascados y otra de partidas dañadas.
 3. Antes de publicar, correr siempre: `tGuardado` (0 fallas), `tMecanicas` (todo OK), `tVentanas`, `tOrden`, `tArte` y `tAudit`.
+
+### 17 dic · build 5
+Portada de la app, ícono y datos del .exe. Pendiente P0: firma del .exe (B-20) y decidir dónde se distribuye (recomendado: itch.io para la beta, Steam para marzo).

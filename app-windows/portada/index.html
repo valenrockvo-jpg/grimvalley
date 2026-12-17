@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Grimvalley</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0910;color:#e8dfcc;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;overflow:hidden;user-select:none}
+#fondo{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 70%,#2a2140 0%,#15101f 45%,#07050a 100%)}
+#estrellas{position:fixed;inset:0}
+.esc{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2vw}
+.esc img{image-rendering:pixelated;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#castillo{height:42vh}#rey{height:24vh}#ojo{height:20vh;margin-bottom:10vh;animation:flota 4s ease-in-out infinite}
+#gob{height:7vh}#zorro{height:7vh}#bat{height:6vh;position:fixed;left:18%;top:36%;animation:vuela 7s ease-in-out infinite}
+#suelo{position:fixed;left:0;right:0;bottom:0;height:17%;background:linear-gradient(#1b2418,#0b0f0a)}
+h1{position:fixed;top:11%;left:0;right:0;margin:0;text-align:center;font-size:clamp(40px,8vw,110px);letter-spacing:.12em;font-weight:normal;color:#f0d898;text-shadow:0 0 18px rgba(232,184,74,.45),0 4px 0 #3a2410}
+#emb{position:fixed;top:1.5%;left:50%;transform:translateX(-50%);height:8.5vh;image-rendering:pixelated;opacity:.9}
+#sub{position:fixed;top:calc(11% + clamp(48px,9vw,124px));left:0;right:0;text-align:center;font-size:clamp(13px,1.6vw,20px);color:#b9a988;letter-spacing:.3em;text-transform:uppercase}
+#abajo{position:fixed;left:0;right:0;bottom:4%;text-align:center;font-family:system-ui,"Segoe UI",sans-serif}
+#barra{width:min(420px,70vw);height:8px;margin:0 auto 10px;background:#1b1622;border:1px solid #5a4630;border-radius:5px;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d3b,#f0d898);transition:width .3s}
+#msg{font-size:14px;color:#cfc3a6;min-height:20px}
+#ver{position:fixed;right:12px;bottom:8px;font:12px system-ui,sans-serif;color:#7d7262}
+#beta{position:fixed;left:12px;bottom:8px;font:12px system-ui,sans-serif;color:#7d7262}
+@keyframes flota{50%{transform:translateY(-12px)}}
+@keyframes vuela{0%{transform:translate(0,0)}25%{transform:translate(22vw,-4vh)}50%{transform:translate(48vw,2vh) scaleX(-1)}75%{transform:translate(20vw,5vh) scaleX(-1)}100%{transform:translate(0,0)}}
+#todo{opacity:0;transition:opacity .6s}#todo.on{opacity:1}#todo.fin{opacity:0}
+</style></head><body>
+<div id="todo">
+<div id="fondo"></div><canvas id="estrellas"></canvas><div id="suelo"></div>
+<img id="emb" src="/portada/emblema.png" alt="">
+<h1>GRIMVALLEY</h1><div id="sub">Fantasía oscura · sandbox</div>
+<img id="bat" src="/portada/bat.png" alt="">
+<div class="esc"><img id="zorro" src="/portada/fox.png" alt=""><img id="rey" src="/portada/rey.png" alt=""><img id="castillo" src="/portada/castillo.png" alt=""><img id="ojo" src="/portada/ojo.png" alt=""><img id="gob" src="/portada/goblin.png" alt=""></div>
+<div id="abajo"><div id="barra"><i></i></div><div id="msg">Cargando el valle…</div></div>
+<div id="beta">Beta pública · puede tener errores</div><div id="ver"></div>
+</div>
+<script>
+(function(){
+var todo=document.getElementById('todo'),bar=document.querySelector('#barra i'),msg=document.getElementById('msg'),listo=false,fuera=false,t0=Date.now();
+requestAnimationFrame(function(){todo.classList.add('on')});
+/* estrellas que titilan */
+var c=document.getElementById('estrellas'),g=c.getContext('2d'),S=[];function tam(){c.width=innerWidth;c.height=innerHeight}tam();addEventListener('resize',tam);
+for(var i=0;i<90;i++)S.push({x:Math.random(),y:Math.random()*.6,p:Math.random()*6,s:Math.random()<.15?2:1});
+(function f(){if(fuera)return;g.clearRect(0,0,c.width,c.height);var t=Date.now()/1000;S.forEach(function(e){g.globalAlpha=.25+.55*(.5+.5*Math.sin(t*1.3+e.p));g.fillStyle='#e8e0ff';g.fillRect(e.x*c.width,e.y*c.height,e.s,e.s)});requestAnimationFrame(f)})();
+fetch('/__version').then(function(r){return r.json()}).then(function(v){document.getElementById('ver').textContent='Versión '+v.version+' · build '+v.build}).catch(function(){});
+/* precarga el juego (queda en memoria del navegador) mientras se ve la portada */
+var p=0,tm=setInterval(function(){if(p<85){p+=7;bar.style.width=p+'%'}},120);
+fetch('/',{cache:'no-store'}).then(function(r){return r.text()}).then(function(){listo=true}).catch(function(){listo=true});
+var espera=window.__gvRestaurado?4500:2200;if(window.__gvRestaurado)msg.textContent='Se recuperaron tus partidas desde la copia de respaldo.';
+function entrar(){if(fuera)return;fuera=true;clearInterval(tm);bar.style.width='100%';todo.classList.add('fin');setTimeout(function(){location.replace('/')},450)}
+var chk=setInterval(function(){if(listo&&Date.now()-t0>espera){clearInterval(chk);if(!window.__gvRestaurado)msg.textContent='Entrando…';entrar()}},100);
+addEventListener('keydown',function(){if(listo)entrar()});addEventListener('mousedown',function(){if(listo)entrar()});
+})();
+</script></body></html>
