@@ -66,6 +66,6 @@
 - [ ] Steam.
 
 ## Seguir desde aquí
-1. Commit y push de todo lo de arriba: build 3 (`2.0.0-beta6-navidad1`).
+1. ✅ Publicado: build 3 (`2.0.0-beta6-navidad1`), commit c745d77.
 2. Seguir con los P0 en el orden de la lista. Lo siguiente es una prueba automática de enemigos atascados y otra de partidas dañadas.
 3. Antes de publicar, correr siempre: `tGuardado` (0 fallas), `tMecanicas` (todo OK), `tVentanas`, `tOrden`, `tArte` y `tAudit`.
