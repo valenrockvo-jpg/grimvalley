@@ -9,6 +9,20 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 17 de diciembre (build 7, `2.0.0-beta6-navidad5`: mazmorras con arte nuevo)
+
+| Prueba | Resultado |
+|---|---|
+| `tGuardado.js <http> 10` | **0 fallas de 10** |
+| `tMecanicas.js` | Todo OK; 0 errores de juego y de página |
+| `tOrden.js` | 120 cuadros, 6 por cuadro, 0 errores |
+| `tArte.js` | 597 cargadas, 0 errores |
+| `tAnim.js` | 654 claves; ~60 FPS pueblo, ~62 mazmorra (software); 0 errores |
+| `tAudit.js` | 0 errores de juego y de página |
+| Capturas | `docs/capturas/mazmorra_arte_nuevo.png`, `cueva_piedra.png`, `cueva_abismo.png` |
+
+**No probado:** Windows real; todos los temas de cueva uno por uno (se vieron piedra, abismo y la mazmorra de 20 pisos).
+
 ## Resultados del 17 de diciembre (build 6, `2.0.0-beta6-navidad4`: arte viejo reemplazado)
 
 | Prueba | Resultado |

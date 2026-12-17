@@ -66,4 +66,33 @@
   /* saqueadores: el bandido nuevo, con su barra de vida */
   if(typeof drawRaider==='function'){var oRa=drawRaider;drawRaider=function(g,r,t){if(!persona(g,'enemigo/bandit',r.x,r.y,r.mv,r.ph,t))return oRa.apply(this,arguments);
     var x=Math.round(r.x),y=Math.round(r.y);R(g,x-5,y-22,10,3,'rgba(11,9,16,.8)');R(g,x-4,y-21,Math.round(8*r.hp/r.mhp),1,'#ff4a3a')}}
+  /* MAZMORRA: piso de losas, muros de piedra, antorchas, vetas, cofres y escalera (hojas 3, 4 y 5).
+     Cada tema (piedra, fuego, hielo, cripta...) tiñe las mismas texturas con su color. Si falta una imagen, vuelve al dibujo viejo. */
+  var MZP={};
+  function mzLuz(c,f){var n=parseInt(c.slice(1),16),r=Math.min(255,(n>>16)*f),g2=Math.min(255,(n>>8&255)*f),b=Math.min(255,(n&255)*f);return 'rgb('+Math.round(r)+','+Math.round(g2)+','+Math.round(b)+')'}
+  function mzPat(g,k,tint,al,dark){var key=k+'|'+tint+'|'+al+'|'+dark,c=MZP[key];
+    if(!c){if(typeof GVART==='undefined'||GVART.bypass)return null;var e=GVART.get(k),im=GVART.img(k);if(!e||!im||!im.complete||!im.naturalWidth)return null;
+      c=document.createElement('canvas');c.width=e.fw;c.height=e.fh;var x=c.getContext('2d');x.drawImage(im,0,0);
+      x.globalCompositeOperation='color';x.globalAlpha=al;x.fillStyle=tint;x.fillRect(0,0,c.width,c.height);
+      x.globalCompositeOperation='multiply';x.globalAlpha=1;x.fillStyle=dark;x.fillRect(0,0,c.width,c.height);MZP[key]=c}
+    if(c.__g!==g){c.__g=g;c.__p=g.createPattern(c,'repeat')}return c.__p}
+  function mzSpr(g,k,x,y,fl){var a=GVART.get(k),im=a&&GVART.img(k);if(!im||!im.complete||!im.naturalWidth)return false;var s=a.sc||1,w=a.fw/s,h=a.fh/s;
+    if(fl){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(im,-a.ox/s,y-a.oy/s,w,h);g.restore()}else g.drawImage(im,x-a.ox/s,y-a.oy/s,w,h);return true}
+  window.GVMZ={
+    piso:function(g,X,Y,T0,x,y){var p=mzPat(g,'suelo/roca',T0.fa,.6,mzLuz(T0.wt,1.55));if(!p)return false;g.fillStyle=p;g.fillRect(X,Y,16,16);return true},
+    muro:function(g,X,Y,T0,abierto,x,y,t){var p=mzPat(g,'suelo/muro',abierto?T0.wt:T0.w,.7,abierto?mzLuz(T0.wt,2.1):'#3c3c3c');if(!p)return false;g.fillStyle=p;g.fillRect(X,Y,16,16);
+      if(abierto){g.fillStyle='rgba(255,255,255,.10)';g.fillRect(X,Y,16,1);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(X,Y+12,16,4);g.fillStyle='#05030a';g.fillRect(X,Y+15,16,1);
+        if((x*7+y*3)%9===0&&mzSpr(g,'mz/antorcha',X+8,Y+14)){var f=.5+.25*Math.sin(t*9+x)+.15*Math.sin(t*23+y);g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,150,60,'+(.18*f).toFixed(3)+')';g.beginPath();g.arc(X+8,Y+3,9,0,6.283);g.fill();g.globalCompositeOperation='source-over'}}
+      else{g.fillStyle='rgba(5,3,10,.45)';g.fillRect(X,Y,16,16)}return true},
+    liquido:function(g,X,Y,tv,x,y,t){var lava=tv===2,p=mzPat(g,'suelo/agua',lava?'#d84a10':'#1e3a56',lava?1:.5,lava?'#ffb070':'#7a8a9a');if(!p)return false;
+      var dx=lava?Math.round(Math.sin(t*.6)*2):Math.round(Math.sin(t*.9)*3),dy=lava?Math.round(t*1.5)%48:Math.round(Math.cos(t*.7)*2);
+      g.save();g.beginPath();g.rect(X,Y,16,16);g.clip();g.translate(dx,dy);g.fillStyle=p;g.fillRect(X-dx,Y-dy,16,16);g.restore();
+      if(lava){g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,120,40,'+(.10+.06*Math.sin(t*3+x+y)).toFixed(3)+')';g.fillRect(X,Y,16,16);g.globalCompositeOperation='source-over'}
+      return true},
+    veta:function(g,X,Y,k,x,y,t){if(!mzSpr(g,'mz/veta_'+k,X+8,Y+12,(x+y)%2))return false;if(Math.sin(t*3+x*1.7+y)>.75){g.fillStyle='#fff';g.fillRect(X+6,Y+6,1,1);g.fillRect(X+10,Y+8,1,1)}return true},
+    cofre:function(g,k,t){var ok=mzSpr(g,'mz/cofre'+(k.big?'_g':'')+(k.open?'_ab':''),k.x,k.y+2);if(ok&&k.big&&!k.open&&Math.sin(t*4)>.5){g.fillStyle='#fff';g.fillRect(k.x+4,k.y-12,1,1)}return ok},
+    escalera:function(g,sd,t,T0){if(!mzSpr(g,'mz/escalera',sd.x,sd.y+8))return false;if(Math.sin(t*3)>0){g.fillStyle=T0.ac;g.fillRect(sd.x-1,sd.y-16,2,2)}return true}};
+  /* decoración de cueva con arte de las hojas: rocas, cristales y setas */
+  if(typeof DECOD!=='undefined')[['rock','flora/r'],['crystal','flora/cr'],['shroom','flora/mu']].forEach(function(m){var o=DECOD[m[0]];if(!o)return;
+    DECOD[m[0]]=function(g,x,y,t){if(!mzSpr(g,m[1],x,y+1,(x+y)%2))return o.apply(this,arguments)}});
 })();

@@ -57,7 +57,8 @@
 - [ ] **Arte que falta para animar bien:** hojas de fotogramas reales. La lista por prioridad está en ANIMATIONS.md.
 - [ ] **Usuario:** revisar las asignaciones «elegidas por parecido» de ANIMATIONS.md (por ejemplo, el trol del musgo usa el gólem de musgo).
 - [x] ~~Hacer reemplazables el P1, aldeanos, Errante, íconos, suelos~~: hecho en build 6 (`arte/gvnuevo.js`).
-- [ ] **Piso y paredes de la mazmorra `mzx`**, cofres y efectos con el arte nuevo (B-21, B-22).
+- [x] ~~Piso y paredes de mazmorras y cuevas, cofres, vetas~~: build 7 (`GVMZ` en `arte/gvnuevo.js`).
+- [ ] Efectos, telarañas, veneno y vetas de mundos abiertos con arte nuevo (B-22).
 - [ ] **Usuario:** si quiere diseños únicos en vez de variantes, generar hojas nuevas (esqueletos, ratas, arañas, pisos de mazmorra) y pasar la clave de `VARIANTES` a `CRIATURAS`.
 - [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
 - [ ] Textos cortados a 390 px en `dex` («Monstruos 0/73») y `vils` (botón Ficha). Es la versión de celular.
@@ -83,3 +84,6 @@ Decisión del usuario (17 dic): la beta se distribuye solo como .exe (no itch.io
 
 ### 17 dic · build 6
 Pedido del usuario: borrar todos los diseños viejos y crear los faltantes inspirándose en las hojas nuevas. Hecho con variantes (ver CHANGELOG y ASSET_MANIFEST). El motor de arte nuevo está en `arte/gvnuevo.js` (lo inserta `tools/insertar_anim.py`). Falta: mazmorra `mzx`, cofres, efectos (B-21, B-22).
+
+### 17 dic · build 7
+Mazmorras y cuevas con arte nuevo (`window.GVMZ` en `arte/gvnuevo.js`, ganchos en `dunDraw` de las cuevas). Sprites `mz/*` y textura `suelo/muro` en `tools/construir_arte.py` (lista `MZ`).

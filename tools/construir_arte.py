@@ -325,13 +325,21 @@ def textura(ref, caja=None, lado=64, agua=False):
     return Image.fromarray(np.clip(t, 0, 255).astype(np.uint8))
 SUELOS = [('suelo/pasto', '5/2_0', (.10, .30, .46, .66), False, None), ('suelo/agua', '5/2_1', None, True, 48),
           ('suelo/piedra', '5/3_4', (.08, .08, .92, .92), False, 48),
-          ('suelo/tablas', '4/7_2', (.06, .06, .94, .94), False, 32), ('suelo/roca', '4/7_0:der', (.06, .06, .94, .94), False, 48)]
+          ('suelo/tablas', '4/7_2', (.06, .06, .94, .94), False, 32), ('suelo/roca', '4/7_0:der', (.06, .06, .94, .94), False, 48),
+          ('suelo/muro', '4/7_1', (.08, .08, .92, .92), False, 32)]
 
 # FLORA del mapa (se pinta en el suelo a 1 píxel por píxel del mundo): clave, recorte, color (None = igual), alto
 FLORA = [('d', '5/0_5', '#6a5a4a', 26), ('g', '5/4_4', '#6a6a70', 14), ('r', '4/5_1', None, 10), ('p', '5/0_3', '#4a8a3a', 24),
          ('c', '5/1_5', '#3a7a3a', 16), ('b', '4/5_1', '#e0d8c0', 8), ('sr', '4/5_1', '#a05a3a', 10), ('ir', '4/5_1', '#9ac0e0', 10),
          ('w', '5/0_5', None, 26), ('rd', '5/1_5', None, 16), ('mu', '5/1_3', None, 12), ('fl', '5/1_2', None, 12), ('bu', '5/1_1', None, 12),
          ('ss', '5/4_4', None, 18), ('at', '5/0_2', None, 26), ('at2', '5/0_3', None, 26), ('cr', '5/1_4', None, 14), ('ob', '4/1_4', None, 10)]
+
+# MAZMORRA (cuevas y mazmorras de 20 pisos): escalera, cofres, antorcha de pared y vetas de mineral. Clave, recorte, alto en el mundo
+MZ = [('mz/escalera', '5/5_5', 20), ('mz/cofre', '3/7_0', 11), ('mz/cofre_ab', '3/7_1', 11), ('mz/cofre_g', '3/7_2', 15), ('mz/cofre_g_ab', '3/7_3', 15),
+      ('mz/antorcha', '4/7_3', 13)] + [('mz/veta_' + k, ref, 7) for k, ref in (
+      ('stone', '4/1_0'), ('iron', '4/1_1'), ('m_cobre', '4/1_1'), ('gold', '4/1_2'), ('m_oro', '4/1_2'), ('m_cristal', '4/1_7'),
+      ('m_gema', '4/0_1'), ('m_obsid', '4/1_4'), ('m_mith', '4/1_6'), ('m_plata', '4/1_3'), ('m_plat', '4/1_3'), ('m_esme', '4/0_3'),
+      ('m_amat', '4/0_5'), ('m_topa', '4/0_4'), ('m_zafi', '4/0_2'), ('m_diam', '4/0_6'))]
 
 ARBOLES = [('arbol/0', 5, '0_0'), ('arbol/1', 5, '0_4'), ('arbol/2', 5, '0_1')]
 
@@ -574,6 +582,10 @@ def main():
         if col: src = recolor(src, col, .35)
         W = max(2, round(src.width * alto / src.height)); im = reducir(src, W, alto)
         arte['flora/' + k] = {'file': guardar(im, 'flora/' + k), 'fw': im.width, 'fh': im.height, 'ox': im.width // 2, 'oy': im.height - 1, 'sc': 1, 'fam': 'flora', 'variante': ref}
+    for k, ref, alto in MZ:  # a 2 píxeles por píxel del mundo: se ven nítidos con el zoom de la mazmorra
+        h, c = ref.split('/', 1); src = cargar(int(h), c); src = src.crop(src.getbbox())
+        H = alto * 2; W = max(2, round(src.width * H / src.height)); im = reducir(src, W, H)
+        arte[k] = {'file': guardar(im, k), 'fw': im.width, 'fh': im.height, 'ox': im.width // 2, 'oy': im.height - 1, 'sc': 2, 'fam': 'mazmorra', 'variante': ref}
     for clave, h, c in ARBOLES:
         src = cargar(h, c); sc = SC_CRI; H = 30 * sc; W = round(src.width * H / src.height)
         im = reducir(src, W, H)

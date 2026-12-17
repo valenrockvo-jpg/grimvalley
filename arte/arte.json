@@ -23994,6 +23994,16 @@
   "fam": "suelo",
   "variante": "4/7_0:der"
  },
+ "suelo/muro": {
+  "file": "sprites/suelo/muro.png",
+  "fw": 32,
+  "fh": 32,
+  "ox": 0,
+  "oy": 0,
+  "sc": 1,
+  "fam": "suelo",
+  "variante": "4/7_1"
+ },
  "flora/d": {
   "file": "sprites/flora/d.png",
   "fw": 22,
@@ -24173,6 +24183,226 @@
   "sc": 1,
   "fam": "flora",
   "variante": "4/1_4"
+ },
+ "mz/escalera": {
+  "file": "sprites/mz/escalera.png",
+  "fw": 44,
+  "fh": 40,
+  "ox": 22,
+  "oy": 39,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "5/5_5"
+ },
+ "mz/cofre": {
+  "file": "sprites/mz/cofre.png",
+  "fw": 25,
+  "fh": 22,
+  "ox": 12,
+  "oy": 21,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "3/7_0"
+ },
+ "mz/cofre_ab": {
+  "file": "sprites/mz/cofre_ab.png",
+  "fw": 23,
+  "fh": 22,
+  "ox": 11,
+  "oy": 21,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "3/7_1"
+ },
+ "mz/cofre_g": {
+  "file": "sprites/mz/cofre_g.png",
+  "fw": 31,
+  "fh": 30,
+  "ox": 15,
+  "oy": 29,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "3/7_2"
+ },
+ "mz/cofre_g_ab": {
+  "file": "sprites/mz/cofre_g_ab.png",
+  "fw": 31,
+  "fh": 30,
+  "ox": 15,
+  "oy": 29,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "3/7_3"
+ },
+ "mz/antorcha": {
+  "file": "sprites/mz/antorcha.png",
+  "fw": 9,
+  "fh": 26,
+  "ox": 4,
+  "oy": 25,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/7_3"
+ },
+ "mz/veta_stone": {
+  "file": "sprites/mz/veta_stone.png",
+  "fw": 17,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_0"
+ },
+ "mz/veta_iron": {
+  "file": "sprites/mz/veta_iron.png",
+  "fw": 17,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_1"
+ },
+ "mz/veta_m_cobre": {
+  "file": "sprites/mz/veta_m_cobre.png",
+  "fw": 17,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_1"
+ },
+ "mz/veta_gold": {
+  "file": "sprites/mz/veta_gold.png",
+  "fw": 17,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_2"
+ },
+ "mz/veta_m_oro": {
+  "file": "sprites/mz/veta_m_oro.png",
+  "fw": 17,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_2"
+ },
+ "mz/veta_m_cristal": {
+  "file": "sprites/mz/veta_m_cristal.png",
+  "fw": 15,
+  "fh": 14,
+  "ox": 7,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_7"
+ },
+ "mz/veta_m_gema": {
+  "file": "sprites/mz/veta_m_gema.png",
+  "fw": 14,
+  "fh": 14,
+  "ox": 7,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_1"
+ },
+ "mz/veta_m_obsid": {
+  "file": "sprites/mz/veta_m_obsid.png",
+  "fw": 15,
+  "fh": 14,
+  "ox": 7,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_4"
+ },
+ "mz/veta_m_mith": {
+  "file": "sprites/mz/veta_m_mith.png",
+  "fw": 13,
+  "fh": 14,
+  "ox": 6,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_6"
+ },
+ "mz/veta_m_plata": {
+  "file": "sprites/mz/veta_m_plata.png",
+  "fw": 16,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_3"
+ },
+ "mz/veta_m_plat": {
+  "file": "sprites/mz/veta_m_plat.png",
+  "fw": 16,
+  "fh": 14,
+  "ox": 8,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/1_3"
+ },
+ "mz/veta_m_esme": {
+  "file": "sprites/mz/veta_m_esme.png",
+  "fw": 15,
+  "fh": 14,
+  "ox": 7,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_3"
+ },
+ "mz/veta_m_amat": {
+  "file": "sprites/mz/veta_m_amat.png",
+  "fw": 15,
+  "fh": 14,
+  "ox": 7,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_5"
+ },
+ "mz/veta_m_topa": {
+  "file": "sprites/mz/veta_m_topa.png",
+  "fw": 13,
+  "fh": 14,
+  "ox": 6,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_4"
+ },
+ "mz/veta_m_zafi": {
+  "file": "sprites/mz/veta_m_zafi.png",
+  "fw": 13,
+  "fh": 14,
+  "ox": 6,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_2"
+ },
+ "mz/veta_m_diam": {
+  "file": "sprites/mz/veta_m_diam.png",
+  "fw": 18,
+  "fh": 14,
+  "ox": 9,
+  "oy": 13,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/0_6"
  },
  "arbol/0": {
   "file": "sprites/arbol/0.png",

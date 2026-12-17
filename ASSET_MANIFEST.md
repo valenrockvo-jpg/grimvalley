@@ -449,6 +449,7 @@ Todo el arte visible sale ahora de las 7 hojas de referencia. Lo que no tenía d
 | El Errante, carpa, monumentos, puerta del trono | `jefe/zb_rey`, `edif/*` | — | hojas 1 y 6 |
 | Suelos: pasto, agua, piedra, tablas, roca | `suelo/*` | 5 | hojas 4 y 5 (texturas sin costura) |
 | Flora del pueblo | `flora/*` | 18 | hojas 4 y 5 |
+| Mazmorras y cuevas: piso, muros, antorcha, 16 vetas, 4 cofres, escalera | `suelo/roca`, `suelo/muro`, `mz/*` | 23 | hojas 3, 4 y 5, teñidos por tema |
 
 Catálogo visual: `docs/catalogo/*.png` (se regenera con `tools/catalogo_arte.py`).
 
@@ -456,8 +457,8 @@ Catálogo visual: `docs/catalogo/*.png` (se regenera con `tools/catalogo_arte.py
 
 | Qué | Dónde |
 |---|---|
-| Piso y paredes de la mazmorra `mzx` | dibujador de `mzx` (el `dunDraw` viejo sí usa `suelo/*`) |
-| Cofres, efectos y partículas | `D.fx`, `drawFX`, `glowSpr` |
+| Telarañas, veneno y decoración de cueva (salvo rocas, cristales, setas) | `dunDraw`, `DECOD` |
+| Efectos y partículas | `D.fx`, `drawFX`, `glowSpr` |
 | Caravana, rebaños, peces, cadáveres, decoración por nivel | `drawCaravan`, `drawHerd`, `drawFish`, `drawCorpse`, `drawLvDeco` |
 | Niños dentro de las casas | dibujo en línea en el interior |
 | Íconos de recursos del HUD | siguen siendo emojis |

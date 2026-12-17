@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 7 · 2.0.0-beta6-navidad5 (17 dic 2026)
+- **Mazmorras y cuevas con arte nuevo:** piso de losas y muros de piedra de la hoja 4, teñidos con el color de cada tema (piedra, fuego, hielo, cripta, telarañas, mina, abismo).
+- Antorchas en las paredes con luz que titila, 16 vetas de mineral con su dibujo (cobre, plata, esmeralda, diamante…), cofres chicos y grandes (cerrados y abiertos), escalera, agua y lava con textura en movimiento.
+- Rocas, cristales y setas de las cuevas con el arte de las hojas.
+- Siguen viejos: telarañas y charcos de veneno, el resto de la decoración de cueva y las vetas de los mundos abiertos.
+
 ## Build 6 · 2.0.0-beta6-navidad4 (17 dic 2026)
 - **Arte viejo borrado y reemplazado:** todo lo visible del pueblo usa ahora el arte de las hojas de referencia.
   - 153 edificios sin dibujo propio usan variantes (techo recoloreado, recolor o cartel con ícono). Se borraron los dibujos viejos de edificios (~34 KB de código).

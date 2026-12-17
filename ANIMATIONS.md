@@ -136,7 +136,8 @@ Ningún efecto va sincronizado con otro: cada cosa usa una fase sacada de su id 
 - **Todo lo visible del pueblo usa las hojas.** Lo que no tenía dibujo propio se cubre con variantes: 67 criaturas, 153 edificios (ver ASSET_MANIFEST.md).
 - **Conectados en el build 6:** los 36 personajes de la hoja 7 (P1 por clase), los 14 aldeanos de la hoja 2 (aldeanos, niños, oficios, tendero), los íconos (hoja 3 y 4), suelos, caminos, puentes y flora (hojas 4 y 5).
 - **Elegidos por parecido** (cambiar es editar una línea en `tools/construir_arte.py`): trol del musgo → gólem de musgo, hombre-hongo colosal → chamán hongo, kobold → goblin con lanza, caballero espectral → caballero con hacha, Ent joven → dríada, fantasma → espíritu ciervo, pirata fantasma → espíritu ahogado, mariposa → polilla, Guardián del Primer Ciclo → salamandra, Guardián de las Raíces → ent, Custodio de las Arenas → tortuga castillo, Necrófago Ancestral → reina espectral.
-- **Siguen con el dibujo viejo:** piso y paredes de la mazmorra `mzx`, cofres, efectos, caravana, rebaños, peces, cadáveres y decoración por nivel (BUGS B-21, B-22).
+- **Mazmorras y cuevas (build 7):** losas, muros, antorchas que titilan, vetas, cofres, escalera, agua y lava.
+- **Siguen con el dibujo viejo:** telarañas y veneno de cueva, efectos, caravana, rebaños, peces, cadáveres y decoración por nivel (BUGS B-21, B-22).
 
 ## Qué arte falta (para el equipo de arte)
 
