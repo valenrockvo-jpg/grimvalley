@@ -50,7 +50,7 @@ Repositorio **público**: `https://github.com/valenrockvo-jpg/grimvalley`, rama 
 | `pruebas/` | Pruebas con Playwright (lee la sección 6). |
 | `docs/GRIMVALLEY_CHANGELOG.md` | Historial de cambios. |
 | `docs/GRIMVALLEY_INFORME_REVISIONES.md` | Informes de las revisiones anteriores. |
-| `docs/disenos/index.html` | Catálogo con todos los diseños. Necesita `catalogo.json`, que se genera con `pruebas/tExport.js`. |
+| `docs/catalogo/*.png` | Catálogo del arte actual (criaturas, personajes, edificios, íconos, mundo). Se genera con `tools/catalogo_arte.py`. |
 | `respaldos/` | Versiones viejas que mandó el usuario. No se editan. |
 
 - **Enlace de descarga para el usuario:** `https://github.com/valenrockvo-jpg/grimvalley/raw/main/descargas/Grimvalley.exe`

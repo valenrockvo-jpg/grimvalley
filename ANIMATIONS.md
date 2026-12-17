@@ -131,45 +131,12 @@ Usan el dibujo viejo, así que en el pueblo conviven los dos estilos hasta que l
 
 Ningún efecto va sincronizado con otro: cada cosa usa una fase sacada de su id o al azar.
 
-## Qué diseños de tus hojas ya están en el juego y cuáles no
+## Qué diseños de tus hojas ya están en el juego (build 6)
 
-- **En el juego:**
-  - Hoja 1, jefes: 13 de 16.
-  - Hoja 2: 31 de 49, entre enemigos y animales.
-  - Hoja 5: 3 árboles y 14 objetos del mundo.
-  - Hoja 6, edificios: 19 de 20.
-  - Hoja 4: la hoguera, la cerca y el barril.
-- **Recortados pero sin lugar en el juego todavía:**
-  - Espíritu ciervo, cuervo jefe y gólem campana (hoja 1).
-  - Conejo blanco, gallo, goblin lancero y hada (hoja 2).
-  - Molino de agua (hoja 6).
-  
-  Se ven en el visor, en «Extras». Hacen falta enemigos o jefes nuevos para usarlos, y eso es contenido, no animación.
-- **No conectados, porque el motor todavía no deja reemplazarlos:**
-  - Los 14 aldeanos (hoja 2, filas 1 y 2).
-  - Las 36 clases y personajes (hoja 7).
-  - Los 64 objetos y armas (hoja 3).
-  - Los materiales, la comida y los muebles (hoja 4).
-  - Los suelos, ríos y cascadas (hoja 5, filas 3 y 4).
-  - El sendero y la puerta de mazmorra (hoja 5).
-  
-  Los recortes ya están en `arte/recortes/`. Conectarlos es trabajo P1: hacer reemplazables el P1, los aldeanos, los íconos y los suelos.
-- **Elegidos por parecido, a revisar por vos:**
-  - El trol del musgo usa el gólem de musgo.
-  - El hombre-hongo colosal usa el chamán hongo.
-  - El kobold usa el goblin con lanza y escudo.
-  - El caballero espectral usa el caballero con hacha.
-  - El Ent joven usa la dríada.
-  - El fantasma usa el espíritu con cráneo de ciervo.
-  - El pirata fantasma usa el espíritu ahogado.
-  - La mariposa usa la polilla.
-  - El Guardián del Primer Ciclo usa la salamandra.
-  - El Guardián de las Raíces usa el ent.
-  - El Custodio de las Arenas usa la tortuga castillo.
-  - El Necrófago Ancestral usa la reina espectral.
-  
-  Cambiar una asignación es editar una línea en `tools/construir_arte.py`.
-- **Siguen con el dibujo viejo:** 54 de los 73 enemigos, 1 de los 14 jefes (Centinela de Hielo) y 12 de los 25 animales.
+- **Todo lo visible del pueblo usa las hojas.** Lo que no tenía dibujo propio se cubre con variantes: 67 criaturas, 153 edificios (ver ASSET_MANIFEST.md).
+- **Conectados en el build 6:** los 36 personajes de la hoja 7 (P1 por clase), los 14 aldeanos de la hoja 2 (aldeanos, niños, oficios, tendero), los íconos (hoja 3 y 4), suelos, caminos, puentes y flora (hojas 4 y 5).
+- **Elegidos por parecido** (cambiar es editar una línea en `tools/construir_arte.py`): trol del musgo → gólem de musgo, hombre-hongo colosal → chamán hongo, kobold → goblin con lanza, caballero espectral → caballero con hacha, Ent joven → dríada, fantasma → espíritu ciervo, pirata fantasma → espíritu ahogado, mariposa → polilla, Guardián del Primer Ciclo → salamandra, Guardián de las Raíces → ent, Custodio de las Arenas → tortuga castillo, Necrófago Ancestral → reina espectral.
+- **Siguen con el dibujo viejo:** piso y paredes de la mazmorra `mzx`, cofres, efectos, caravana, rebaños, peces, cadáveres y decoración por nivel (BUGS B-21, B-22).
 
 ## Qué arte falta (para el equipo de arte)
 
@@ -177,7 +144,7 @@ Prioridad para la beta (lo que más se ve):
 
 1. **Hojas de fotogramas reales** para el goblin, el esqueleto, el murciélago, el limo y el Rey Esqueleto: `idle` 4, `walk` 6, `attack` 6, `hurt` 2 y `die` 6, en el formato de ASSET_MANIFEST.md.
 2. **Esqueleto, arquero esqueleto, rata y araña:** son los enemigos de la primera mazmorra y no tienen diseño nuevo.
-3. **El P1 y los aldeanos con fotogramas de caminar:** hay diseños, pero el motor todavía no deja reemplazarlos.
+3. **El P1 y los aldeanos con fotogramas de caminar:** ya están conectados, pero con un solo dibujo (se animan por inclinación y rebote).
 4. **Forja:** martillo y metal incandescente, unos 4 fotogramas.
 5. **Puertas de los edificios** abiertas y cerradas, unos 3 fotogramas.
 
@@ -185,8 +152,8 @@ Después:
 
 - Una variante por cada nivel de mejora de los edificios.
 - Las etapas de construcción.
-- Los 177 edificios que faltan.
-- Los suelos y el agua animada en bloques.
+- Diseños únicos para los 153 edificios y 67 criaturas que hoy son variantes.
+- Pisos y paredes de mazmorra; agua animada en bloques.
 - Los cofres abriéndose.
 - Las vetas de mineral.
 

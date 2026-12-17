@@ -9,6 +9,21 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 17 de diciembre (build 6, `2.0.0-beta6-navidad4`: arte viejo reemplazado)
+
+| Prueba | Resultado |
+|---|---|
+| `tGuardado.js <http> 10` | **0 fallas de 10**, corrido 2 veces |
+| `tMecanicas.js` | Todo OK (mundos, mazmorra, jefe, inventario 777 → 777); 0 errores de juego y de página |
+| `tOrden.js` | 120 cuadros, 6 elementos ordenados por cuadro, 0 errores |
+| `tArte.js` | 574 imágenes cargadas, 0 errores |
+| `tAnim.js` | 631 claves, 570 cargadas; ~58 FPS en el pueblo y ~61 en la mazmorra (software, sin GPU); 0 errores |
+| `tVentanas.js` | 51 de 54, las mismas 3 de antes (B-07, B-08) |
+| `tAudit.js` | 0 errores; 13.1 MB de memoria al inicio, 1348 nodos, 828 listeners (antes 348) |
+| Capturas | `docs/capturas/pueblo_arte_nuevo.png` y `mazmorra_arte_nuevo.png` |
+
+**No probado:** Windows real, `tPortada` con este build, 144 FPS con GPU.
+
 ## Resultados del 17 de diciembre (build 4, `2.0.0-beta6-navidad2`: arte nuevo y animaciones)
 
 | Prueba | Resultado |

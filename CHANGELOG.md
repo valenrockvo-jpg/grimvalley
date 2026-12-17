@@ -2,6 +2,18 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 6 · 2.0.0-beta6-navidad4 (17 dic 2026)
+- **Arte viejo borrado y reemplazado:** todo lo visible del pueblo usa ahora el arte de las hojas de referencia.
+  - 153 edificios sin dibujo propio usan variantes (techo recoloreado, recolor o cartel con ícono). Se borraron los dibujos viejos de edificios (~34 KB de código).
+  - 67 enemigos y animales sin diseño propio son variantes (recolor o escala) de criaturas de las hojas.
+  - El P1: cada una de las 28 clases tiene personaje (hoja 7). Aldeanos, niños, vecinos con oficio, tendero y el Errante usan la hoja 2 y la hoja 1.
+  - 233 íconos de objetos, armas, minerales y herramientas derivados de las hojas.
+  - Suelos (pasto, agua, montaña), caminos, puentes y la flora del pueblo con texturas de las hojas 4 y 5.
+- Borrados también: `drawPersonOld`, `drawWiz`, `drawAvatarChibi`, el cuerpo de `icoDraw`, `docs/disenos/`, las hojas de diseños viejas y sus scripts. Catálogo nuevo en `docs/catalogo/`.
+- **Arreglo:** el arte podía no cargar si se leía antes de que terminara de cargar la página (B-26).
+- **Sigue viejo:** piso y paredes de la mazmorra, cofres, efectos y algunos dibujos sueltos (B-21, B-22).
+- El HTML pesa 6.4 MB.
+
 ## Build 5 · 2.0.0-beta6-navidad3 (17 dic 2026)
 - La app de Windows abre con una portada sencilla: emblema, título, castillo, Rey, ojo, zorro, goblin, murciélago animado, barra de carga, aviso de beta y versión. Precarga el juego y entra sola; con una tecla o un clic se salta.
 - El .exe ahora tiene ícono propio y datos del programa (nombre Grimvalley, versión 0.3.0). Sigue SIN firma digital.

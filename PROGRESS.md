@@ -56,7 +56,9 @@
 - [x] ~~Conectar `attack` y `die`~~: hecho en GVANIM para el arte nuevo (build 4). Las hojas de fotogramas con `anims.attack` y `anims.die` todavía no se reproducen: hoy no hay ninguna.
 - [ ] **Arte que falta para animar bien:** hojas de fotogramas reales. La lista por prioridad está en ANIMATIONS.md.
 - [ ] **Usuario:** revisar las asignaciones «elegidas por parecido» de ANIMATIONS.md (por ejemplo, el trol del musgo usa el gólem de musgo).
-- [ ] **Hacer reemplazables con GVART:** el P1, los aldeanos, el Errante, los íconos de objetos, los suelos y las mazmorras (lista en ASSET_MANIFEST.md).
+- [x] ~~Hacer reemplazables el P1, aldeanos, Errante, íconos, suelos~~: hecho en build 6 (`arte/gvnuevo.js`).
+- [ ] **Piso y paredes de la mazmorra `mzx`**, cofres y efectos con el arte nuevo (B-21, B-22).
+- [ ] **Usuario:** si quiere diseños únicos en vez de variantes, generar hojas nuevas (esqueletos, ratas, arañas, pisos de mazmorra) y pasar la clave de `VARIANTES` a `CRIATURAS`.
 - [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
 - [ ] Textos cortados a 390 px en `dex` («Monstruos 0/73») y `vils` (botón Ficha). Es la versión de celular.
 - [ ] Reducir los 96 `setInterval` y 33 bucles de `requestAnimationFrame`. Muchos actualizan el DOM aunque no haga falta.
@@ -78,3 +80,6 @@
 ### 17 dic · build 5
 Portada de la app, ícono y datos del .exe. Pendiente P0: firma del .exe (B-20) y decidir dónde se distribuye (recomendado: itch.io para la beta, Steam para marzo).
 Decisión del usuario (17 dic): la beta se distribuye solo como .exe (no itch.io por ahora). Por lo tanto B-20 (firma / falsos positivos) es lo que más afecta a la distribución.
+
+### 17 dic · build 6
+Pedido del usuario: borrar todos los diseños viejos y crear los faltantes inspirándose en las hojas nuevas. Hecho con variantes (ver CHANGELOG y ASSET_MANIFEST). El motor de arte nuevo está en `arte/gvnuevo.js` (lo inserta `tools/insertar_anim.py`). Falta: mazmorra `mzx`, cofres, efectos (B-21, B-22).

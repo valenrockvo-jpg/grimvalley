@@ -1,0 +1,1370 @@
+{
+"eq": [
+{
+"k": "dagger",
+"s": "w",
+"n": "Daga",
+"forma": "dagger"
+},
+{
+"k": "sword",
+"s": "w",
+"n": "Espada",
+"forma": "sword"
+},
+{
+"k": "axe",
+"s": "w",
+"n": "Hacha de guerra",
+"forma": "axe"
+},
+{
+"k": "bow",
+"s": "w",
+"n": "Arco largo",
+"forma": "bow"
+},
+{
+"k": "firewand",
+"s": "w",
+"n": "Varita de fuego",
+"forma": "wand"
+},
+{
+"k": "leather",
+"s": "a",
+"n": "Armadura de cuero",
+"forma": ""
+},
+{
+"k": "chain",
+"s": "a",
+"n": "Cota de malla",
+"forma": ""
+},
+{
+"k": "plate",
+"s": "a",
+"n": "Armadura de placas",
+"forma": ""
+},
+{
+"k": "heal",
+"s": "p",
+"n": "Poción de vida",
+"forma": ""
+},
+{
+"k": "str",
+"s": "p",
+"n": "Poción de fuerza",
+"forma": ""
+},
+{
+"k": "spd",
+"s": "p",
+"n": "Poción de rapidez",
+"forma": ""
+},
+{
+"k": "pickaxe",
+"s": "w",
+"n": "Pico de piedra",
+"forma": "pick"
+},
+{
+"k": "spear",
+"s": "w",
+"n": "Lanza",
+"forma": "spear"
+},
+{
+"k": "bsword",
+"s": "w",
+"n": "Espada básica",
+"forma": "sword"
+},
+{
+"k": "helmet",
+"s": "h",
+"n": "Casco de hierro",
+"forma": ""
+},
+{
+"k": "boots",
+"s": "b",
+"n": "Botas de cuero",
+"forma": ""
+},
+{
+"k": "knighthelm",
+"s": "h",
+"n": "Yelmo de caballero",
+"forma": ""
+},
+{
+"k": "ironboots",
+"s": "b",
+"n": "Botas de hierro",
+"forma": ""
+},
+{
+"k": "bread",
+"s": "c",
+"n": "Pan negro",
+"forma": ""
+},
+{
+"k": "meat",
+"s": "c",
+"n": "Carne asada",
+"forma": ""
+},
+{
+"k": "fishd",
+"s": "c",
+"n": "Pescado frito",
+"forma": ""
+},
+{
+"k": "apple",
+"s": "c",
+"n": "Manzana negra",
+"forma": ""
+},
+{
+"k": "stew",
+"s": "f",
+"n": "Estofado",
+"forma": ""
+},
+{
+"k": "bandage",
+"s": "c",
+"n": "Venda",
+"forma": ""
+},
+{
+"k": "torch",
+"s": "c",
+"n": "Antorcha",
+"forma": ""
+},
+{
+"k": "bomb",
+"s": "c",
+"n": "Bomba de pólvora",
+"forma": ""
+},
+{
+"k": "mace",
+"s": "w",
+"n": "Maza de hierro",
+"forma": "hammer"
+},
+{
+"k": "crossbow",
+"s": "w",
+"n": "Ballesta",
+"forma": "bow"
+},
+{
+"k": "staffw",
+"s": "w",
+"n": "Báculo de roble",
+"forma": "staff"
+},
+{
+"k": "tome",
+"s": "w",
+"n": "Tomo de chispas",
+"forma": "book"
+},
+{
+"k": "crystsword",
+"s": "w",
+"n": "Espada de Cristal",
+"forma": "sword"
+},
+{
+"k": "gemdagger",
+"s": "w",
+"n": "Daga Enjoyada",
+"forma": "dagger"
+},
+{
+"k": "obsaxe",
+"s": "w",
+"n": "Hacha de Obsidiana",
+"forma": "axe"
+},
+{
+"k": "mithspear",
+"s": "w",
+"n": "Lanza de Mithril",
+"forma": "spear"
+},
+{
+"k": "runestaff",
+"s": "w",
+"n": "Báculo Rúnico",
+"forma": "staff"
+},
+{
+"k": "venombow",
+"s": "w",
+"n": "Arco Venenoso",
+"forma": "bow"
+},
+{
+"k": "mithplate",
+"s": "a",
+"n": "Armadura de Mithril",
+"forma": ""
+},
+{
+"k": "crysthelm",
+"s": "h",
+"n": "Yelmo de Cristal",
+"forma": ""
+},
+{
+"k": "shadowblade",
+"s": "w",
+"n": "Hoja Sombría",
+"forma": "sword"
+},
+{
+"k": "frostwand",
+"s": "w",
+"n": "Varita de Escarcha",
+"forma": "wand"
+},
+{
+"k": "thunderhammer",
+"s": "w",
+"n": "Martillo del Trueno",
+"forma": "hammer"
+},
+{
+"k": "kingscythe",
+"s": "w",
+"n": "Guadaña del Rey",
+"forma": "scythe"
+},
+{
+"k": "silkbow",
+"s": "w",
+"n": "Arco de Seda",
+"forma": "bow"
+},
+{
+"k": "ashhammer",
+"s": "w",
+"n": "Martillo de Ceniza",
+"forma": "hammer"
+},
+{
+"k": "nightdaggers",
+"s": "w",
+"n": "Dagas Nocturnas",
+"forma": "dagger"
+},
+{
+"k": "rotstaff",
+"s": "w",
+"n": "Báculo Pútrido",
+"forma": "staff"
+},
+{
+"k": "lavasword",
+"s": "w",
+"n": "Espada Volcánica",
+"forma": "sword"
+},
+{
+"k": "frostlance",
+"s": "w",
+"n": "Lanza de Escarcha",
+"forma": "spear"
+},
+{
+"k": "abysstome",
+"s": "w",
+"n": "Tomo del Abismo",
+"forma": "book"
+},
+{
+"k": "manapot",
+"s": "c",
+"n": "Poción de maná",
+"forma": ""
+},
+{
+"k": "wisscroll",
+"s": "c",
+"n": "Pergamino de sabiduría",
+"forma": ""
+},
+{
+"k": "c_wsword",
+"s": "w",
+"n": "Espada de madera",
+"forma": "sword"
+},
+{
+"k": "c_staxe",
+"s": "w",
+"n": "Hacha de guerra de piedra",
+"forma": "axe"
+},
+{
+"k": "c_isword",
+"s": "w",
+"n": "Espada de hierro",
+"forma": "sword"
+},
+{
+"k": "c_ispear",
+"s": "w",
+"n": "Lanza de hierro",
+"forma": "spear"
+},
+{
+"k": "c_ssword",
+"s": "w",
+"n": "Espada de acero",
+"forma": "sword"
+},
+{
+"k": "c_saxe",
+"s": "w",
+"n": "Hacha de acero",
+"forma": "axe"
+},
+{
+"k": "c_ohammer",
+"s": "w",
+"n": "Martillo de obsidiana",
+"forma": "hammer"
+},
+{
+"k": "c_cwand",
+"s": "w",
+"n": "Varita de cristal",
+"forma": "wand"
+},
+{
+"k": "c_msword",
+"s": "w",
+"n": "Espada de mithril",
+"forma": "sword"
+},
+{
+"k": "c_iarmor",
+"s": "a",
+"n": "Armadura de hierro",
+"forma": ""
+},
+{
+"k": "c_shelm",
+"s": "h",
+"n": "Casco de acero",
+"forma": ""
+},
+{
+"k": "c_marmor",
+"s": "a",
+"n": "Cota de mithril",
+"forma": ""
+},
+{
+"k": "c_oboots",
+"s": "b",
+"n": "Botas de obsidiana",
+"forma": ""
+},
+{
+"k": "c_lgloves",
+"s": "g",
+"n": "Guantes de cuero",
+"forma": ""
+},
+{
+"k": "c_igloves",
+"s": "g",
+"n": "Guanteletes de hierro",
+"forma": ""
+},
+{
+"k": "c_amuhp",
+"s": "r",
+"n": "Amuleto de rubí",
+"forma": ""
+},
+{
+"k": "c_amudef",
+"s": "r",
+"n": "Amuleto de piedra rúnica",
+"forma": ""
+},
+{
+"k": "badwand",
+"s": "w",
+"n": "Varita de aprendiz",
+"forma": "wand"
+},
+{
+"k": "meat_r",
+"s": "f",
+"n": "Carne cruda",
+"forma": ""
+},
+{
+"k": "meat_c",
+"s": "f",
+"n": "Carne asada",
+"forma": ""
+},
+{
+"k": "fish_r",
+"s": "f",
+"n": "Pescado crudo",
+"forma": ""
+},
+{
+"k": "fish_c",
+"s": "f",
+"n": "Pescado asado",
+"forma": ""
+},
+{
+"k": "berry",
+"s": "f",
+"n": "Bayas",
+"forma": ""
+},
+{
+"k": "water",
+"s": "f",
+"n": "Botella de agua",
+"forma": ""
+},
+{
+"k": "tea",
+"s": "f",
+"n": "Té caliente",
+"forma": ""
+},
+{
+"k": "juice",
+"s": "f",
+"n": "Jugo de bayas",
+"forma": ""
+},
+{
+"k": "shovel",
+"s": "x",
+"n": "Pala",
+"forma": ""
+},
+{
+"k": "hammer",
+"s": "x",
+"n": "Martillo",
+"forma": ""
+},
+{
+"k": "nails",
+"s": "m",
+"n": "Clavos",
+"forma": ""
+},
+{
+"k": "wool",
+"s": "m",
+"n": "Lana",
+"forma": ""
+},
+{
+"k": "hide",
+"s": "m",
+"n": "Cuero",
+"forma": ""
+},
+{
+"k": "milk",
+"s": "f",
+"n": "Leche",
+"forma": ""
+},
+{
+"k": "egg",
+"s": "f",
+"n": "Huevo",
+"forma": ""
+},
+{
+"k": "egg_c",
+"s": "f",
+"n": "Huevo frito",
+"forma": ""
+},
+{
+"k": "wheat",
+"s": "m",
+"n": "Trigo",
+"forma": ""
+},
+{
+"k": "carrot",
+"s": "f",
+"n": "Zanahoria",
+"forma": ""
+},
+{
+"k": "bread_c",
+"s": "f",
+"n": "Pan",
+"forma": ""
+},
+{
+"k": "seed_wheat",
+"s": "x",
+"n": "Semillas de trigo",
+"forma": ""
+},
+{
+"k": "seed_carrot",
+"s": "x",
+"n": "Semillas de zanahoria",
+"forma": ""
+},
+{
+"k": "seed_berry",
+"s": "x",
+"n": "Brote de bayas",
+"forma": ""
+},
+{
+"k": "pick_w",
+"s": "x",
+"n": "Pico de madera",
+"forma": ""
+},
+{
+"k": "axe_w",
+"s": "x",
+"n": "Hacha de madera",
+"forma": ""
+},
+{
+"k": "pick_s",
+"s": "x",
+"n": "Pico de piedra",
+"forma": ""
+},
+{
+"k": "axe_s",
+"s": "x",
+"n": "Hacha de piedra",
+"forma": ""
+},
+{
+"k": "pick_i",
+"s": "x",
+"n": "Pico de hierro",
+"forma": ""
+},
+{
+"k": "axe_i",
+"s": "x",
+"n": "Hacha de hierro",
+"forma": ""
+},
+{
+"k": "pick_m",
+"s": "x",
+"n": "Pico de mithril",
+"forma": ""
+},
+{
+"k": "axe_m",
+"s": "x",
+"n": "Hacha de mithril",
+"forma": ""
+},
+{
+"k": "rod",
+"s": "x",
+"n": "Caña de pescar",
+"forma": ""
+},
+{
+"k": "salmon",
+"s": "f",
+"n": "Salmón",
+"forma": ""
+},
+{
+"k": "salmon_c",
+"s": "f",
+"n": "Salmón asado",
+"forma": ""
+},
+{
+"k": "gfish",
+"s": "x",
+"n": "Pez dorado",
+"forma": ""
+},
+{
+"k": "boot",
+"s": "x",
+"n": "Bota vieja",
+"forma": ""
+},
+{
+"k": "trophy",
+"s": "x",
+"n": "Trofeo de jefe",
+"forma": ""
+},
+{
+"k": "pie",
+"s": "f",
+"n": "Pastel de bayas",
+"forma": ""
+},
+{
+"k": "fsoup",
+"s": "f",
+"n": "Sopa de pescado",
+"forma": ""
+},
+{
+"k": "omelet",
+"s": "f",
+"n": "Tortilla",
+"forma": ""
+},
+{
+"k": "milkb",
+"s": "f",
+"n": "Leche tibia",
+"forma": ""
+},
+{
+"k": "carrot_s",
+"s": "f",
+"n": "Guiso de zanahoria",
+"forma": ""
+},
+{
+"k": "v_roca_sword",
+"s": "w",
+"n": "Espada de roca",
+"forma": "sword"
+},
+{
+"k": "v_roca_axe",
+"s": "w",
+"n": "Hacha de roca",
+"forma": "axe"
+},
+{
+"k": "v_roca_spear",
+"s": "w",
+"n": "Lanza de roca",
+"forma": "spear"
+},
+{
+"k": "v_roca_dagger",
+"s": "w",
+"n": "Daga de roca",
+"forma": "dagger"
+},
+{
+"k": "v_roca_mace",
+"s": "w",
+"n": "Maza de roca",
+"forma": "hammer"
+},
+{
+"k": "v_roca_helm",
+"s": "h",
+"n": "Casco de roca",
+"forma": ""
+},
+{
+"k": "v_roca_chest",
+"s": "a",
+"n": "Peto de roca",
+"forma": ""
+},
+{
+"k": "v_roca_boots",
+"s": "b",
+"n": "Botas de roca",
+"forma": ""
+},
+{
+"k": "v_cobre_sword",
+"s": "w",
+"n": "Espada de cobre",
+"forma": "sword"
+},
+{
+"k": "v_cobre_axe",
+"s": "w",
+"n": "Hacha de cobre",
+"forma": "axe"
+},
+{
+"k": "v_cobre_spear",
+"s": "w",
+"n": "Lanza de cobre",
+"forma": "spear"
+},
+{
+"k": "v_cobre_dagger",
+"s": "w",
+"n": "Daga de cobre",
+"forma": "dagger"
+},
+{
+"k": "v_cobre_mace",
+"s": "w",
+"n": "Maza de cobre",
+"forma": "hammer"
+},
+{
+"k": "v_cobre_helm",
+"s": "h",
+"n": "Casco de cobre",
+"forma": ""
+},
+{
+"k": "v_cobre_chest",
+"s": "a",
+"n": "Peto de cobre",
+"forma": ""
+},
+{
+"k": "v_cobre_boots",
+"s": "b",
+"n": "Botas de cobre",
+"forma": ""
+},
+{
+"k": "v_hierro_sword",
+"s": "w",
+"n": "Espada de hierro",
+"forma": "sword"
+},
+{
+"k": "v_hierro_axe",
+"s": "w",
+"n": "Hacha de hierro",
+"forma": "axe"
+},
+{
+"k": "v_hierro_spear",
+"s": "w",
+"n": "Lanza de hierro",
+"forma": "spear"
+},
+{
+"k": "v_hierro_dagger",
+"s": "w",
+"n": "Daga de hierro",
+"forma": "dagger"
+},
+{
+"k": "v_hierro_mace",
+"s": "w",
+"n": "Maza de hierro",
+"forma": "hammer"
+},
+{
+"k": "v_hierro_helm",
+"s": "h",
+"n": "Casco de hierro",
+"forma": ""
+},
+{
+"k": "v_hierro_chest",
+"s": "a",
+"n": "Peto de hierro",
+"forma": ""
+},
+{
+"k": "v_hierro_boots",
+"s": "b",
+"n": "Botas de hierro",
+"forma": ""
+},
+{
+"k": "v_plata_sword",
+"s": "w",
+"n": "Espada de plata",
+"forma": "sword"
+},
+{
+"k": "v_plata_axe",
+"s": "w",
+"n": "Hacha de plata",
+"forma": "axe"
+},
+{
+"k": "v_plata_spear",
+"s": "w",
+"n": "Lanza de plata",
+"forma": "spear"
+},
+{
+"k": "v_plata_dagger",
+"s": "w",
+"n": "Daga de plata",
+"forma": "dagger"
+},
+{
+"k": "v_plata_mace",
+"s": "w",
+"n": "Maza de plata",
+"forma": "hammer"
+},
+{
+"k": "v_plata_helm",
+"s": "h",
+"n": "Casco de plata",
+"forma": ""
+},
+{
+"k": "v_plata_chest",
+"s": "a",
+"n": "Peto de plata",
+"forma": ""
+},
+{
+"k": "v_plata_boots",
+"s": "b",
+"n": "Botas de plata",
+"forma": ""
+},
+{
+"k": "v_oro_sword",
+"s": "w",
+"n": "Espada de oro",
+"forma": "sword"
+},
+{
+"k": "v_oro_axe",
+"s": "w",
+"n": "Hacha de oro",
+"forma": "axe"
+},
+{
+"k": "v_oro_spear",
+"s": "w",
+"n": "Lanza de oro",
+"forma": "spear"
+},
+{
+"k": "v_oro_dagger",
+"s": "w",
+"n": "Daga de oro",
+"forma": "dagger"
+},
+{
+"k": "v_oro_mace",
+"s": "w",
+"n": "Maza de oro",
+"forma": "hammer"
+},
+{
+"k": "v_oro_helm",
+"s": "h",
+"n": "Casco de oro",
+"forma": ""
+},
+{
+"k": "v_oro_chest",
+"s": "a",
+"n": "Peto de oro",
+"forma": ""
+},
+{
+"k": "v_oro_boots",
+"s": "b",
+"n": "Botas de oro",
+"forma": ""
+},
+{
+"k": "v_esme_sword",
+"s": "w",
+"n": "Espada de esmeralda",
+"forma": "sword"
+},
+{
+"k": "v_esme_axe",
+"s": "w",
+"n": "Hacha de esmeralda",
+"forma": "axe"
+},
+{
+"k": "v_esme_spear",
+"s": "w",
+"n": "Lanza de esmeralda",
+"forma": "spear"
+},
+{
+"k": "v_esme_dagger",
+"s": "w",
+"n": "Daga de esmeralda",
+"forma": "dagger"
+},
+{
+"k": "v_esme_mace",
+"s": "w",
+"n": "Maza de esmeralda",
+"forma": "hammer"
+},
+{
+"k": "v_esme_helm",
+"s": "h",
+"n": "Casco de esmeralda",
+"forma": ""
+},
+{
+"k": "v_esme_chest",
+"s": "a",
+"n": "Peto de esmeralda",
+"forma": ""
+},
+{
+"k": "v_esme_boots",
+"s": "b",
+"n": "Botas de esmeralda",
+"forma": ""
+},
+{
+"k": "v_amat_sword",
+"s": "w",
+"n": "Espada de amatista",
+"forma": "sword"
+},
+{
+"k": "v_amat_axe",
+"s": "w",
+"n": "Hacha de amatista",
+"forma": "axe"
+},
+{
+"k": "v_amat_spear",
+"s": "w",
+"n": "Lanza de amatista",
+"forma": "spear"
+},
+{
+"k": "v_amat_dagger",
+"s": "w",
+"n": "Daga de amatista",
+"forma": "dagger"
+},
+{
+"k": "v_amat_mace",
+"s": "w",
+"n": "Maza de amatista",
+"forma": "hammer"
+},
+{
+"k": "v_amat_helm",
+"s": "h",
+"n": "Casco de amatista",
+"forma": ""
+},
+{
+"k": "v_amat_chest",
+"s": "a",
+"n": "Peto de amatista",
+"forma": ""
+},
+{
+"k": "v_amat_boots",
+"s": "b",
+"n": "Botas de amatista",
+"forma": ""
+},
+{
+"k": "v_topa_sword",
+"s": "w",
+"n": "Espada de topacio",
+"forma": "sword"
+},
+{
+"k": "v_topa_axe",
+"s": "w",
+"n": "Hacha de topacio",
+"forma": "axe"
+},
+{
+"k": "v_topa_spear",
+"s": "w",
+"n": "Lanza de topacio",
+"forma": "spear"
+},
+{
+"k": "v_topa_dagger",
+"s": "w",
+"n": "Daga de topacio",
+"forma": "dagger"
+},
+{
+"k": "v_topa_mace",
+"s": "w",
+"n": "Maza de topacio",
+"forma": "hammer"
+},
+{
+"k": "v_topa_helm",
+"s": "h",
+"n": "Casco de topacio",
+"forma": ""
+},
+{
+"k": "v_topa_chest",
+"s": "a",
+"n": "Peto de topacio",
+"forma": ""
+},
+{
+"k": "v_topa_boots",
+"s": "b",
+"n": "Botas de topacio",
+"forma": ""
+},
+{
+"k": "v_zafi_sword",
+"s": "w",
+"n": "Espada de zafiro",
+"forma": "sword"
+},
+{
+"k": "v_zafi_axe",
+"s": "w",
+"n": "Hacha de zafiro",
+"forma": "axe"
+},
+{
+"k": "v_zafi_spear",
+"s": "w",
+"n": "Lanza de zafiro",
+"forma": "spear"
+},
+{
+"k": "v_zafi_dagger",
+"s": "w",
+"n": "Daga de zafiro",
+"forma": "dagger"
+},
+{
+"k": "v_zafi_mace",
+"s": "w",
+"n": "Maza de zafiro",
+"forma": "hammer"
+},
+{
+"k": "v_zafi_helm",
+"s": "h",
+"n": "Casco de zafiro",
+"forma": ""
+},
+{
+"k": "v_zafi_chest",
+"s": "a",
+"n": "Peto de zafiro",
+"forma": ""
+},
+{
+"k": "v_zafi_boots",
+"s": "b",
+"n": "Botas de zafiro",
+"forma": ""
+},
+{
+"k": "v_rubi_sword",
+"s": "w",
+"n": "Espada de rubí",
+"forma": "sword"
+},
+{
+"k": "v_rubi_axe",
+"s": "w",
+"n": "Hacha de rubí",
+"forma": "axe"
+},
+{
+"k": "v_rubi_spear",
+"s": "w",
+"n": "Lanza de rubí",
+"forma": "spear"
+},
+{
+"k": "v_rubi_dagger",
+"s": "w",
+"n": "Daga de rubí",
+"forma": "dagger"
+},
+{
+"k": "v_rubi_mace",
+"s": "w",
+"n": "Maza de rubí",
+"forma": "hammer"
+},
+{
+"k": "v_rubi_helm",
+"s": "h",
+"n": "Casco de rubí",
+"forma": ""
+},
+{
+"k": "v_rubi_chest",
+"s": "a",
+"n": "Peto de rubí",
+"forma": ""
+},
+{
+"k": "v_rubi_boots",
+"s": "b",
+"n": "Botas de rubí",
+"forma": ""
+},
+{
+"k": "v_plat_sword",
+"s": "w",
+"n": "Espada de platino",
+"forma": "sword"
+},
+{
+"k": "v_plat_axe",
+"s": "w",
+"n": "Hacha de platino",
+"forma": "axe"
+},
+{
+"k": "v_plat_spear",
+"s": "w",
+"n": "Lanza de platino",
+"forma": "spear"
+},
+{
+"k": "v_plat_dagger",
+"s": "w",
+"n": "Daga de platino",
+"forma": "dagger"
+},
+{
+"k": "v_plat_mace",
+"s": "w",
+"n": "Maza de platino",
+"forma": "hammer"
+},
+{
+"k": "v_plat_helm",
+"s": "h",
+"n": "Casco de platino",
+"forma": ""
+},
+{
+"k": "v_plat_chest",
+"s": "a",
+"n": "Peto de platino",
+"forma": ""
+},
+{
+"k": "v_plat_boots",
+"s": "b",
+"n": "Botas de platino",
+"forma": ""
+},
+{
+"k": "v_diam_sword",
+"s": "w",
+"n": "Espada de diamante",
+"forma": "sword"
+},
+{
+"k": "v_diam_axe",
+"s": "w",
+"n": "Hacha de diamante",
+"forma": "axe"
+},
+{
+"k": "v_diam_spear",
+"s": "w",
+"n": "Lanza de diamante",
+"forma": "spear"
+},
+{
+"k": "v_diam_dagger",
+"s": "w",
+"n": "Daga de diamante",
+"forma": "dagger"
+},
+{
+"k": "v_diam_mace",
+"s": "w",
+"n": "Maza de diamante",
+"forma": "hammer"
+},
+{
+"k": "v_diam_helm",
+"s": "h",
+"n": "Casco de diamante",
+"forma": ""
+},
+{
+"k": "v_diam_chest",
+"s": "a",
+"n": "Peto de diamante",
+"forma": ""
+},
+{
+"k": "v_diam_boots",
+"s": "b",
+"n": "Botas de diamante",
+"forma": ""
+},
+{
+"k": "sx_alea",
+"s": "m",
+"n": "Aleación arcana",
+"forma": ""
+},
+{
+"k": "sx_herb",
+"s": "m",
+"n": "Hierba lunar",
+"forma": ""
+},
+{
+"k": "sx_scale",
+"s": "m",
+"n": "Escama abisal",
+"forma": ""
+},
+{
+"k": "sx_relic",
+"s": "m",
+"n": "Reliquia del encargo",
+"forma": ""
+},
+{
+"k": "sx_fo",
+"s": "m",
+"n": "Savia del Origen",
+"forma": ""
+},
+{
+"k": "sx_fh",
+"s": "m",
+"n": "Escarcha de la Historia",
+"forma": ""
+},
+{
+"k": "sx_fp",
+"s": "m",
+"n": "Arena de las Posibilidades",
+"forma": ""
+},
+{
+"k": "sx_fs",
+"s": "m",
+"n": "Vidrio del Secreto",
+"forma": ""
+},
+{
+"k": "sx_fc",
+"s": "m",
+"n": "Latido del Tiempo",
+"forma": ""
+},
+{
+"k": "sx_corona",
+"s": "m",
+"n": "Corona sin dueño",
+"forma": ""
+}
+],
+"mins": [
+{
+"k": "m_cristal",
+"n": "Cristal arcano"
+},
+{
+"k": "m_gema",
+"n": "Rubí"
+},
+{
+"k": "m_obsid",
+"n": "Obsidiana"
+},
+{
+"k": "m_mith",
+"n": "Mithril"
+},
+{
+"k": "m_cobre",
+"n": "Cobre"
+},
+{
+"k": "m_plata",
+"n": "Plata"
+},
+{
+"k": "m_oro",
+"n": "Pepita de oro"
+},
+{
+"k": "m_esme",
+"n": "Esmeralda"
+},
+{
+"k": "m_amat",
+"n": "Amatista"
+},
+{
+"k": "m_topa",
+"n": "Topacio"
+},
+{
+"k": "m_zafi",
+"n": "Zafiro"
+},
+{
+"k": "m_plat",
+"n": "Platino"
+},
+{
+"k": "m_diam",
+"n": "Diamante"
+}
+],
+"tools": {
+"axe": [
+"",
+"Hacha de piedra",
+"Hacha de hierro",
+"Hacha de acero",
+"Hacha de mithril"
+],
+"pick": [
+"",
+"Pico de piedra",
+"Pico de hierro",
+"Pico de acero",
+"Pico de mithril"
+]
+}
+}

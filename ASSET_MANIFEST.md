@@ -435,25 +435,37 @@ Campos extra en `arte/arte.json` (los genera `tools/construir_arte.py`):
 
 Si el equipo de arte entrega **hojas de fotogramas de verdad** para una clave, tienen prioridad: se pone `fam` vacío y `anims` con las filas, y el motor reproduce esos fotogramas.
 
-## Todavía no se pueden reemplazar (pendiente del motor)
+## Arte nuevo conectado (build 6, 17-dic)
 
-Estos gráficos se dibujan dentro de funciones grandes y en capas, y todavía no pasan por GVART. Para la beta se quedan con su dibujo actual. Conectarlos es una tarea P1/P2 en PROGRESS.md.
+Todo el arte visible sale ahora de las 7 hojas de referencia. Lo que no tenía dibujo propio se cubre con **variantes** (recolor, escala, color de techo o cartel con ícono). Las variantes NO son dibujos únicos: si llega una hoja nueva, basta con pasar la clave de `VARIANTES`/`EDIF_VAR` a `CRIATURAS`/`EDIF` en `tools/construir_arte.py`.
 
-| Qué | Dónde se dibuja hoy | Medidas actuales |
-|---|---|---|
-| P1 (protagonista), aspecto universal | `drawAvatar`/`drawUniv` en capas: piel, pelo, camisa, pantalón, zapatos, arma, armadura | 24×32 (escalado a 48×64 con `scale2x`) |
-| 28 diseños de clase del P1 (sin uso hoy) | `drawAvatar` con `univ:0` | 24×32 |
-| Aldeanos | `drawVil` (pelo y ropa al azar en cada partida) | unos 16×24 |
-| El Errante y los NPC de la historia | `zErr`, `sDrawFolk` | unos 12×20 |
-| Armas, herramientas, armaduras, objetos | íconos en pixel art basados en Twemoji (`icoURL`, `EQ[k].i`) | 16×16 |
-| Minerales y recursos | `MINS`, `ORE` (íconos y vetas en las mazmorras) | 16×16 |
-| Suelo, caminos, agua y ríos del pueblo | lienzo `GROUND` y `ROADCV` | casillas de 16×16 |
-| Biomas de los mundos abiertos | `owTile`, `mwTile` (paletas en `OWM`) | casillas de 16×16 |
-| Mazmorras y salas | `dunDraw`, `cavGen` y objetos `S10O` | casillas de 16×16 |
-| Interiores y mobiliario | `intDraw` (sala por tipo `IKIND`) | casillas de 16×16 |
-| Partículas y efectos | `D.fx`, `drawFX`, `glowSpr` | variables |
+| Qué | Clave | Cuántos | Origen |
+|---|---|---|---|
+| Enemigos y animales sin dibujo propio | `enemigo/*`, `animal/*`, `jefe/zb_hielo` | 67 | variante (recolor/escala) |
+| Edificios sin dibujo propio | `edif/*` | 153 | variante (techo, recolor o cartel) |
+| Íconos de objetos, minerales y herramientas | `icono/*` | 233 (con alias) | derivados de las hojas, teñidos por material |
+| Protagonista (28 clases) | `pj/*`, `aldeano/*` | 36 + 14 | hoja 7 y hoja 2 |
+| Aldeanos, niños, vecinos con oficio, tendero | `aldeano/*`, `pj/*` | 14 | hoja 2 |
+| El Errante, carpa, monumentos, puerta del trono | `jefe/zb_rey`, `edif/*` | — | hojas 1 y 6 |
+| Suelos: pasto, agua, piedra, tablas, roca | `suelo/*` | 5 | hojas 4 y 5 (texturas sin costura) |
+| Flora del pueblo | `flora/*` | 18 | hojas 4 y 5 |
+
+Catálogo visual: `docs/catalogo/*.png` (se regenera con `tools/catalogo_arte.py`).
+
+## Todavía con dibujo viejo
+
+| Qué | Dónde |
+|---|---|
+| Piso y paredes de la mazmorra `mzx` | dibujador de `mzx` (el `dunDraw` viejo sí usa `suelo/*`) |
+| Cofres, efectos y partículas | `D.fx`, `drawFX`, `glowSpr` |
+| Caravana, rebaños, peces, cadáveres, decoración por nivel | `drawCaravan`, `drawHerd`, `drawFish`, `drawCorpse`, `drawLvDeco` |
+| Niños dentro de las casas | dibujo en línea en el interior |
+| Íconos de recursos del HUD | siguen siendo emojis |
+| Biomas de los mundos abiertos, interiores | `owTile`, `mwTile`, `intDraw` |
+
+El código de dibujo viejo de criaturas y personajes queda solo como respaldo si falta una imagen. Los dibujos viejos de edificios (`DRAW`), `drawPersonOld`, `drawWiz`, `drawAvatarChibi` y el cuerpo de `icoDraw` se borraron.
 
 ## Archivos relacionados
-- `docs/disenos/index.html`: catálogo visual de los diseños actuales.
+- `docs/catalogo/*.png`: catálogo visual del arte actual (`tools/catalogo_arte.py`).
 - `pruebas/tManifest.js`: vuelve a medir todo. Se usa si cambia un dibujo.
 - `pruebas/tArte.js`: prueba que los PNG reemplacen a los originales.
