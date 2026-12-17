@@ -77,3 +77,4 @@
 
 ### 17 dic · build 5
 Portada de la app, ícono y datos del .exe. Pendiente P0: firma del .exe (B-20) y decidir dónde se distribuye (recomendado: itch.io para la beta, Steam para marzo).
+Decisión del usuario (17 dic): la beta se distribuye solo como .exe (no itch.io por ahora). Por lo tanto B-20 (firma / falsos positivos) es lo que más afecta a la distribución.
