@@ -2,6 +2,17 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## 2.0.0-beta6-navidad2 (build 4), 17 de diciembre de 2026
+- **Arte nuevo en el juego:** se integraron los diseños de referencia del usuario: 13 jefes, 19 enemigos, 13 animales, 19 edificios (más 10 que reusan uno de ellos), 3 árboles y 14 objetos del mundo. Estado y lista completa en ANIMATIONS.md.
+- **Sistema de animaciones (GVANIM):**
+  - Criaturas: estados conectados al combate real (preparación, golpe, daño, aturdido, muerte, aparición, alerta, caminar y correr). Hay 13 familias, cada una con su propio movimiento por partes: piernas, alas, brazos, capa y patas.
+  - Edificios: las banderas y las aspas son piezas que se mueven de verdad. Además hay humo, fuego, chispas, vapor, runas, portal, ventanas encendidas de noche, sombra que sigue al sol y rebote al subir de nivel.
+  - Árboles: se doblan desde la base con el viento y el roble suelta hojas.
+- **Visor de animaciones:** Configuración → Gráficos. Sirve para revisar cada entidad, animación, dirección, velocidad, nivel, día o noche y hitboxes, y para compararla con el dibujo viejo.
+- **Opción nueva:** «Animaciones: Completas / Reducidas / Mínimas».
+- **Peso:** el HTML pasó de 2.3 a 3.3 MB por el arte, ya reducido a paleta de 256 colores.
+- **Herramientas:** `tools/recortar_referencias.py`, `tools/construir_arte.py` e `tools/insertar_anim.py`. Pruebas nuevas: `tAnim` y `tTiras`.
+
 ## 2.0.0-beta6-navidad1 (build 3), 17 de diciembre de 2026
 - **Interfaz:**
   - La barra de arriba ahora cabe en pantallas de 1280 y 1366 px. Antes, el control de velocidad quedaba fuera de la pantalla.

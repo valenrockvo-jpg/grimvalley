@@ -9,6 +9,21 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 17 de diciembre (build 4, `2.0.0-beta6-navidad2`: arte nuevo y animaciones)
+
+| Prueba | Resultado |
+|---|---|
+| `tGuardado.js <http> 10` | **0 fallas de 10.** Con `file://` falló 1 de 10, igual que la versión anterior (1 de 10): es B-13 y no lo causó este build. Esperando 1.5 s antes de recargar: 0 de 10 |
+| `tMecanicas.js` | 7 de 7 OK; 0 errores de juego y 0 de página |
+| `tOrden.js` | 120 cuadros, 6 elementos ordenados por cuadro, 0 errores. Mientras estuvo B-19 daba 0 elementos: así se encontró |
+| `tArte.js` | Reemplazos correctos y vuelta al dibujo original correcta; 0 errores |
+| `tVentanas.js` | 51 de 54, las mismas 3 de antes (B-07 y B-08) |
+| `tAudit.js … 60` | 0 errores. Memoria: 10.3 → 12.6 → 12.4 MB, estable. 348 listeners, estables durante la prueba (antes 256; la diferencia probablemente son los `onload` de las 91 imágenes nuevas; falta confirmarlo) |
+| `tAnim.js` (nueva) | 91 imágenes y 101 claves. Pueblo con 10 edificios nuevos: 53 a 55 FPS. Mazmorra: 61 FPS. Muerte detectada y animada. **52 enemigos animados: 2.9 a 3.2 ms por dibujo.** 0 errores |
+| `tTiras.js` (nueva) | 16 casos × 8 cuadros revisados a ojo; se corrigieron el polvo del gólem y el exceso de chispas |
+
+Todo esto es en Chromium sin GPU. **Falta medirlo en la PC del usuario** (meta: 144 FPS a 2560×1440).
+
 ## Resultados del 17 de diciembre (build 3, `2.0.0-beta6-navidad1`)
 
 | Prueba | Qué revisa | Resultado |
@@ -45,4 +60,6 @@ node tVentanas.js
 node tOrden.js
 node tArte.js
 node tAudit.js http://127.0.0.1:8765/grimvalley-pc.html 60
+node tAnim.js http://127.0.0.1:8765/grimvalley-pc.html /tmp
+node tTiras.js http://127.0.0.1:8765/grimvalley-pc.html /tmp/tiras.png
 ```

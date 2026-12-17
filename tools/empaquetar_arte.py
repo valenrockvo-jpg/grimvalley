@@ -33,6 +33,12 @@ def main():
         for clave, e in man.items():
             if clave.startswith('_'):
                 continue
+            if 'alias' in e:  # usa la imagen de otra clave (por ejemplo, la herrería para la armería)
+                if e['alias'] not in man:
+                    errores.append(f'{clave}: el alias {e["alias"]} no existe')
+                else:
+                    datos[clave] = {k: v for k, v in e.items()}
+                continue
             ruta = os.path.join(ARTE, e['file'])
             if not os.path.exists(ruta):
                 errores.append(f'{clave}: falta {e["file"]}')
@@ -49,8 +55,18 @@ def main():
             if w < e['fw'] * cuadros or h < e['fh'] * filas:
                 errores.append(f'{clave}: la imagen mide {w}x{h} y necesita al menos {e["fw"]*cuadros}x{e["fh"]*filas}')
                 continue
-            d = {k: e[k] for k in ('fw', 'fh', 'ox', 'oy') }
+            d = {k: v for k, v in e.items() if k not in ('file', 'parts')}  # incluye sc, fam, mira, fx, luces, pal
             d['anims'] = an
+            if e.get('parts'):
+                d['parts'] = []
+                for pz in e['parts']:
+                    rp = os.path.join(ARTE, pz['file'])
+                    if not os.path.exists(rp):
+                        errores.append(f'{clave}: falta la pieza {pz["file"]}')
+                        continue
+                    q = {k: v for k, v in pz.items() if k != 'file'}
+                    q['src'] = 'data:image/png;base64,' + base64.b64encode(open(rp, 'rb').read()).decode()
+                    d['parts'].append(q)
             d['flip'] = e.get('flip', True)
             d['src'] = 'data:image/png;base64,' + base64.b64encode(b).decode()
             datos[clave] = d

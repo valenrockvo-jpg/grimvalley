@@ -33,6 +33,7 @@
 - [x] Se volvió a aplicar el arreglo del orden de dibujo (`DRAWQ`/`s10Defer`): en cada cuadro, 6 elementos se ordenan ahora por altura junto con los personajes.
 - [x] **Arte reemplazable (GVART):** los PNG reemplazan a enemigos, jefes, animales, edificios y árboles sin tocar las mecánicas. Incluye la herramienta `tools/empaquetar_arte.py`, la carpeta `arte/` y `ASSET_MANIFEST.md`, con 312 recursos medidos.
 - [x] Pruebas automáticas nuevas: `tMecanicas`, `tVentanas`, `tOrden`, `tArte`, `tAudit`, `tManifest`, `tMaz`.
+- [x] **Arte nuevo y animaciones (build 4):** los diseños de referencia del usuario están integrados. Tienen animación por partes conectada al combate real, efectos de edificios, árboles con viento, visor de depuración y la opción «Animaciones». El detalle y lo que falta están en **ANIMATIONS.md**.
 
 ## Pendiente
 
@@ -52,7 +53,9 @@
   - un sonido distinto según el material.
   - Antes de tocar nada, medir qué hay hoy.
 - [ ] **Tutorial más práctico:** hoy son 12 pasos de texto. Hay que guiar con acciones (ir a X, golpear Y) y revisar que esté al día.
-- [ ] **Conectar animaciones en GVART:** `attack` cuando el enemigo ataca y `die` cuando muere.
+- [x] ~~Conectar `attack` y `die`~~: hecho en GVANIM para el arte nuevo (build 4). Las hojas de fotogramas con `anims.attack` y `anims.die` todavía no se reproducen: hoy no hay ninguna.
+- [ ] **Arte que falta para animar bien:** hojas de fotogramas reales. La lista por prioridad está en ANIMATIONS.md.
+- [ ] **Usuario:** revisar las asignaciones «elegidas por parecido» de ANIMATIONS.md (por ejemplo, el trol del musgo usa el gólem de musgo).
 - [ ] **Hacer reemplazables con GVART:** el P1, los aldeanos, el Errante, los íconos de objetos, los suelos y las mazmorras (lista en ASSET_MANIFEST.md).
 - [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
 - [ ] Textos cortados a 390 px en `dex` («Monstruos 0/73») y `vils` (botón Ficha). Es la versión de celular.
@@ -66,6 +69,8 @@
 - [ ] Steam.
 
 ## Seguir desde aquí
-1. ✅ Publicado: build 3 (`2.0.0-beta6-navidad1`), commit c745d77.
+1. ✅ Publicado: build 4 (`2.0.0-beta6-navidad2`): arte nuevo y animaciones. Antes, el build 3 (c745d77).
+   - Para cambiar el arte: `python3 tools/construir_arte.py && python3 tools/empaquetar_arte.py`.
+   - Para cambiar el motor: editar `arte/gvanim.js` y correr `python3 tools/insertar_anim.py`.
 2. Seguir con los P0 en el orden de la lista. Lo siguiente es una prueba automática de enemigos atascados y otra de partidas dañadas.
 3. Antes de publicar, correr siempre: `tGuardado` (0 fallas), `tMecanicas` (todo OK), `tVentanas`, `tOrden`, `tArte` y `tAudit`.

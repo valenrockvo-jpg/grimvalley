@@ -416,6 +416,25 @@ El lienzo mide 22×28. El juego lo inclina con el viento moviendo la copa, y eso
 | `arbol/1` | Árbol variante 1 | 22×28 | 11,27 | Árbol del pueblo (se mece con el viento); también arbol/1_nieve |
 | `arbol/2` | Árbol variante 2 | 22×28 | 11,27 | Árbol del pueblo (se mece con el viento); también arbol/2_nieve |
 
+## Arte en alta resolución y animación por partes (build 4)
+
+Además de las hojas de fotogramas de arriba, el motor acepta **un solo dibujo en alta resolución** y lo anima por partes. Así entraron los diseños de referencia (ver ANIMATIONS.md).
+
+Campos extra en `arte/arte.json` (los genera `tools/construir_arte.py`):
+
+| Campo | Qué es |
+|---|---|
+| `sc` | Píxeles del PNG por píxel del mundo. Con `sc: 4`, un PNG de 48×56 ocupa 12×14 en el juego y conserva el detalle, porque la cámara amplía unas 3 veces y la pantalla puede tener el doble de densidad. Sin `sc`, vale 1, como en las hojas de arriba. |
+| `fam` | Familia de animación: `bipedo`, `agil`, `mago`, `pesado`, `espectro`, `limo`, `salta`, `vuela`, `ave`, `arana`, `gusano`, `ojo`, `cuadrupedo`, `edif` o `arbol`. |
+| `mira` | Hacia dónde mira el dibujo: `1` derecha, `-1` izquierda, `0` de frente (no se voltea). |
+| `pal` | Colores principales del dibujo; se usan para las partículas al morir. |
+| `alias` | Usa la imagen de otra clave. Ejemplo: `edif/smithy` → `edif/forge`. Con `esc` se achica si la casilla es más chica. |
+| `parts` | Piezas móviles separadas del dibujo, cada una en su propio PNG: `bandera` (ondea, sujeta del lado del mástil) o `aspas` (gira sobre `cx`,`cy`). |
+| `fx` | Efectos por edificio en coordenadas de 0 a 1 del dibujo: `humo`, `fuego`, `chispas`, `vapor`, `burbujas`, `pulso`, `runas`, `aserrin` o `portal`. |
+| `luces` | Ventanas iluminadas (x, y, radio). Se detectan solas en el dibujo y se encienden de noche. |
+
+Si el equipo de arte entrega **hojas de fotogramas de verdad** para una clave, tienen prioridad: se pone `fam` vacío y `anims` con las filas, y el motor reproduce esos fotogramas.
+
 ## Todavía no se pueden reemplazar (pendiente del motor)
 
 Estos gráficos se dibujan dentro de funciones grandes y en capas, y todavía no pasan por GVART. Para la beta se quedan con su dibujo actual. Conectarlos es una tarea P1/P2 en PROGRESS.md.
