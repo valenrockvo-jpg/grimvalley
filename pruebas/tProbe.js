@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1100,height:700}})).newPage();
+await p.addInitScript(()=>{localStorage.setItem('grim-tips','{"__off":1}');localStorage.setItem('grim-sc','1')});
+await p.goto('http://127.0.0.1:8765/grimvalley-pc.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>window.dreamcity.ow('new',0));await p.waitForTimeout(300);await p.click('[data-act=startnew]');await p.waitForTimeout(2000);
+const r=await p.evaluate(()=>window.__gvdbg(`(function(){var o={};
+o.T=Object.keys(T).length+' '+Object.keys(T).slice(0,8).map(function(k){return k+'='+T[k].n+'/'+(T[k].cat||'')}).join(', ');
+o.cats=Object.keys(Object.keys(T).reduce(function(a,k){a[T[k].cat||T[k].c||'?']=1;return a},{})).join(',');
+o.tkeys=Object.keys(T.house||T[Object.keys(T)[0]]).join(',');
+o.MON2=Object.keys(MON2).length+' '+Object.keys(MON2).slice(0,6).join(',')+' | '+JSON.stringify(MON2[Object.keys(MON2)[0]]).slice(0,200);
+o.BOSS2=typeof BOSS2!=='undefined'?Object.keys(BOSS2).length+' '+Object.keys(BOSS2).join(',')+' | '+JSON.stringify(BOSS2[Object.keys(BOSS2)[0]]).slice(0,200):'-';
+o.CLS=CLS.map(function(c){return c[0]}).join(',');
+o.fauna=Object.keys(S.fauna.reduce(function(a,f){a[f.k]=1;return a},{})).join(',')+' | '+JSON.stringify(S.fauna[0]).slice(0,200);
+o.OWM=typeof OWM!=='undefined'?Object.keys(OWM).join(','):'-';
+o.pop=S.pop.length+' '+JSON.stringify(S.pop[0]).slice(0,200)+' VIL '+JSON.stringify(VIL[S.pop[0].id]).slice(0,200);
+o.tierOf=String(tierOf).slice(0,200);o.sprite=String(sprite).slice(0,300);
+return JSON.stringify(o,null,1)})()`));
+console.log(r);await b.close()})();

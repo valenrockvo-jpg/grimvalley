@@ -1,0 +1,113 @@
+<meta charset="utf-8">
+<title>Diseños de Grimvalley</title>
+<meta name="claude:search" content="Catálogo visual de todos los diseños en pixel art del juego Grimvalley: edificios, árboles, animales, enemigos, jefes, las clases del personaje P1, aldeanos y el mapa del pueblo. Cada imagen sale del propio código del juego. Se puede filtrar por tipo de edificio y buscar por nombre. Parecido a una guía de sprites o un bestiario de un juego.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13101a;--bg2:#1c1726;--card:#221c2e;--line:#3a3048;--ink:#ece2cc;--mute:#a99db8;--gold:#e8b84a;--blood:#c0394a}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Pixelify Sans','Alegreya Sans',sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px);color:var(--gold)}
+h2{font-size:clamp(28px,4vw,38px);color:var(--ink)}
+.hero{background:#0b0910;padding-bottom:0}
+.hero p{max-width:62ch;color:var(--mute);margin:12px 0 0}
+.map{margin-top:24px;border:2px solid var(--line);border-bottom:0;display:block;width:100%;height:clamp(220px,42vh,460px);object-fit:cover;image-rendering:pixelated;background:#0b0910}
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
+.nums b{font:700 28px 'Pixelify Sans',sans-serif;color:var(--gold);display:block;line-height:1}
+.nums span{color:var(--mute);font-size:14px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-block:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg2);z-index:6}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--gold);outline-offset:-2px}
+section+section{border-top:1px solid var(--line)}
+.lead{color:var(--mute);margin:8px 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pic{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:90px;background:radial-gradient(circle at 50% 70%,#2d2540,transparent 70%);width:100%;border-radius:6px;padding:8px 4px;flex-wrap:wrap}
+.pic img{image-rendering:pixelated;max-width:100%;height:auto}
+.c b{font-weight:700;font-size:15px;line-height:1.2}
+.c small{color:var(--mute);font-size:13px}
+.tag{font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.tools button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;font:500 15px 'Alegreya Sans',sans-serif;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.tools button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=search]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;font-size:16px;flex:1 1 220px;max-width:340px}
+.lv{font-size:12px;color:var(--mute)}
+.wide img{width:100%;image-rendering:pixelated;border-radius:6px;border:1px solid var(--line)}
+.note{border-left:3px solid var(--blood);padding:10px 14px;background:var(--bg2);color:var(--mute);max-width:80ch}
+.empty{color:var(--mute);padding:20px 0}
+#loading{color:var(--mute);margin-top:12px}
+</style>
+
+<header class="band hero"><div class="wrap">
+  <h1>Diseños de Grimvalley</h1>
+  <p>Todo lo que se dibuja en el juego, sacado directo de su código: edificios, árboles, animales, enemigos, jefes, las clases del P1 y los aldeanos. Versión 2.0.0-beta6-avance2.</p>
+  <div class="nums" id="nums"></div>
+  <p id="loading">Cargando imágenes…</p>
+  <img class="map" id="mapa" alt="El pueblo de Grimvalley dentro del juego">
+</div></header>
+
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+<main id="main"></main>
+
+<section class="band"><div class="wrap">
+  <h2>Lo que este documento no muestra</h2>
+  <p class="note">Los mundos exteriores (biomas), el interior de las mazmorras, las salas, los objetos e iconos y los efectos todavía no están aquí: se dibujan dentro de escenas completas y hay que sacarlos aparte. Cada imagen está quieta; en el juego muchas se mueven, cambian con el nivel, el equipo o la estación. Los aldeanos salen distintos en cada partida (pelo, ropa).</p>
+</div></section>
+
+<script>
+{
+const SEC=[
+ ['p1u','El P1','Así se ve el P1 hoy en el juego: un aspecto universal con piel, pelo, camisa, pantalón y zapatos a elegir. Estas son 8 combinaciones.'],
+ ['p1','Diseños de las 28 clases','Cada clase tiene su propio diseño en el código, pero ahora el juego obliga al P1 a usar el aspecto universal de arriba, así que estos no se ven al jugar.'],
+ ['aldeano','Aldeanos','Aldeanos de una partida nueva. Cambian de pelo y ropa en cada partida.'],
+ ['enemigo','Enemigos','Los enemigos de las mazmorras y del mundo, con su vida y daño.'],
+ ['jefe','Jefes','Los jefes de las mazmorras y de la historia.'],
+ ['animal','Animales','La fauna del pueblo y del bosque.'],
+ ['arbol','Árboles','Los árboles del mapa (con y sin nieve).'],
+ ['edif','Edificios','Cada edificio en nivel 1 y en nivel 4 (la Sala del Tributo, en su nivel máximo).'],
+ ['mapa','Terreno y ríos','El suelo del pueblo: pasto, caminos y el río.']];
+const AN={fish:'Pez',deer:'Ciervo',boar:'Jabalí',rabbit:'Conejo',goat:'Cabra',wolf:'Lobo',dog:'Perro',cat:'Gato',horse:'Caballo',chicken:'Gallina',fox:'Zorro',stag:'Venado',bear:'Oso',squirrel:'Ardilla',hedgehog:'Erizo',badger:'Tejón',owl:'Búho',duck:'Pato',frog:'Rana',turtle:'Tortuga',lynx:'Lince',moose:'Alce',bison:'Bisonte',sheep:'Oveja',pig:'Cerdo',butterfly:'Mariposa'};
+const CAT={hall:'Sala',prod:'Producción',res:'Recursos',food:'Comida',shop:'Tiendas',home:'Casas',def:'Defensa',mil:'Militar',civ:'Cívicos',deco:'Decoración',mat:'Materiales'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scale=(o,max)=>Math.max(1,Math.min(8,Math.floor(max/Math.max(o.w,o.h))));
+const img=(o,max)=>{const s=scale(o,max);return `<img src="${o.src}" width="${o.w*s}" height="${o.h*s}" alt="${esc(o.n)}" loading="lazy">`};
+let all=[],edCat='todos',q='';
+function card(o,max,sub){return `<div class="c"><div class="pic">${img(o,max)}</div><b>${esc(o.n)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`}
+function edifHTML(){
+  const by={};all.filter(o=>o.cat==='edif').forEach(o=>{const k=o.id.replace(/_\d+$/,'');(by[k]=by[k]||[]).push(o)});
+  const rows=Object.values(by).filter(l=>{const c=(l[0].x||'').split('|')[0];return (edCat==='todos'||c===edCat)&&(!q||l[0].n.toLowerCase().includes(q))});
+  if(!rows.length)return '<p class="empty">Ningún edificio coincide con la búsqueda.</p>';
+  return rows.map(l=>{const c=(l[0].x||'').split('|')[0];return `<div class="c"><div class="pic">${l.map(o=>`<span>${img(o,130)}<br><span class="lv">nivel ${esc((o.x||'').split('|')[1])}</span></span>`).join('')}</div><b>${esc(l[0].n)}</b><small>${esc(CAT[c]||c)}</small></div>`}).join('');
+}
+function render(){
+  const m=document.getElementById('main');
+  m.innerHTML=SEC.map(([k,t,d])=>{
+    const L=all.filter(o=>o.cat===k);
+    let body;
+    if(k==='edif'){const cats=['todos',...new Set(L.map(o=>(o.x||'').split('|')[0]))];
+      body=`<div class="tools"><input type="search" id="buscar" placeholder="Buscar edificio…" aria-label="Buscar edificio" value="${esc(q)}">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===edCat}">${esc(c==='todos'?'Todos':CAT[c]||c)}</button>`).join('')}</div><div class="grid big" id="edifs">${edifHTML()}</div>`}
+    else if(k==='mapa')body=`<div class="grid big wide">${L.map(o=>`<div class="c"><img src="${o.src}" alt="${esc(o.n)}" loading="lazy"><b>${esc(o.n)}</b></div>`).join('')}</div>`;
+    else body=`<div class="grid${k==='jefe'?' big':''}">${L.map(o=>card(k==='animal'?{...o,n:AN[o.id]||o.n}:o,k==='jefe'?200:k==='p1'||k==='p1u'||k==='aldeano'?120:110,o.x)).join('')}</div>`;
+    return `<section class="band" id="${k}"><div class="wrap"><h2>${esc(t)} <span class="tag">${k==='edif'?L.length/2:L.length}</span></h2><p class="lead">${esc(d)}</p>${body}</div></section>`}).join('');
+  const s=document.getElementById('buscar');
+  if(s)s.addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();document.getElementById('edifs').innerHTML=edifHTML()});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;edCat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('edifs').innerHTML=edifHTML()});
+}
+fetch('catalogo.json').then(r=>r.json()).then(d=>{
+  all=d;document.getElementById('loading').hidden=true;
+  const mapa=d.find(o=>o.id==='escena')||d.find(o=>o.id==='pueblo');if(mapa)document.getElementById('mapa').src=mapa.src;
+  const n=k=>d.filter(o=>o.cat===k).length;
+  document.getElementById('nums').innerHTML=[[n('edif')/2,'edificios'],[n('enemigo'),'enemigos'],[n('jefe'),'jefes'],[n('p1'),'clases'],[n('aldeano'),'aldeanos'],[n('animal'),'animales']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  document.getElementById('nav').innerHTML=SEC.map(([k,t])=>`<a href="#${k}">${esc(t.replace('Diseños de las 28 clases','Clases'))}</a>`).join('');
+  render();
+  if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+}).catch(()=>{document.getElementById('loading').textContent='No se pudieron cargar las imágenes. Recarga la página.'});
+}
+</script>
