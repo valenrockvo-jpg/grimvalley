@@ -1,6 +1,6 @@
 # Grimvalley
 
-Antes de hacer cualquier cosa, lee `docs/TRASPASO.md`. Ahí está el estado del proyecto, las reglas, los pendientes y cómo publicar.
+Antes de hacer cualquier cosa, lee `docs/TRASPASO.md` y luego `PROGRESS.md` (sección «Seguir desde aquí»). También están BUGS.md, TESTING.md, CHANGELOG.md y ASSET_MANIFEST.md.
 
 Reglas mínimas:
 - Escríbele al usuario en español informal y mándale avisos cortos de avance.

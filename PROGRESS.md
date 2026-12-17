@@ -1,0 +1,71 @@
+# PROGRESS: Operación Navidad (beta pública del 25 de diciembre de 2026)
+
+> **Si eres un agente que retoma el trabajo:** lee primero `docs/TRASPASO.md`, que trae las reglas, la arquitectura y cómo publicar. Después lee este archivo. La sección «Seguir desde aquí» dice exactamente dónde quedó el trabajo.
+
+**Objetivo:** una beta pública estable y jugable para el 25 de diciembre. Se mejora lo que ya existe; no se reconstruye todo. Se mantiene la identidad sandbox y **no se vuelve a la campaña lineal**. El contenido de historia que ya está y funciona se conserva.
+
+**Prioridades:**
+- **P0:** imprescindible para publicar.
+- **P1:** mejora la experiencia de forma importante.
+- **P2:** queda para después de la beta.
+
+## Calendario
+| Fechas | Qué toca | Estado |
+|---|---|---|
+| 17–18 dic | Auditoría y errores críticos | **En curso:** auditoría hecha, primeros arreglos publicados |
+| 19–20 dic | Pulido de mecánicas y *game feel* | Pendiente |
+| 21–22 dic | Contenido, interfaces e integración del arte | Pendiente |
+| 23–24 dic | Solo pruebas, optimización y correcciones. **No se agregan mecánicas nuevas** | Pendiente |
+| 25 dic | Se compila la beta | Pendiente |
+
+## Hecho (con evidencia en TESTING.md)
+- [x] Respaldo antes de cambiar nada: etiqueta git `respaldo-antes-reconstruccion`.
+- [x] Auditoría de código, ejecución, memoria, ventanas y mecánicas (resultados en BUGS.md y TESTING.md).
+- [x] **Rendimiento (build 2):**
+  - el ritmo de cuadros ya no da saltos;
+  - FPS «Monitor» por defecto y opción «Ilimitado» en la app de Windows;
+  - resolución automática con tope de 2.2 millones de píxeles;
+  - las luces y la niebla salen de una caché.
+- [x] **Barra de arriba (HUD):** cabe a 1280 y 1366 px. Antes necesitaba 1426 px y el control de velocidad quedaba fuera de la pantalla.
+- [x] El resaltado del tutorial ya no tapa las ventanas abiertas.
+- [x] Los avisos se limitan a 2 tarjetas a la derecha y 3 abajo.
+- [x] El material «m_mith» se muestra como «⚪ Mithril». «Pico/Hacha de mítico» pasó a «Pico/Hacha de mithril».
+- [x] Se volvió a aplicar el arreglo del orden de dibujo (`DRAWQ`/`s10Defer`): en cada cuadro, 6 elementos se ordenan ahora por altura junto con los personajes.
+- [x] **Arte reemplazable (GVART):** los PNG reemplazan a enemigos, jefes, animales, edificios y árboles sin tocar las mecánicas. Incluye la herramienta `tools/empaquetar_arte.py`, la carpeta `arte/` y `ASSET_MANIFEST.md`, con 312 recursos medidos.
+- [x] Pruebas automáticas nuevas: `tMecanicas`, `tVentanas`, `tOrden`, `tArte`, `tAudit`, `tManifest`, `tMaz`.
+
+## Pendiente
+
+### P0 (imprescindible para el 25)
+- [ ] **Probar en un Windows real** con el usuario: que el .exe abra, que guarde y que se actualice solo. Hasta ahora todo se probó en el Chromium de Linux.
+- [ ] **Pruebas de juego real**, no solo de humo. Hay que jugar una partida nueva unos 30 minutos con teclado: moverse, recolectar, construir, fabricar, entrar a la mazmorra, pelear sin atajos, salir, guardar y cargar. Anotar cada problema.
+- [ ] **Combate sin atajos:** pelear contra el jefe Rey Esqueleto con el equipo inicial y ver si se puede ganar, si es justo y si los golpes conectan.
+- [ ] **Colisiones y enemigos atascados:** una prueba automática que mueva enemigos durante N segundos en cada tipo de mazmorra y mida cuántos quedan quietos lejos del jugador.
+- [ ] **Partidas dañadas:** ver qué pasa si la ranura guardada tiene JSON roto. Nunca debe sobrescribir una partida válida sin respaldo.
+- [ ] **Versión del juego en la pantalla de título** y aviso de «beta» con un enlace para reportar errores.
+
+### P1 (importante)
+- [ ] **Game feel:**
+  - congelar la pantalla un instante al golpear (*hit-stop*);
+  - sacudir la cámara poco (respetando la opción «Temblor»);
+  - partículas al recolectar y al minar;
+  - un sonido distinto según el material.
+  - Antes de tocar nada, medir qué hay hoy.
+- [ ] **Tutorial más práctico:** hoy son 12 pasos de texto. Hay que guiar con acciones (ir a X, golpear Y) y revisar que esté al día.
+- [ ] **Conectar animaciones en GVART:** `attack` cuando el enemigo ataca y `die` cuando muere.
+- [ ] **Hacer reemplazables con GVART:** el P1, los aldeanos, el Errante, los íconos de objetos, los suelos y las mazmorras (lista en ASSET_MANIFEST.md).
+- [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
+- [ ] Textos cortados a 390 px en `dex` («Monstruos 0/73») y `vils` (botón Ficha). Es la versión de celular.
+- [ ] Reducir los 96 `setInterval` y 33 bucles de `requestAnimationFrame`. Muchos actualizan el DOM aunque no haga falta.
+- [ ] `drawAvatar` llama a `getImageData` 3 veces por cuadro (en `spriteShade` y `scale2x`): se puede guardar en caché.
+
+### P2 (después de la beta)
+- [ ] Separar `grimvalley-pc.html` en módulos. Hoy tiene 13 900 líneas y 514 envolturas `var o=f;f=function`.
+- [ ] Rediseñar todos los biomas y mazmorras con el arte nuevo.
+- [ ] APK de Android con una llave nueva (avisar al usuario que exporte sus partidas primero).
+- [ ] Steam.
+
+## Seguir desde aquí
+1. Commit y push de todo lo de arriba: build 3 (`2.0.0-beta6-navidad1`).
+2. Seguir con los P0 en el orden de la lista. Lo siguiente es una prueba automática de enemigos atascados y otra de partidas dañadas.
+3. Antes de publicar, correr siempre: `tGuardado` (0 fallas), `tMecanicas` (todo OK), `tVentanas`, `tOrden`, `tArte` y `tAudit`.

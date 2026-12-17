@@ -1,0 +1,28 @@
+{
+ "_LEEME": "Una entrada por recurso. Ver ASSET_MANIFEST.md. Las claves que empiezan con _ se ignoran.",
+ "_ejemplo/enemigo/bat": {
+  "file": "enemigos/bat.png",
+  "fw": 16,
+  "fh": 14,
+  "ox": 8,
+  "oy": 12,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 10
+   },
+   "hit": {
+    "row": 2,
+    "frames": 2,
+    "fps": 12
+   }
+  },
+  "flip": true
+ }
+}

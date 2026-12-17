@@ -203,7 +203,7 @@ Repositorio **público**: `https://github.com/valenrockvo-jpg/grimvalley`, rama 
   - Hay que cambiar sus instrucciones para que trabajen sobre este repositorio, o borrarlas. **Antes, pregúntale al usuario.**
 - **Sobre el 25 de diciembre:** la historia, el rediseño de mundos y las revisiones no caben todos con calidad. Dile al usuario qué entra y qué no.
 
-## 9. Por dónde seguir
+## 9. Por dónde seguir (lo más actual está en PROGRESS.md)
 1. Clona el repositorio, o confirma que lo tienes, y corre `tGuardado.js` para ver que todo arranca.
 2. Pregúntale al usuario:
    - si el .exe de la build 2 le abrió;
