@@ -5,6 +5,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"os"
 	"path/filepath"
 
 	webview2 "github.com/jchv/go-webview2"
@@ -20,6 +21,10 @@ func main() {
 		return
 	}
 	go http.Serve(ln, rutas())
+	if leerConfig().Ilimitado {
+		os.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "--disable-gpu-vsync --disable-frame-rate-limit")
+		log.Println("FPS ilimitados (sin vsync)")
+	}
 
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		DataPath:  filepath.Join(dirDatos, "navegador"),

@@ -38,7 +38,14 @@ type infoVersion struct {
 	URL     string `json:"url"`
 	SHA256  string `json:"sha256"`
 	Notas   string `json:"notas"`
+	// La app también se puede actualizar a sí misma.
+	App       int    `json:"app"`
+	AppURL    string `json:"app_url"`
+	AppSHA256 string `json:"app_sha256"`
 }
+
+// Versión del lanzador (.exe). Sube cuando cambia el código en Go.
+const versionApp = 2
 
 var (
 	dirDatos  string
@@ -112,7 +119,30 @@ func rutas() http.Handler {
 		w.Header().Set("Cache-Control", "no-store")
 		http.ServeFile(w, r, ultimo)
 	})
+	m.HandleFunc("/__cfg", func(w http.ResponseWriter, r *http.Request) {
+		var c config
+		if r.Method != http.MethodPost || r.Header.Get("X-Grimvalley") != "1" || json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&c) != nil {
+			http.Error(w, "no", http.StatusBadRequest)
+			return
+		}
+		b, _ := json.Marshal(c)
+		escribirSeguro(filepath.Join(dirDatos, "config.json"), b)
+		w.WriteHeader(http.StatusNoContent)
+	})
 	return m
+}
+
+// config son ajustes que el lanzador aplica al abrir (los elige el jugador dentro del juego).
+type config struct {
+	Ilimitado bool `json:"ilimitado"` // FPS sin sincronía vertical
+}
+
+func leerConfig() (c config) {
+	b, err := os.ReadFile(filepath.Join(dirDatos, "config.json"))
+	if err == nil {
+		json.Unmarshal(b, &c)
+	}
+	return
 }
 
 var ultimoGuardado string
@@ -177,6 +207,7 @@ func buscarActualizacion(avisar func(string)) {
 	}
 	time.Sleep(5 * time.Second)
 	cli := &http.Client{Timeout: 2 * time.Minute}
+	actualizarApp(cli)
 	nueva, err := bajarVersion(cli)
 	if err != nil {
 		log.Println("actualización:", err)
@@ -250,11 +281,14 @@ func bajarVersion(cli *http.Client) (*infoVersion, error) {
 // 2) Cada minuto, al ocultar o cerrar, manda una copia de las partidas a disco.
 const scriptRespaldo = `(function(){
 if(location.hostname!=='127.0.0.1')return;
+window.__gvApp=1;
 var PFX='dreamtown-';
 function claves(){var o={},n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PFX)===0){o[k]=localStorage.getItem(k);n++}}}catch(e){}return n?o:null}
 try{if(!claves()){var x=new XMLHttpRequest();x.open('GET','/__respaldo',false);x.send();
  if(x.status===200){var d=JSON.parse(x.responseText),n=0;for(var k in d){if(k.indexOf(PFX)===0){localStorage.setItem(k,d[k]);n++}}if(n)window.__gvRestaurado=n}}}catch(e){}
-function enviar(fin){var o=claves();if(!o)return;var b=JSON.stringify(o);
+function cfg(){try{var gx=(JSON.parse(localStorage.getItem('grim-opt'))||{}).gx||{},u=gx.fps==='u';if(u===window.__gvU)return;window.__gvU=u;fetch('/__cfg',{method:'POST',body:JSON.stringify({ilimitado:u}),keepalive:true,headers:{'X-Grimvalley':'1'}})}catch(e){}}
+setInterval(cfg,3000);
+function enviar(fin){cfg();var o=claves();if(!o)return;var b=JSON.stringify(o);
  try{if(fin){fetch('/__respaldo',{method:'POST',body:b,keepalive:b.length<60000,headers:{'X-Grimvalley':'1'}});return}
  var x=new XMLHttpRequest();x.open('POST','/__respaldo',true);x.setRequestHeader('X-Grimvalley','1');x.send(b)}catch(e){}}
 setInterval(function(){enviar(false)},60000);
@@ -263,3 +297,52 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 window.__gvAvisoApp=function(t){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:#1b1622;color:#e8dcc0;border:2px solid #8a6d3b;padding:10px 16px;font:14px monospace;max-width:80%;text-align:center;cursor:pointer';d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},15000)}catch(e){}};
 addEventListener('load',function(){setTimeout(function(){enviar(false)},5000);if(window.__gvRestaurado)window.__gvAvisoApp('Se recuperaron tus partidas desde la copia de respaldo ('+window.__gvRestaurado+' datos).')});
 })();`
+
+// actualizarApp baja un .exe nuevo si version.json trae uno más nuevo y lo deja
+// en lugar del actual (Windows deja renombrar un .exe que está abierto).
+// Se usa la próxima vez que se abra el juego.
+func actualizarApp(cli *http.Client) {
+	exe, err := os.Executable()
+	if err != nil {
+		return
+	}
+	os.Remove(exe + ".viejo")
+	resp, err := cli.Get(urlActualizacion + "?a=" + fmt.Sprint(time.Now().Unix()))
+	if err != nil {
+		return
+	}
+	var v infoVersion
+	err = json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&v)
+	resp.Body.Close()
+	if err != nil || v.App <= versionApp || v.AppURL == "" || v.AppSHA256 == "" {
+		return
+	}
+	r2, err := cli.Get(v.AppURL)
+	if err != nil {
+		log.Println("app:", err)
+		return
+	}
+	defer r2.Body.Close()
+	b, err := io.ReadAll(io.LimitReader(r2.Body, 200<<20))
+	s := sha256.Sum256(b)
+	if err != nil || r2.StatusCode != 200 || !strings.EqualFold(hex.EncodeToString(s[:]), v.AppSHA256) || len(b) < 1<<20 || string(b[:2]) != "MZ" {
+		log.Println("app: descarga mala, no se usa")
+		return
+	}
+	nuevo := exe + ".nuevo"
+	if err := os.WriteFile(nuevo, b, 0o755); err != nil {
+		log.Println("app:", err)
+		return
+	}
+	if err := os.Rename(exe, exe+".viejo"); err != nil {
+		log.Println("app:", err)
+		os.Remove(nuevo)
+		return
+	}
+	if err := os.Rename(nuevo, exe); err != nil {
+		os.Rename(exe+".viejo", exe)
+		log.Println("app:", err)
+		return
+	}
+	log.Printf("app actualizada a la versión %d (se usa al reabrir)", v.App)
+}

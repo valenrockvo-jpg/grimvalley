@@ -1,11 +1,17 @@
 #!/bin/bash
-# Prepara una versión nueva para que la app de Windows la descargue sola.
+# Publica una versión nueva para que la app de Windows la descargue sola.
 # uso: app-windows/publicar.sh <build> "<version>"   (build = número que siempre sube)
+# Compila también Grimvalley.exe y lo deja en descargas/ (la app se actualiza a sí misma
+# cuando versionApp en main.go sube).
 set -e
 cd "$(dirname "$0")/.."
 B="$1"; V="$2"; [ -n "$B" ] && [ -n "$V" ] || { echo "uso: $0 <build> <version>"; exit 1; }
-mkdir -p publicado
+RAW=https://raw.githubusercontent.com/valenrockvo-jpg/grimvalley/main
+mkdir -p publicado descargas
 cp grimvalley-pc.html publicado/grimvalley.html
+(cd app-windows && GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w -X main.urlActualizacion=$RAW/publicado/version.json" -o ../descargas/Grimvalley.exe .)
+APP=$(grep -o 'const versionApp = [0-9]*' app-windows/main.go | grep -o '[0-9]*$')
 H=$(sha256sum publicado/grimvalley.html | cut -d' ' -f1)
-printf '{"build":%s,"version":"%s","sha256":"%s"}\n' "$B" "$V" "$H" > publicado/version.json
+HA=$(sha256sum descargas/Grimvalley.exe | cut -d' ' -f1)
+printf '{"build":%s,"version":"%s","sha256":"%s","app":%s,"app_url":"%s/descargas/Grimvalley.exe","app_sha256":"%s"}\n' "$B" "$V" "$H" "$APP" "$RAW" "$HA" > publicado/version.json
 cat publicado/version.json

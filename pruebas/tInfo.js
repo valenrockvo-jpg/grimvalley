@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1.5});const p=await c.newPage();
+await p.addInitScript(()=>{localStorage.setItem('grim-tips','{"__off":1}');localStorage.setItem('grim-sc','1');
+ const o=CanvasRenderingContext2D.prototype;window.__cnt={};['drawImage','fillRect','getImageData','putImageData','fillText','createPattern','createLinearGradient','createRadialGradient'].forEach(k=>{const f=o[k];o[k]=function(){window.__cnt[k]=(window.__cnt[k]||0)+1;return f.apply(this,arguments)}})});
+await p.goto('http://127.0.0.1:8765/grimvalley-pc.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>window.dreamcity.ow('new',0));await p.waitForTimeout(300);await p.click('[data-act=startnew]');await p.waitForTimeout(3000);
+const r=await p.evaluate(async()=>{for(const k in __cnt)__cnt[k]=0;let n=0;await new Promise(res=>{const t0=performance.now();(function f(){n++;if(performance.now()-t0<2000)requestAnimationFrame(f);else res()})()});
+ const cs=[...document.querySelectorAll('canvas')].filter(c=>c.offsetParent).map(c=>c.id+'#'+c.className+' '+c.width+'x'+c.height+' css '+c.clientWidth+'x'+c.clientHeight);
+ const per={};for(const k in __cnt)per[k]=Math.round(__cnt[k]/n);return {frames:n,per,cs,dpr:devicePixelRatio,timers:0}});
+console.log(JSON.stringify(r,null,1));await b.close()})();
