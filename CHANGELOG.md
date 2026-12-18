@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 15 · 2.0.0-beta6-navidad12 (18 dic 2026)
+- **Interiores:** «Primeros pasos» ya no tapa el nombre del lugar y, en PC, los avisos flotantes salen arriba en vez de encima de la barra con «Salir».
+- **Pruebas:** `tMundos.js` (los 7 mundos abiertos). Se probó cerrar el juego dentro de una mazmorra o un mundo abierto: al volver, la partida carga en el pueblo con el oro guardado.
+
 ## Build 14 · 2.0.0-beta6-navidad11 (18 dic 2026)
 - **Al caer en una mazmorra o cueva** sale una tarjeta clara «💀 Caíste» que dice qué pasó (vuelves malherido y sin el botín) y da un consejo (esquivar y pociones). Antes solo llegaba un aviso a la campanita y se perdía entre los demás.
 - **Celular:** mientras hay un consejo abierto se esconde «Primeros pasos», que quedaba debajo y se tapaban.

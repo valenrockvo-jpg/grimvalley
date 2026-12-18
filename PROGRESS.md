@@ -103,5 +103,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 12: B-16, B-17, cascada de monedas al recolectar, `tVentanas` 54/54.
 - Build 13: enemigos dentro de muros vuelven al piso (B-30). Combate: ver TESTING (la fase 1 de la Mazmorra 1 puede ser dura; decide el usuario).
 - Build 14: tarjeta «Caíste» al morir en mazmorra (B-31).
+- Build 15: interiores sin paneles encima (B-32), prueba `tMundos.js`.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390).
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 15, `2.0.0-beta6-navidad12`)
+- Cerrar y reabrir dentro de la Mazmorra 1 y dentro de un mundo abierto: «Continuar» carga en el pueblo, con el oro y la vida bien y 0 errores.
+- Interiores (Sala, Mercado, Tienda, Casa) a 1280 y una Casa a 390 táctil: nada tapa la barra.
+- `tGuardado` 0 de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 · `tTutorial` 0 (1280 y 390) · `tVentanas` 54/54 · `tMundos` 0 errores · `tAudit` 0 errores.
+
 ## Resultados del 18 de diciembre (build 14, `2.0.0-beta6-navidad11`)
 - `tMundos.js` (nuevo): los 7 mundos abiertos (incluye el Mundo Infinito) cargan, P1 camina, 0 enemigos dentro de muros, 0 errores. Rendimiento en el pueblo a 1280: 60 FPS, peor cuadro 17 ms, ninguna tarea larga (máquina de pruebas, no un PC lento).
 - Muerte forzada en la Mazmorra 1 (vida a 0): vuelve al pueblo con 31 de vida y sale la tarjeta «Caíste» (capturas a 1280 y a 390 táctil). No se probó la muerte en el mundo compartido online ni en el modo de supervivencia (`zRespawn`), que tienen su propio camino.
