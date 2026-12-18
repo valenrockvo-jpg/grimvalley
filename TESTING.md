@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 28, `2.0.0-beta6-navidad25`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
+- Sonda: 6 veces la I con P1 junto a un aldeano: siempre esquiva, nunca abre la ventana de hablar.
+
 ## Resultados del 18 de diciembre (build 27, `2.0.0-beta6-navidad24`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
 - Objetos nuevos revisados en un canvas de prueba (sin errores); no se jugó un acertijo completo.

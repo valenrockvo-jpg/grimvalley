@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 28 · 2.0.0-beta6-navidad25 (18 dic 2026)
+
+- Palanca de acertijo en píxeles: base con ranura, vara de madera y pomo (rojo apagada, dorado activada). Antes era una línea de vector.
+
 ## Build 27 · 2.0.0-beta6-navidad24 (18 dic 2026)
 
 - Más arte de acertijos: válvula (rueda de hierro con rayos y marca roja de posición, antes un círculo de línea), brasero (cuenco sobre pie, apagado con brasas oscuras) y fuente de luz (piedra dorada con brillo, antes un cuadro amarillo liso).
