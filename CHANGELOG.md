@@ -2,6 +2,9 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 17 · 2.0.0-beta6-navidad14 (18 dic 2026)
+- Textos con teclas viejas (B-35): la ayuda de la mazmorra decía «Q/R poderes» y ahora muestra las teclas reales (K/L de fábrica, o las que pongas); la ayuda táctil dice «botones redondos de la derecha»; la ayuda del mando ya no dice «(Q y R)»; el creador de personaje dice «Poder básico» (con traducción al inglés).
+
 ## Build 16 · 2.0.0-beta6-navidad13 (18 dic 2026)
 - **Tutorial:** mostraba teclas equivocadas: «o pulsa B» para Construir (la B se quitó antes a propósito) y «Espacio» para atacar (con P1, Espacio esquiva). Ahora muestra la tecla real de «Controles»: Esc para abrir el Libro y J para atacar, y cambia si el jugador las reasigna.
 - **Consejos:** ya no aparecen en plena pelea (enemigos a menos de 10 casillas) y «Agricultura» no sale dentro de las mazmorras. En el celular, el consejo espera a que salgas de un edificio (tapaba la barra del interior).

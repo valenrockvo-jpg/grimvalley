@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 17, `2.0.0-beta6-navidad14`)
+- tGuardado 0/10 fallas · tMecanicas OK · tOrden 0 errores · tDanada 0 fallas · tTutorial 0 problemas (1280 y 390) · tVentanas 0 de 54 · tMundos 7 mundos sin errores ni enemigos en muros · tSolapes 0 choques · tAudit 0 errores.
+- No se volvió a correr tCombate ni tAtascados (el cambio solo toca textos).
+
 ## Resultados del 18 de diciembre (build 16, `2.0.0-beta6-navidad13`)
 - `tSolapes.js` (nuevo): 6 estados (pueblo con y sin tutorial, controlando a P1, interior, mazmorra, mundo abierto) × 3 tamaños (1280, 1366 y 390 táctil). Primero dio 38 choques; casi todos eran falsos (el HUD del pueblo queda tapado en la mazmorra). Se corrigió la prueba y quedó 1 real (consejo sobre la barra del interior en el celular), que se arregló: 0 choques.
 - Teclas del tutorial probadas en el juego: Esc abre el Libro, 2 abre Construir → Alimento, Enter coloca, V abre Aldeanos, F toma a P1, J ataca (Espacio esquiva), G cambia la velocidad.
