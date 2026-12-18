@@ -106,5 +106,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 15: interiores sin paneles encima (B-32), prueba `tMundos.js`.
 - Build 16: teclas del tutorial (B-33), consejos fuera de las peleas (B-34), prueba `tSolapes.js`.
 - Build 17: textos de ayuda con las teclas reales de habilidades (B-35).
+- Build 18: celular sin avisos encima de los botones (B-36), letras K/L en los botones de poder, veneno más claro, visor (B-25).
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

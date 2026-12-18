@@ -30,8 +30,8 @@ var GVVISOR=(function(){var el=null,raf=0,ST={cat:'enemigo',k:null,anim:'idle',d
         else if(!GVANIM.creature(g,key,E,now))drawOld(g,kind)}
       else{var tp=T[E.k];if(tp){var sx=-tp.fw*TS/2,sy=-(tp.fh*TS+HEAD);B.level=ST.lv;if(!GVANIM.bld(g,B,sx,sy,now)){g.drawImage(sprite(E.k,Math.min(5,ST.lv)),sx,sy)}if(n>.01){g.fillStyle='rgba(14,10,52,'+(.5*n).toFixed(3)+')';g.fillRect(-400,-400,800,800)}var LA=.16+.42*n;g.globalCompositeOperation='lighter';GVANIM.bldLights(g,B,sx,sy,function(x,y,col,r,al){if(!(r>0))return;g.globalAlpha=Math.min(1,al);g.drawImage(glowSpr(col),x-r,y-r,r*2,r*2);g.globalAlpha=1},LA);g.globalCompositeOperation='source-over'}}
       GVANIM.fx(g);
-      if(ST.cmp){g.setTransform(z,0,0,z,cv.width*.25,py);GVART.bypass=true;try{if(isE)drawOld(g,kind);else{var tp2=T[E.k];if(tp2)g.drawImage(sprite(E.k,Math.min(5,ST.lv)),-tp2.fw*TS/2,-(tp2.fh*TS+HEAD))}}finally{GVART.bypass=false}}
-      g.setTransform(1,0,0,1,0,0);g.fillStyle='#e8dfcc';g.font='12px system-ui';if(ST.cmp){g.fillText('Dibujo viejo',cv.width*.25-30,20);g.fillText('Arte nuevo + animación',cv.width*.7-60,20)}
+      if(ST.cmp){g.setTransform(z,0,0,z,cv.width*.25,py);GVART.bypass=true;try{if(isE)drawOld(g,kind)}finally{GVART.bypass=false}}
+      g.setTransform(1,0,0,1,0,0);g.fillStyle='#e8dfcc';g.font='12px system-ui';if(ST.cmp){g.fillText('Dibujo viejo',cv.width*.25-30,20);if(!isE){g.fillStyle='#9c8fae';g.fillText('(los edificios ya no tienen',cv.width*.25-70,cv.height/2-8);g.fillText('dibujo viejo: se borró)',cv.width*.25-62,cv.height/2+10);g.fillStyle='#e8dfcc'}g.fillText('Arte nuevo + animación',cv.width*.7-60,20)}
 }catch(x){__gvE(x)}
     raf=requestAnimationFrame(draw)}
   function drawOld(g,kind){var t=performance.now()/1000;try{if(kind==='jefe')drawBoss(g,E,t);else if(kind==='animal'){var a={k:E.k,x:0,y:0,f:E.f,mv:ST.anim==='walk'||ST.anim==='run'};drawAnimal(g,a,t)}else if(kind==='enemigo')drawMon(g,E,t)}catch(x){}}

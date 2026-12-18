@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 18, `2.0.0-beta6-navidad15`)
+- tGuardado 0/10 fallas · tMecanicas OK · tOrden 0 errores · tDanada 0 fallas · tTutorial 0 problemas (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 choques · tAudit 0 errores · tArte 0 errores.
+- Capturas en Pixel 7 emulado (mundo abierto Desierto, Mazmorra 1) y a 1280 (Mazmorra 1, visor, charco de veneno forzado).
+- No se volvió a correr tCombate ni tAtascados (no se tocó el combate).
+
 ## Resultados del 18 de diciembre (build 17, `2.0.0-beta6-navidad14`)
 - tGuardado 0/10 fallas · tMecanicas OK · tOrden 0 errores · tDanada 0 fallas · tTutorial 0 problemas (1280 y 390) · tVentanas 0 de 54 · tMundos 7 mundos sin errores ni enemigos en muros · tSolapes 0 choques · tAudit 0 errores.
 - No se volvió a correr tCombate ni tAtascados (el cambio solo toca textos).

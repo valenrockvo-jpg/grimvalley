@@ -2,6 +2,15 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 18 · 2.0.0-beta6-navidad15 (18 dic 2026)
+- Botones de poder de la mazmorra (PC): la letra chiquita decía Q/R; ahora muestra la tecla real (K/L de fábrica) (B-35).
+- Celular, mazmorras y mundos abiertos: el aviso de abajo («Desierto de las Cenizas…», «Expedición de…») ya no tapa los botones E y 🌀; sube por encima de los controles (B-36).
+- Celular, mazmorra: la tira de fases (? ? ?) ya no se monta sobre «Grimorio» (B-36).
+- Un consejo abierto se esconde mientras hay enemigos cerca, y «Agricultura» se esconde dentro de la mazmorra; vuelve después (B-34).
+- Tutorial en el celular: 🕹 y 💾 están «en la columna de la derecha» (decía «arriba a la derecha»).
+- Charcos de veneno: más oscuros y con burbujas que suben; antes parecían pasto.
+- Visor de animaciones: «Comparar con el dibujo viejo» en edificios explica que ese dibujo se borró, en vez de un bloque gris (B-25).
+
 ## Build 17 · 2.0.0-beta6-navidad14 (18 dic 2026)
 - Textos con teclas viejas (B-35): la ayuda de la mazmorra decía «Q/R poderes» y ahora muestra las teclas reales (K/L de fábrica, o las que pongas); la ayuda táctil dice «botones redondos de la derecha»; la ayuda del mando ya no dice «(Q y R)»; el creador de personaje dice «Poder básico» (con traducción al inglés).
 
