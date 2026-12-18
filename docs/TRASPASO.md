@@ -52,6 +52,7 @@ Repositorio **público**: `https://github.com/valenrockvo-jpg/grimvalley`, rama 
 | `docs/GRIMVALLEY_INFORME_REVISIONES.md` | Informes de las revisiones anteriores. |
 | `docs/catalogo/*.png` | Catálogo del arte actual (criaturas, personajes, edificios, íconos, mundo). Se genera con `tools/catalogo_arte.py`. |
 | `respaldos/` | Versiones viejas que mandó el usuario. No se editan. |
+| Ramas `respaldo-*` en GitHub | Copias fijas del proyecto (`respaldo-antes-reconstruccion`, `respaldo-antes-animaciones`, `respaldo-build7-2026-12-18`). Se usan ramas porque el entorno no deja subir etiquetas. No se borran. |
 
 - **Enlace de descarga para el usuario:** `https://github.com/valenrockvo-jpg/grimvalley/raw/main/descargas/Grimvalley.exe`
 - **Catálogo de diseños publicado:** `https://claude.ai/artifact/JceraPVfxT8wdUPnSvnQLZ`. Es privado, del usuario.

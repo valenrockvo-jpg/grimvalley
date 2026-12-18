@@ -19,7 +19,7 @@
 | 25 dic | Se compila la beta | Pendiente |
 
 ## Hecho (con evidencia en TESTING.md)
-- [x] Respaldo antes de cambiar nada: etiqueta git `respaldo-antes-reconstruccion`.
+- [x] Respaldos del proyecto en GitHub como **ramas** (el entorno no deja subir etiquetas): `respaldo-antes-reconstruccion`, `respaldo-antes-animaciones` y `respaldo-build7-2026-12-18` (build 7, mazmorras con arte nuevo).
 - [x] Auditoría de código, ejecución, memoria, ventanas y mecánicas (resultados en BUGS.md y TESTING.md).
 - [x] **Rendimiento (build 2):**
   - el ritmo de cuadros ya no da saltos;
@@ -87,3 +87,6 @@ Pedido del usuario: borrar todos los diseños viejos y crear los faltantes inspi
 
 ### 17 dic · build 7
 Mazmorras y cuevas con arte nuevo (`window.GVMZ` en `arte/gvnuevo.js`, ganchos en `dunDraw` de las cuevas). Sprites `mz/*` y textura `suelo/muro` en `tools/construir_arte.py` (lista `MZ`).
+
+### 18 dic · respaldo
+Respaldo del build 7 en la rama `respaldo-build7-2026-12-18`. Las etiquetas viejas solo existían en el contenedor; ahora también están como ramas en GitHub. Para volver: `git checkout respaldo-build7-2026-12-18`. No borrar esas ramas.
