@@ -9,6 +9,20 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 9, `2.0.0-beta6-navidad6`)
+
+| Prueba | Resultado |
+|---|---|
+| `tGuardado.js <http> 10` | **0 fallas de 10** |
+| `tMecanicas.js` | Todo OK; 0 errores |
+| `tOrden.js` | 120 cuadros, 6 por cuadro, 0 errores |
+| `tVentanas.js` | **53 de 54** (antes 51): solo `vote`, que no abre sin votación (B-08) |
+| `tDanada.js` (nueva) | 10 de 10 OK: datos rotos, opciones rotas, ranura dañada copiada antes de sobrescribir, partida que no abre vuelve al título sin tocar la ranura |
+| `tAtascados.js` (nueva) | Antes ~7 % de muestras con enemigos atascados (7 de 101); después 1–4 % en 4 corridas (cuevas de piedra, fuego, abismo, cripta, telarañas). Pocas muestras: es una medida aproximada |
+| `tAudit.js` | 0 errores |
+
+**No probado:** Windows real; combate largo sin atajos.
+
 ## Resultados del 17 de diciembre (build 7, `2.0.0-beta6-navidad5`: mazmorras con arte nuevo)
 
 | Prueba | Resultado |

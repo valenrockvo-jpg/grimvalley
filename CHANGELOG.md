@@ -2,6 +2,13 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 9 · 2.0.0-beta6-navidad6 (18 dic 2026)
+- **Partidas dañadas:** si una ranura está dañada y empiezas otra partida encima, los datos dañados se copian antes (en las copias de seguridad y en `dreamtown-danada-N`). Una partida que no se puede abrir ya no traba el juego: vuelve al inicio con un aviso y no se toca la ranura. Opciones dañadas vuelven a las de fábrica.
+- **Pantalla de inicio:** versión, aviso de «BETA» y botón «🐞 Reportar un error». La versión del juego ahora la pone `publicar.sh` sola (antes decía navidad2).
+- **Enemigos de cueva:** rodean paredes y esquinas para llegar al jugador en vez de quedarse empujando el muro.
+- **Interfaz:** el aviso de criatura nueva ya no tapa el botón de la Mesa de trabajo; a 390 px el Grimorio y la lista de aldeanos se leen completos.
+- Pruebas nuevas: `tDanada.js` y `tAtascados.js`.
+
 ## Build 8 · app 4 (18 dic 2026)
 - Para reducir los avisos falsos de virus: la app ya no descarga ni reemplaza su propio .exe (el juego se sigue actualizando solo) y el .exe ya no va despojado de símbolos. Datos del programa: versión 0.4.0.
 - Nueva descarga en .zip: `descargas/Grimvalley.zip`.

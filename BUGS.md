@@ -10,10 +10,8 @@ Cada error dice cómo se encontró. Los que dicen «medido» tienen una prueba q
 ## Abiertos
 | ID | Gravedad | Error | Cómo se encontró |
 |---|---|---|---|
-| B-07 | P1 | A 390 px (celular), en `dex` se corta «Monstruos 0/73» y en `vils` se corta el botón «Ficha» | `tVentanas.js` |
 | B-08 | P2 | La ventana `vote` no abre desde la prueba. Probablemente es normal: solo existe cuando hay una votación activa | `tVentanas.js`; falta confirmarlo |
 | B-09 | P2 | Con `PROF.univ=1` el P1 usa siempre `pj/0_0`. Cada una de las 28 clases ya tiene su personaje (`gvnuevo.js`, `CL`), pero solo se ve si se desactiva el aspecto universal. Decisión del usuario | Catálogo |
-| B-10 | P1 | El aviso «Nueva criatura en el Grimorio» tapa el botón de abajo de la Mesa de trabajo mientras dura | Captura a 1280 |
 | B-11 | P2 | 96 `setInterval` y 33 bucles de `requestAnimationFrame` actualizan el DOM aunque no cambie nada | Auditoría de código |
 | B-12 | P0? | **No probado en Windows real:** que la app abra, que guarde y que se actualice | No se puede probar aquí |
 | B-16 | P2 | Molino: quedan 2 o 3 píxeles dorados sueltos junto a la torre, de donde se separaron las aspas | Tira del visor |
@@ -37,6 +35,10 @@ Cada error dice cómo se encontró. Los que dicen «medido» tienen una prueba q
 | B-19 | P0 | El gancho nuevo de los árboles cortaba la cadena de dibujo: desaparecían los animales del corral, las parcelas, los NPC y la tienda del Errante. Lo introdujo el build 4 en desarrollo y se arregló antes de publicar | GVANIM se llama desde adentro de `drawTrees` original | `tOrden.js`: volvió a 6 elementos ordenados por cuadro (estando roto daba 0) |
 | B-14 | P1 | Tiendas, monumentos, el Errante y otros personajes de la historia se dibujaban debajo o encima de los demás sin respetar la profundidad | `DRAWQ` + `s10Defer` | `tOrden.js`: 6 elementos ordenados por cuadro, 0 errores |
 | B-21 | P1 | El piso y las paredes de las mazmorras y cuevas tenían el dibujo viejo | Build 7: losas, muros, antorchas, vetas, cofres, escalera, agua y lava con arte de las hojas, teñidos por tema | Capturas `docs/capturas/mazmorra_arte_nuevo.png`, `cueva_piedra.png`, `cueva_abismo.png` |
+| B-07 | P1 | A 390 px se cortaban «Monstruos 0/73» en el Grimorio y el nombre de los aldeanos al lado de la tarea | CSS para pantallas angostas: contador debajo, tarea debajo del nombre | `tVentanas.js`: 1 de 54 (solo `vote`, B-08); capturas a 390 |
+| B-10 | P1 | El aviso «Nueva criatura en el Grimorio» tapaba el botón de abajo de la Mesa de trabajo | Con una ventana abierta, el aviso va debajo de ella si entra, o en su barra de título | Captura a 1280 |
+| B-27 | P0 | Una partida dañada se perdía si se empezaba otra encima; una partida «medio dañada» dejaba el juego trabado sin aviso; opciones dañadas impedían guardar opciones nuevas | Copia de los datos dañados antes de sobrescribir; vuelta al título con aviso sin tocar la ranura; reparación más fuerte; opciones dañadas se apartan | `pruebas/tDanada.js`: 10 de 10 OK |
+| B-28 | P1 | Los enemigos de las cuevas caminaban en línea recta y se trababan en paredes y esquinas | Si no ven al jugador (con el ancho del cuerpo), siguen un mapa de distancias | `pruebas/tAtascados.js`: de ~7 % de muestras atascadas a ~1–4 % |
 | B-26 | P0 | `GVART.init` leía el bloque de arte mientras la página todavía cargaba: con el paquete grande daba «Unterminated string in JSON» y el juego podía quedar sin arte. Apareció en desarrollo del build 6, no llegó a publicarse | `init` espera a que la página termine de cargar | `tMecanicas.js`: 0 errores |
 | B-15 | P0 | (Error mío, no llegó al juego publicado) `empaquetar_arte.py --quitar` borraba 154 líneas del juego, porque su marcador también aparecía en un comentario del código | Marcador único `<!--gvassets-->` y una revisión que se niega a cambiar algo fuera del bloque de arte | Empaquetar dos veces y quitar dejó el juego idéntico byte por byte |
 

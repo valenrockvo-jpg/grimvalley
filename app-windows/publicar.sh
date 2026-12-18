@@ -8,6 +8,9 @@ cd "$(dirname "$0")/.."
 B="$1"; V="$2"; [ -n "$B" ] && [ -n "$V" ] || { echo "uso: $0 <build> <version>"; exit 1; }
 RAW=https://raw.githubusercontent.com/valenrockvo-jpg/grimvalley/main
 mkdir -p publicado descargas
+# la versión que se ve en el juego (pantalla de inicio, errores) es la que se publica
+sed -i "s/^var GV_VERSION='[^' ]*/var GV_VERSION='$V/" grimvalley-pc.html
+grep -q "^var GV_VERSION='$V " grimvalley-pc.html || { echo "no se pudo poner la versión en el juego"; exit 1; }
 cp grimvalley-pc.html publicado/grimvalley.html
 # el juego que viaja dentro del .exe es siempre el último (sirve la primera vez, aunque no haya internet)
 chmod u+w app-windows/juego/grimvalley.html 2>/dev/null || true

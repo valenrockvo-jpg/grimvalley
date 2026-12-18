@@ -41,9 +41,9 @@
 - [ ] **Probar en un Windows real** con el usuario: que el .exe abra, que guarde y que se actualice solo. Hasta ahora todo se probó en el Chromium de Linux.
 - [ ] **Pruebas de juego real**, no solo de humo. Hay que jugar una partida nueva unos 30 minutos con teclado: moverse, recolectar, construir, fabricar, entrar a la mazmorra, pelear sin atajos, salir, guardar y cargar. Anotar cada problema.
 - [ ] **Combate sin atajos:** pelear contra el jefe Rey Esqueleto con el equipo inicial y ver si se puede ganar, si es justo y si los golpes conectan.
-- [ ] **Colisiones y enemigos atascados:** una prueba automática que mueva enemigos durante N segundos en cada tipo de mazmorra y mida cuántos quedan quietos lejos del jugador.
-- [ ] **Partidas dañadas:** ver qué pasa si la ranura guardada tiene JSON roto. Nunca debe sobrescribir una partida válida sin respaldo.
-- [ ] **Versión del juego en la pantalla de título** y aviso de «beta» con un enlace para reportar errores.
+- [x] ~~Colisiones y enemigos atascados~~: build 9, `tAtascados.js` (B-28).
+- [x] ~~Partidas dañadas~~: build 9, `tDanada.js` (B-27).
+- [x] ~~Versión en la pantalla de título~~: build 9.
 
 ### P1 (importante)
 - [ ] **Game feel:**
@@ -61,7 +61,7 @@
 - [ ] Efectos, telarañas, veneno y vetas de mundos abiertos con arte nuevo (B-22).
 - [ ] **Usuario:** si quiere diseños únicos en vez de variantes, generar hojas nuevas (esqueletos, ratas, arañas, pisos de mazmorra) y pasar la clave de `VARIANTES` a `CRIATURAS`.
 - [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
-- [ ] Textos cortados a 390 px en `dex` («Monstruos 0/73») y `vils` (botón Ficha). Es la versión de celular.
+- [x] ~~Textos cortados a 390 px en `dex` y `vils`~~: build 9 (B-07).
 - [ ] Reducir los 96 `setInterval` y 33 bucles de `requestAnimationFrame`. Muchos actualizan el DOM aunque no haga falta.
 - [ ] `drawAvatar` llama a `getImageData` 3 veces por cuadro (en `spriteShade` y `scale2x`): se puede guardar en caché.
 
@@ -93,3 +93,6 @@ Respaldo del build 7 en la rama `respaldo-build7-2026-12-18`. Las etiquetas viej
 
 ### 18 dic · build 8 (app 4)
 El usuario sigue viendo «virus» al descargar. Se quitó la auto-actualización del .exe y el despojo de símbolos, y se agregó el .zip (B-20). Pendiente: que el usuario confirme si sigue el aviso; si sigue, la única solución de fondo es firmar el .exe (pago) o distribuir por itch.io/Steam.
+
+### 18 dic · build 9 (trabajo solo, el usuario no está)
+Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean paredes (B-28), B-07 y B-10. Pruebas nuevas `tDanada.js` y `tAtascados.js`. `publicar.sh` ahora escribe `GV_VERSION` en el juego.
