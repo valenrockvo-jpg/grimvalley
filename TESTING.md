@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 21, `2.0.0-beta6-navidad18`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
+- Sonda de teclas en el pueblo y en mundos abiertos (la B abre la barra de construir en el Mundo Infinito, como dice la Guía). No se pudo comprobar en la sonda que F (cámara) y N (reparar) hagan algo: no había nada que reparar y la cámara no expone su estado.
+
 ## Resultados del 18 de diciembre (build 20, `2.0.0-beta6-navidad17`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 choques · tAudit 0 errores.
 - `tIngles.js` (nueva): 1 texto en español en modo inglés («Español», el botón de idioma). Solo recorre portada, nueva partida, pueblo, las 9 pestañas del Libro y las 54 ventanas; no cubre diálogos ni textos que salen jugando.

@@ -2,6 +2,9 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 21 · 2.0.0-beta6-navidad18 (18 dic 2026)
+- Ayuda → «Atajos de teclado»: nombraba teclas que ya no hacen nada en el pueblo (B, V, R, X, T, I, H, Ctrl+S). Ahora la lista sale de las teclas reales de Ajustes → Controles (Esc Libro, Tab inventario, P ficha, M mapa, C recolectar, G velocidad, N reparar, F cámara) y cambia si el jugador las cambia; también en inglés (B-39).
+
 ## Build 20 · 2.0.0-beta6-navidad17 (18 dic 2026)
 - Inglés: 112 textos que seguían en español o salían mezclados («Tu partida, ajustes and logros») ahora están traducidos: portada, mundos de la nueva partida, tutorial («STEP 1 OF 12», «Next ›»), Libro, Ajustes, Ayuda, Guía, cocina, cooperativo, registro y otros (B-38).
 - La tarjeta «💀 Caíste» sale en inglés si el juego está en inglés.
