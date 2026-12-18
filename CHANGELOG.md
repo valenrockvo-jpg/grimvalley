@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 22 · 2.0.0-beta6-navidad19 (18 dic 2026)
+
+- En el pueblo, sin manejar a P1, las teclas de combate (K, L, U, H) ya no hacen nada. Antes K demolía, L/U pintaban o borraban caminos y H abría Aldeanos (B-40).
+
 ## Build 21 · 2.0.0-beta6-navidad18 (18 dic 2026)
 - Ayuda → «Atajos de teclado»: nombraba teclas que ya no hacen nada en el pueblo (B, V, R, X, T, I, H, Ctrl+S). Ahora la lista sale de las teclas reales de Ajustes → Controles (Esc Libro, Tab inventario, P ficha, M mapa, C recolectar, G velocidad, N reparar, F cámara) y cambia si el jugador las cambia; también en inglés (B-39).
 

@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 22, `2.0.0-beta6-navidad19`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
+- Sonda de teclas: en el pueblo sin P1, K/L/U/H no cambian nada; con P1 la I esquiva. No se corrió tCombate (no se tocó el combate de mazmorra).
+
 ## Resultados del 18 de diciembre (build 21, `2.0.0-beta6-navidad18`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
 - Sonda de teclas en el pueblo y en mundos abiertos (la B abre la barra de construir en el Mundo Infinito, como dice la Guía). No se pudo comprobar en la sonda que F (cámara) y N (reparar) hagan algo: no había nada que reparar y la cámara no expone su estado.

@@ -110,5 +110,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 19: Libro con página derecha útil y avisos/consejos acomodados en el celular (B-37).
 - Build 20: modo inglés completo en menús y ventanas (B-38); prueba `tIngles.js` (correrla antes de publicar si se agregan textos).
 - Build 21: atajos de la Ayuda con las teclas reales (B-39).
+- Build 22: en el pueblo sin P1 las teclas de combate no hacen nada (B-40).
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).
