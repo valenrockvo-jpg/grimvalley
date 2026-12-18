@@ -336,7 +336,7 @@ FLORA = [('d', '5/0_5', '#6a5a4a', 26), ('g', '5/4_4', '#6a6a70', 14), ('r', '4/
 
 # MAZMORRA (cuevas y mazmorras de 20 pisos): escalera, cofres, antorcha de pared y vetas de mineral. Clave, recorte, alto en el mundo
 MZ = [('mz/escalera', '5/5_5', 20), ('mz/cofre', '3/7_0', 11), ('mz/cofre_ab', '3/7_1', 11), ('mz/cofre_g', '3/7_2', 15), ('mz/cofre_g_ab', '3/7_3', 15),
-      ('mz/antorcha', '4/7_3', 13)] + [('mz/veta_' + k, ref, 7) for k, ref in (
+      ('mz/antorcha', '4/7_3', 13), ('mz/barril', '4/6_7', 10), ('mz/lapida', '5/4_4', 13), ('mz/brasero', '5/4_2', 12), ('mz/carreta', '5/5_2', 14)] + [('mz/veta_' + k, ref, 7) for k, ref in (
       ('stone', '4/1_0'), ('iron', '4/1_1'), ('m_cobre', '4/1_1'), ('gold', '4/1_2'), ('m_oro', '4/1_2'), ('m_cristal', '4/1_7'),
       ('m_gema', '4/0_1'), ('m_obsid', '4/1_4'), ('m_mith', '4/1_6'), ('m_plata', '4/1_3'), ('m_plat', '4/1_3'), ('m_esme', '4/0_3'),
       ('m_amat', '4/0_5'), ('m_topa', '4/0_4'), ('m_zafi', '4/0_2'), ('m_diam', '4/0_6'))]

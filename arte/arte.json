@@ -24244,6 +24244,46 @@
   "fam": "mazmorra",
   "variante": "4/7_3"
  },
+ "mz/barril": {
+  "file": "sprites/mz/barril.png",
+  "fw": 19,
+  "fh": 20,
+  "ox": 9,
+  "oy": 19,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "4/6_7"
+ },
+ "mz/lapida": {
+  "file": "sprites/mz/lapida.png",
+  "fw": 25,
+  "fh": 26,
+  "ox": 12,
+  "oy": 25,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "5/4_4"
+ },
+ "mz/brasero": {
+  "file": "sprites/mz/brasero.png",
+  "fw": 17,
+  "fh": 24,
+  "ox": 8,
+  "oy": 23,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "5/4_2"
+ },
+ "mz/carreta": {
+  "file": "sprites/mz/carreta.png",
+  "fw": 35,
+  "fh": 28,
+  "ox": 17,
+  "oy": 27,
+  "sc": 2,
+  "fam": "mazmorra",
+  "variante": "5/5_2"
+ },
  "mz/veta_stone": {
   "file": "sprites/mz/veta_stone.png",
   "fw": 17,

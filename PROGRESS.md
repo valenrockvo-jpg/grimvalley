@@ -40,7 +40,7 @@
 ### P0 (imprescindible para el 25)
 - [ ] **Probar en un Windows real** con el usuario: que el .exe abra, que guarde y que se actualice solo. Hasta ahora todo se probó en el Chromium de Linux.
 - [ ] **Pruebas de juego real**, no solo de humo. Hay que jugar una partida nueva unos 30 minutos con teclado: moverse, recolectar, construir, fabricar, entrar a la mazmorra, pelear sin atajos, salir, guardar y cargar. Anotar cada problema.
-- [ ] **Combate sin atajos:** pelear contra el jefe Rey Esqueleto con el equipo inicial y ver si se puede ganar, si es justo y si los golpes conectan.
+- [ ] **Combate sin atajos (parcial, build 10):** `tCombate.js` con un jugador robot; se suavizó la vida de monstruos y jefe en las primeras mazmorras. **Falta que el usuario lo juegue.** Texto original: pelear contra el jefe Rey Esqueleto con el equipo inicial y ver si se puede ganar, si es justo y si los golpes conectan.
 - [x] ~~Colisiones y enemigos atascados~~: build 9, `tAtascados.js` (B-28).
 - [x] ~~Partidas dañadas~~: build 9, `tDanada.js` (B-27).
 - [x] ~~Versión en la pantalla de título~~: build 9.
@@ -63,7 +63,7 @@
 - [ ] **Decisión del usuario:** si se reviven los 28 diseños de clase del P1 (hoy `PROF.univ=1` es forzado).
 - [x] ~~Textos cortados a 390 px en `dex` y `vils`~~: build 9 (B-07).
 - [ ] Reducir los 96 `setInterval` y 33 bucles de `requestAnimationFrame`. Muchos actualizan el DOM aunque no haga falta.
-- [ ] `drawAvatar` llama a `getImageData` 3 veces por cuadro (en `spriteShade` y `scale2x`): se puede guardar en caché.
+- [x] ~~`drawAvatar` con `getImageData` 3 veces por cuadro~~: ya no aplica desde el build 6 (el P1 se dibuja con el sprite de `arte/gvnuevo.js`; el dibujo viejo solo corre si falta la imagen).
 
 ### P2 (después de la beta)
 - [ ] Separar `grimvalley-pc.html` en módulos. Hoy tiene 13 900 líneas y 514 envolturas `var o=f;f=function`.

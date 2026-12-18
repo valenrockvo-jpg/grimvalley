@@ -86,6 +86,11 @@ Repositorio **público**: `https://github.com/valenrockvo-jpg/grimvalley`, rama 
   - `OWM`: 7 mundos.
   - Dibujo de edificios: `DRAW[tipo]` y `sprite(tipo,nivel)`.
 
+### Ojo con `tools/insertar_anim.py` (aprendido el 18 dic)
+- Reemplaza TODO lo que hay entre `/* ============ ANIMACIONES (GVANIM) ============` y la marca `FIN DEL BLOQUE INSERTADO` con `arte/gvanim.js` + `arte/gvvisor.js` + `arte/gvnuevo.js`.
+- **No escribas código del juego en esa zona**: se borra la próxima vez que se corra el script. Pasó una vez (se recuperó desde git). Ahora el script se frena si detecta código ajeno.
+- Los arreglos nuevos van después de la línea `(function(){var oDD=dunDraw;…`, en el bloque «Arreglos del build 9 en adelante».
+
 ## 5. App de Windows y actualización automática
 
 - **Qué hace el lanzador:**

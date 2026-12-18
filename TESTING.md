@@ -9,6 +9,13 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 10, `2.0.0-beta6-navidad7`)
+
+| Prueba | Resultado |
+|---|---|
+| `tMecanicas.js`, `tOrden.js`, `tDanada.js`, `tArte.js` | OK, 0 errores |
+| `tCombate.js` (nueva, jugador robot) | Mazmorra 1 nivel 1 con el equipo inicial. **Antes** del ajuste: 6 de 6 corridas murieron entre la fase 1 y la 6. **Después:** el robot llega al jefe en 2 de 3 corridas y muere contra el Rey Esqueleto (le saca 25–30 %); en otras corridas muere en la fase 1–4. El robot camina en línea recta y no rodea muros (se traba; la prueba salta la fase a los 60 s). Ningún enemigo quedó dentro de una pared. **Conclusión honesta:** falta que una persona lo juegue; el robot pelea peor que alguien que esquiva. |
+
 ## Resultados del 18 de diciembre (build 9, `2.0.0-beta6-navidad6`)
 
 | Prueba | Resultado |

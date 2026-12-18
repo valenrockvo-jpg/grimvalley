@@ -84,15 +84,27 @@
       if(abierto){g.fillStyle='rgba(255,255,255,.10)';g.fillRect(X,Y,16,1);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(X,Y+12,16,4);g.fillStyle='#05030a';g.fillRect(X,Y+15,16,1);
         if((x*7+y*3)%9===0&&mzSpr(g,'mz/antorcha',X+8,Y+14)){var f=.5+.25*Math.sin(t*9+x)+.15*Math.sin(t*23+y);g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,150,60,'+(.18*f).toFixed(3)+')';g.beginPath();g.arc(X+8,Y+3,9,0,6.283);g.fill();g.globalCompositeOperation='source-over'}}
       else{g.fillStyle='rgba(5,3,10,.45)';g.fillRect(X,Y,16,16)}return true},
-    liquido:function(g,X,Y,tv,x,y,t){var lava=tv===2,p=mzPat(g,'suelo/agua',lava?'#d84a10':'#1e3a56',lava?1:.5,lava?'#ffb070':'#7a8a9a');if(!p)return false;
+    liquido:function(g,X,Y,tv,x,y,t){var lava=tv===2,ven=tv===5,p=mzPat(g,'suelo/agua',lava?'#d84a10':ven?'#3a8a2a':'#1e3a56',lava||ven?1:.5,lava?'#ffb070':ven?'#9aba8a':'#7a8a9a');if(!p)return false;
       var dx=lava?Math.round(Math.sin(t*.6)*2):Math.round(Math.sin(t*.9)*3),dy=lava?Math.round(t*1.5)%48:Math.round(Math.cos(t*.7)*2);
       g.save();g.beginPath();g.rect(X,Y,16,16);g.clip();g.translate(dx,dy);g.fillStyle=p;g.fillRect(X-dx,Y-dy,16,16);g.restore();
+      if(ven&&Math.sin(t*2+x*3+y)>.6){g.fillStyle='#8aff6a';g.fillRect(X+3+((x*5+Math.floor(t*2))%9),Y+5,2,2)}
       if(lava){g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,120,40,'+(.10+.06*Math.sin(t*3+x+y)).toFixed(3)+')';g.fillRect(X,Y,16,16);g.globalCompositeOperation='source-over'}
       return true},
     veta:function(g,X,Y,k,x,y,t){if(!mzSpr(g,'mz/veta_'+k,X+8,Y+12,(x+y)%2))return false;if(Math.sin(t*3+x*1.7+y)>.75){g.fillStyle='#fff';g.fillRect(X+6,Y+6,1,1);g.fillRect(X+10,Y+8,1,1)}return true},
     cofre:function(g,k,t){var ok=mzSpr(g,'mz/cofre'+(k.big?'_g':'')+(k.open?'_ab':''),k.x,k.y+2);if(ok&&k.big&&!k.open&&Math.sin(t*4)>.5){g.fillStyle='#fff';g.fillRect(k.x+4,k.y-12,1,1)}return ok},
     escalera:function(g,sd,t,T0){if(!mzSpr(g,'mz/escalera',sd.x,sd.y+8))return false;if(Math.sin(t*3)>0){g.fillStyle=T0.ac;g.fillRect(sd.x-1,sd.y-16,2,2)}return true}};
   /* decoración de cueva con arte de las hojas: rocas, cristales y setas */
-  if(typeof DECOD!=='undefined')[['rock','flora/r'],['crystal','flora/cr'],['shroom','flora/mu']].forEach(function(m){var o=DECOD[m[0]];if(!o)return;
+  if(typeof DECOD!=='undefined')[['rock','flora/r'],['crystal','flora/cr'],['shroom','flora/mu'],['crate','mz/barril'],['tomb','mz/lapida'],['candle','mz/brasero'],['cart','mz/carreta'],['stal','flora/g']].forEach(function(m){var o=DECOD[m[0]];if(!o)return;
     DECOD[m[0]]=function(g,x,y,t){if(!mzSpr(g,m[1],x,y+1,(x+y)%2))return o.apply(this,arguments)}});
+  /* caravana de mercaderes: la carreta de la hoja 5 y un caballo, con un leve vaivén */
+  if(typeof drawCaravan==='function'){var oCar=drawCaravan;drawCaravan=function(g,t){var c=typeof S!=='undefined'&&S&&S.car;if(!c)return;
+    var a=GVART.get('mz/carreta'),im=a&&GVART.img('mz/carreta');if(!im||!im.complete||!im.naturalWidth)return oCar.apply(this,arguments);
+    var x=c.x*TS,y=c.y*TS,b=Math.round(Math.sin(t*2)*.5),w=26,h=Math.round(w*a.fh/a.fw);
+    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x-1,y+13,36,3);
+    if(!persona(g,'animal/horse',x+29,y+14,false,1,t,.8)){}
+    g.drawImage(im,x,y+15-h+b,w,h)}}
+  /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
+  if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
+    var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;
+      if(!persona(g,i%2===0?'animal/sheep':'animal/goat',px,py,mv,i,t,.55))return oHe.apply(this,arguments)}}}
 })();

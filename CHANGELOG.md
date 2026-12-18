@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 10 · 2.0.0-beta6-navidad7 (18 dic 2026)
+- **Combate:** «hit-stop», una pausa cortísima al golpear fuerte o al matar, para que el golpe se sienta (se apaga con «Temblor: no» o «Animaciones: Mínimas»).
+- **Balance de las primeras mazmorras de 20 pisos:** el +30 % de vida extra de los monstruos ahora crece de a poco (0 % en la mazmorra 1, completo desde la 10) y el jefe de las mazmorras 1 a 4 tiene un poco menos de vida (80 % en la 1). Motivo: con el equipo inicial, un jugador robot nunca le sacaba más del 30 % al Rey Esqueleto.
+- **Arte:** caravana con la carreta y el caballo de las hojas; ovejas y cabras en el establo; charcos de veneno con textura; barriles, lápidas, braseros, carretas y estalagmitas de cueva con arte nuevo.
+- **Herramienta:** `tools/insertar_anim.py` ya no puede borrar código ajeno (marca de fin y control). Prueba nueva: `tCombate.js`.
+
 ## Build 9 · 2.0.0-beta6-navidad6 (18 dic 2026)
 - **Partidas dañadas:** si una ranura está dañada y empiezas otra partida encima, los datos dañados se copian antes (en las copias de seguridad y en `dreamtown-danada-N`). Una partida que no se puede abrir ya no traba el juego: vuelve al inicio con un aviso y no se toca la ranura. Opciones dañadas vuelven a las de fábrica.
 - **Pantalla de inicio:** versión, aviso de «BETA» y botón «🐞 Reportar un error». La versión del juego ahora la pone `publicar.sh` sola (antes decía navidad2).
