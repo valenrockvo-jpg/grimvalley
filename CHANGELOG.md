@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 27 · 2.0.0-beta6-navidad24 (18 dic 2026)
+
+- Más arte de acertijos: válvula (rueda de hierro con rayos y marca roja de posición, antes un círculo de línea), brasero (cuenco sobre pie, apagado con brasas oscuras) y fuente de luz (piedra dorada con brillo, antes un cuadro amarillo liso).
+
 ## Build 26 · 2.0.0-beta6-navidad23 (18 dic 2026)
 
 - Arte de los objetos de acertijo de las zonas: puerta (marco de piedra, hojas de madera y cerrojo; abierta, hueco con luz), placa (letrero con clavos), receptor de luz (marco con centro que brilla al activarse), salida (poste con cartel) y espejo (marco plateado con flecha en píxeles; antes era una letra de fuente).
