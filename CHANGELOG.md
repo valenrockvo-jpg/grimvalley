@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 20 · 2.0.0-beta6-navidad17 (18 dic 2026)
+- Inglés: 112 textos que seguían en español o salían mezclados («Tu partida, ajustes and logros») ahora están traducidos: portada, mundos de la nueva partida, tutorial («STEP 1 OF 12», «Next ›»), Libro, Ajustes, Ayuda, Guía, cocina, cooperativo, registro y otros (B-38).
+- La tarjeta «💀 Caíste» sale en inglés si el juego está en inglés.
+- Nueva prueba `pruebas/tIngles.js`: juega en inglés y lista lo que sigue en español (ahora solo queda «Español», el botón de idioma).
+
 ## Build 19 · 2.0.0-beta6-navidad16 (18 dic 2026)
 - Libro: la página derecha, cuando no elegiste nada, ahora tiene título y dice «Elige una opción de la página izquierda» (antes el título estaba vacío). En el celular esa página repetida se esconde y quedan solo las flechas (B-37).
 - Celular: con el Libro abierto, los avisos salen arriba (tapaban las flechas del Libro) (B-37).
