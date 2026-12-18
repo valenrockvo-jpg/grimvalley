@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 25, `2.0.0-beta6-navidad22`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
+- Revisión de avisos en inglés: 818 textos de `toast`/`notify`/`cmsg` pasados por `tr()`; 1 pedazo suelto sin traducir (cubierto). Los textos de la historia siguen en español (lista en `docs/INGLES_PENDIENTE.md`).
+
 ## Resultados del 18 de diciembre (build 24, `2.0.0-beta6-navidad21`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
 - Sonda nueva (no está en `pruebas/`): los 11 Primeros pasos en inglés, sin español. Capturas en inglés de pueblo, mundo abierto y Mazmorra 1. No se revisaron en inglés los diálogos de la historia ni las misiones.

@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 25 · 2.0.0-beta6-navidad22 (18 dic 2026)
+
+- Modo inglés: 108 avisos que salían mezclados (mensajes de `toast`, `notify` y `cmsg`: zonas, guardián, portal, cooperativo, sembrar, pescar, partida dañada…) ahora salen en inglés. De 818 textos de avisos queda 1 pedazo suelto («Expedición de», cubierto por las frases completas) (B-45).
+- `docs/INGLES_PENDIENTE.md`: lista de 344 textos largos (casi todos de la historia) que todavía salen en español con el juego en inglés. No se tradujeron a propósito: conviene que el autor revise la traducción de la historia.
+
 ## Build 24 · 2.0.0-beta6-navidad21 (18 dic 2026)
 
 - Modo inglés jugando: los textos que salían mezclados («Elige cómo seguir the level of the agua…», «Expedición of Furia: The enemigos pegan…», «New criatura in the Grimoire…») ahora salen en inglés. Se tradujeron: nombres de los 5 mundos de la historia y los 3 que faltaban, objetivos y piezas de los mecanismos de zona, encargos, recuerdos, mazmorras de la historia, modificadores de expedición, criaturas (animales, enemigos nuevos y jefes), «Huir (½ botín)», «Fase», «dificultad», «Pueblo» del portal y los 11 «Primeros pasos» (B-44).

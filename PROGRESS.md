@@ -113,5 +113,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 22: en el pueblo sin P1 las teclas de combate no hacen nada (B-40).
 - Build 23: globo de charla de los interiores, minimapa de los mundos abiertos, arte de los objetos de zona y etiqueta «E» encima de P1 (B-41 a B-43).
 - Build 24: inglés jugando sin mezclas en zonas, expediciones, criaturas y Primeros pasos (B-44).
+- Build 25: 108 avisos más en inglés (B-45). Pendiente: traducir la historia (`docs/INGLES_PENDIENTE.md`, 344 textos), idealmente revisada por el autor.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

@@ -1,0 +1,350 @@
+# Textos que todavía salen en español (o mezclados) con el juego en inglés
+
+Lista generada el 18 dic 2026 (build 25): textos largos del código que, pasados por `tr()` en inglés, todavía tienen palabras en español. Casi todos son de la historia (documentos, diálogos, descripciones de zonas). Conviene traducirlos con cuidado y que el autor los revise.
+
+Cómo se generó: se sacaron del HTML los textos entre comillas simples de 25+ caracteres, se cortaron en las etiquetas HTML y se pasaron por `tr()` con el juego en inglés.
+
+- ">Dejar correr el agua y confirmar «Conservar esta disposición»
+- ">Girar el anillo de inspección
+- , copiados de las notas que dejó el Errante.
+- . Desde entonces no volvió.
+- . En el centro dibujó un trono. En
+- . La herrería puede templar un arma con él.
+- . Las regiones pueden verse distintas: conviene que todos usen la misma versión.
+- A02 · La instrucción anterior al rey
+- A03 · El ensayo del sitial vacío
+- Acércate a algo y toca el botón E: hablar, abrir, comer, pescar…
+- Afilado: reparar estructuras cuesta 40% menos y puedes refinar tu arma hasta +2.
+- Afronta al Errante en el salón del trono.
+- Al despejar la jamba se oye el último paso de los evacuados.
+- Al mover la tabla sale una alimaña de corteza. Para su embate, esquívalo (Espacio) o vénce la.
+- Algo que un maestro te pidió recuperar.
+- Alguien lo está siguiendo…
+- Algunas decisiones tienen consecuencias que todavía no puedes comprender.
+- Amanece. Alguien prueba la campana. Dos golpes seguidos. Mucho después llega el tercero. Te ríes al reconocer la demora.
+- Andamios: las obras avanzan un 20% más rápido.
+- Anoche recordé cosas que nunca viví. Bonitas. Como si alguien me las hubiera guardado.
+- Aquí terminaba cada camino.
+- Bajas hasta la casa de tu primer dintel. Una figura anónima alza una hoja de madera con la rodilla para que pase una carretilla. La sostienes del otro lado.
+- Brújula: en las regiones ves la dirección y distancia de tus encargos y de la mazmorra.
+- Buen día. Estoy de paso: ¿necesitas algún consejo de viajero?
+- Buen trato: vendes armas, comida y botín un 15% más caro.
+- Cada maestro que sube de maestría abre servicios para siempre. Vale la pena terminar sus encargos aunque tarden.
+- Cada material de guardián distinto suma +5% de daño a
+- Calles, una sala del tributo con tu forma de construir y un puerto donde hoy hay pantano. Está firmado con tu símbolo. La tinta tiene siglos.
+- Cartografía antigua: la brújula también señala lugares antiguos ocultos.
+- Con la brújula del explorador no te pierdes: arriba ves dónde están tus encargos y la mazmorra.
+- Concentra la presión en su pecho: dos ruedas laterales la reparten antes de que se cierre el aro.
+- Congela y daña todo a tu alrededor.
+- Cristales del alto de una persona rodean un círculo de ceniza. Dentro de cada uno se mueve una vida que todavía no ha ocurrido: un herrero que no llegará a serlo, una niña que no llegará a cartógrafa.
+- Cristales del alto de una persona. Dentro de cada uno se movía una vida que todavía no había ocurrido. El Errante las usaba para alargar la Cadena: no para él, sino para todas las versiones de ti que vendrán.
+- Cruzaste entre las dos épocas.
+- Cuanto más lejos del portal, más peligro y mejor botín.
+- Cuento las piedras del camino. Siempre sale un número distinto.
+- Cuerpo de la obra estable durante la restitución.
+- Cuña para inclinar el suelo
+- Deja el tazón en el suelo y se retira la capucha con ambas manos. El rostro, el círculo del brazo y la desviación del pulgar son los tuyos.
+- Dejas la corona de lado y giras el desconector hasta que termina de salir su pasador. El zumbido del castillo se apaga. En el nuevo silencio llega algo desde el pueblo: una puerta roza el suelo al abrirse.
+- Dejas la corona fuera de su soporte y apoyas la mano sobre el signo de tu primera casa en la consola. La inscripción cambia: «Disposición del primer ciclo reconocida».
+- Dejó la tienda armada. Uno no deja la tienda armada si piensa volver… o sí, si sabe que va a volver.
+- Del Bosque llega el agua de un cuenco. En Cumbres se secan dos pares de botas. Un marco torcido arroja sombra en el Desierto. Un tablón del pantano baja al recibir peso. En el Ocaso se enciende el último plato.
+- Derecho de certificación:
+- Derrota a un guardián antiguo (en la mazmorra de cualquier región)
+- Destilería: prepara Pociones de vida con bayas y agua.
+- Detén un rodillo y sigue la aguja que regresó al principio: rodillo, aguja, archivo.
+- Devolverle al Corazón su función
+- Dicen que ahora usted cuida el Corazón. El castillo ya no zumba tan fuerte de noche.
+- Dime rápido, tengo trabajo.
+- Diseño de campaña: «El último recuerdo» · Juego: el equipo de Grimvalley, con ayuda de Claude (Anthropic).
+- Dos escenas casi iguales: un rey recibe una corona. Hay una fecha pintada entre ambas.
+- El Ayuntamiento está en su nivel máximo.
+- El Corazón recuerda para todos. Las posibilidades guardadas regresan al valle.
+- El Errante está sentado en un trono de piedra, con un tazón vacío en la rodilla. Las cinco ranuras se iluminan detrás de él.
+- El Errante extiende un cordel sobre el fuego para secar tu ropa. Por la plaza pasa gente que usa tus obras.
+- El Errante limpia uno de los bancos para que se sienten. Dejas los dos calcos a tu lado.
+- El Errante sabe más de forja que yo. No sé dónde aprendió.
+- El Errante te espera en el salón.
+- El Errante, junto al Corazón de Cristal
+- El Guardián abre las manos. El sello Raíz se acomoda en la marca de tu brazo.
+- El Reflejo repite tus golpes con un compás de demora. Usa una acción de constructor: fija una cuña (E).
+- El Vigía queda inmóvil. Dos agujas de cera pasan por el mismo punto.
+- El banco de la intemperie: ¿por dónde pasa el tubo?
+- El campanil de la plaza se asienta. Un sueño breve: un castillo con todas las ventanas encendidas y una multitud ante su puerta. En el asiento del trono, un aro con una abolladura.
+- El círculo del brazo desaparece. En la jamba de cuatro rayas, una mano del pueblo mide ahora una altura nueva. Se oye el valle al amanecer.
+- El horno que respira: ¿cómo orientas los respiraderos?
+- El juego se guarda solo, pero puedes tocar 💾 (columna de la derecha) cuando quieras.
+- El pozo está más limpio que nunca. Buen trabajo.
+- El rey del trono tiene tu rostro.
+- El símbolo de tu palma, dibujado decenas de veces con carbón. Cada uno está un poco más gastado que el anterior, como si quien lo dibujaba olvidara un poco más su forma cada vez.
+- Elige con qué mundo entras. Tu mundo no se modifica mientras visitas el de tu amigo.
+- Elige el mundo que vas a compartir con tus amigos.
+- Elige qué poner: toca un bloque.
+- En el Bosque: lleva agua a las dos raíces huecas junto a la torre sin copa.
+- En el primer ciclo una mano desmontó una pasarela dibujada por el cristal antes de dejar pasar un carro por el puente verdadero. DISTINGUIR.
+- En la plaza, el Errante ya no mira el fuego: mira la puerta.
+- En las Marchitas: elige pilotes o techos y fija el tablón presente.
+- Encargo para la maestría
+- Encender la fogata (recoge yesca del montón)
+- Encontré registros de una persona idéntica al Errante… de hace tres siglos. Misma cicatriz, misma taza. No puede ser.
+- Ensayar una defensa (mueve la tabla del montón)
+- Entrar en la tienda vacía
+- Esa es la plaza del pueblo: déjala libre para la historia.
+- Esa espada… Había olvidado lo ligera que era.
+- Escalera que baja al revés
+- Ese Errante paga siempre con monedas viejas. Muy viejas. Pero de buena ley.
+- Ese calor venía del dormitorio.
+- Examina la consola del salón y decide (puedes salir y volver).
+- Explota y quema a los que estén cerca.
+- Fija la plataforma levantada mientras desvías el tubo al segundo dormitorio.
+- Final · Liberar el Corazón
+- Forja maestra: refina tu arma hasta +5 (nivel V).
+- Forja templada: refina tu arma hasta +4.
+- Frente a ti, una calle sin casas. Sobre el dintel caído se lee: AYUNTAMIENTO DE GRIMVALLEY. Junto a una fogata, un hombre calienta dos tazones.
+- Fuego vivo: a veces cocinas una ración doble.
+- Grabado largo: tus encantamientos duran 25% más.
+- Grabado rápido: tus encantamientos se recargan 25% antes.
+- Grimvalley recordará a su rey. Y su rey lo recordará todo.
+- Grimvalley · El último recuerdo
+- Grimvalley. Un valle que olvidó su propio nombre.
+- Has elegido un buen lugar para construir. Mejor que la última vez.
+- Hasta la tabla que corté torcida.
+- Hay recuerdos que todavía no te pertenecen.
+- Hay un viajero nuevo junto a la plaza. Simpático. Le gusta el pozo.
+- Hecho: alguien autorizó mi borrado. Sospecha: el Errante conoce a quien dio la orden.
+- Hecho: dos canales siguieron activos. Una aguja siguió escribiendo una conciencia despierta.
+- Hecho: la piedra prometió que Grimvalley no desaparecería.
+- Heno para el invierno. +0.1% de renta.
+- Hoy el viento viene del Desierto. Mañana habrá polvo en todo.
+- Hoy no sé qué voy a hacer mañana. Y me gusta.
+- Impresión anterior al enlace. Apta para formar un cuerpo de obra.
+- La Cadena se cortó. El Errante perdió su conexión con este tiempo. El futuro vuelve a ser de los habitantes.
+- La acequia de los ausentes: ¿por dónde llevas el agua hasta el bancal?
+- La aguja que siguió escribiendo
+- La brújula aparece arriba cuando estás en una región.
+- La campana está inmóvil. Su relieve tiene dos hojas juntas y una separada: dos raíces cortas primero y luego la larga.
+- La campana también sonó aquí abajo.
+- La ciudad de la evacuación. Sujeta la puerta del barrio bajo (quédate sobre la losa) hasta que pasen todos.
+- La corona cae de lado y se apagan los colores regionales. El rival viste tu ropa y repite tu último gesto con un compás de demora. Busca algo que su registro todavía no contenga: una acción de constructor.
+- La frase se dirige a la silla de inspección vacía. Ningún rostro responde.
+- La jamba tiene el signo de tu primer dintel. Tras la puerta espera el Errante.
+- La mejilla contra la hierba húmeda. En el antebrazo, un círculo. En el suelo, una espada mellada y herramientas de carpintero.
+- La piedra toca el suelo. Regresan los sonidos. TRONO DEL OLVIDO DESCUBIERTO.
+- La puerta está encajada. Calienta la viga de arriba, coloca el pasador y enfría el marco, en ese orden.
+- La tienda está vacía.
+- La viga de una garita aparece recién escuadrada. Sin corte, se llena de hollín, se hiela y vuelve a madera nueva. Una mano recorre el mismo ensamble de tu primera vivienda.
+- La vía termal y la del espejo acaban a ambos lados del mismo distribuidor. Dirige la luz.
+- Las casas siguen en pie. Nadie recuerda quién las levantó.
+- Las cinco ramas se reflejan en el interior del tazón del ensayo. La palma que elegiste como testigo sigue entera. La maqueta apaga el asiento central.
+- Las herramientas me hablan. Hoy dicen que vendrías.
+- Las hojas del lado del próximo golpe se cierran. Abre las dos compuertas para dejar a la vista el nudo que sujeta la campana.
+- Le dejé pan en la puerta dos días. Nadie lo tocó.
+- Lleva la cuenta en rayas. «Esta vez eligió un buen sitio. Mejor que el mío». «Todavía no sabe forjar. Le diré lo del hierro, como me lo dijeron a mí». En la última página: «Si llega al Corazón y acepta, todo sigue. Si llega libre de verdad, yo no».
+- Llevas la lámina hasta el mojón al pie de las escaleras. El Errante apoya en él la espalda.
+- Lo pueden pescar desde una pescadería
+- Lo que fue recordado ya no puede perderse.
+- Los cinco distritos durante la primera emergencia. Cada uno responde al vecino. Queda encendido un último plato mientras la sede del castillo se encuentra a oscuras. REPARTIR.
+- Los de la campana intentaron detener el Corazón. Lo consiguieron una vez, en una época que todavía no llega.
+- Los guardianes no odian a nadie. Solo protegen algo que ya nadie recuerda.
+- Los mecanismos antiguos junto al portal de cada región abren su mazmorra. Míralos con calma: suelen explicarse solos.
+- Los peldaños que faltan: ¿qué tramo fijas a los dos anclajes?
+- Los sabuesos de vidrio persiguen el parche iluminado. Derrótalos para llegar al tambor.
+- M3 · La sacristía hundida
+- Manos anónimas apoyan la base mientras el agua se reparte. No hay un trono en la imagen. El cristal devuelve la palabra ANCLAR y la impresión de una onda que entra en una barra de piedra.
+- Mapa de una ciudad que todavía no existe
+- Martillo de la antigua cofradía
+- Material que solo deja el guardián de
+- Mañana será, por fin, otro día.
+- Me gusta cómo huele la madera recién cortada. Me recuerda a un comienzo.
+- Mesa de mezclas: pociones de fuerza y rapidez, y Aleación arcana para la forja.
+- Mi abuelo aseguraba haber conocido a alguien igual a usted. Decía que también llegó un día de niebla.
+- Mi hija soñó que sería capitana de barco. Al despertar no recordaba por qué.
+- Modo edición: Enter elige, M mueve, O abre, Supr demuele
+- Mueves la mano hacia la aguja que siguió escribiendo.
+- Negro. Cuatro pequeños roces de uña sobre madera, cada vez más arriba.
+- Ninguna estructura se llama así.
+- No salgas a una región con menos de dos pociones de vida. La alquimia del pueblo las prepara con bayas y agua.
+- P1 volvió al pueblo malherido y sin el botín de esta bajada. Descansa unos segundos antes de volver a pelear.
+- Paleografía: entiende los murales, estatuas y registros contradictorios.
+- Pasa el pulgar por la última raya de la jamba.
+- Pasa, pasa. ¿En qué te ayudo?
+- Pensé que esta vez elegirías otro camino.
+- Por la noche el frío y los monstruos aprietan más. Una fogata cerca de casa cambia mucho.
+- Puertas con los nombres raspados. Debajo de cada nombre alguien grabó la misma palabra: «después».
+- Pulso: repartir los dos lóbulos
+- Quintaesencia: tus pociones de vida curan 50% más y la Hierba lunar rinde triple.
+- Qué extraño. Tengo la sensación de que ya nos conocemos.
+- Recibe la barra. Deja dos líneas de calor paralelas.
+- Recibe las dos líneas. Deja un perfil de pared inclinado.
+- Recoges el aro. Antes de sentarte lo apoyas en la rodilla, en el mismo sitio donde el Errante sostenía su taza.
+- Recuerdo cristalizado · Conexión temporal
+- Registro de reconstrucción
+- Reparte presión entre las dos mitades de la mesa a la vez.
+- Responden dos golpes desde el bosque. El Errante levanta un dedo. Llega el tercer golpe. La marca de tu brazo vibra con él.
+- Retira la mano. El círculo se apaga. Cuando vuelves a mirar solo queda la marca de sus botas en la ceniza.
+- Rutas lejanas: compra minerales raros (zafiro, rubí, cristal y esmeralda).
+- Se despliegan las impresiones de los ciclos. El constructor del ciclo 47, de espaldas, observa una rama injertada. En la última imagen, el Errante aún tiene las manos enteras. Tira de una cuerda y se ríe al agua.
+- Se ríe al probarla. Una figura deja un tercer cuenco para quien venga después.
+- Si encuentras hierro, guarda una parte. El herrero podría necesitarlo.
+- Siempre pedía la sopa sin sal. Igual que usted, ¿no?
+- Siete estatuas de gobernantes en fila, todas sin rostro, todas sosteniendo la espada con la misma mano. La octava peana está vacía. Tiene tu estatura.
+- Siete reyes, un mismo modo de sostener la espada. Ves sus manos una sobre otra hasta que la última es la tuya. Junto al guardián queda una corona: «Fue heredada por siete gobernantes. Ninguno tuvo descendencia».
+- Siglos después, en las baldosas ya no hay barro. Una inundación futura se refleja en el aro. Esta vez nadie llega a abrir la puerta del barrio bajo.
+- Sigue limpiando un pedazo de banco que ya está seco. Le quitas despacio el paño.
+- Siéntate un momento. El fuego está bueno.
+- Sobre la piedra: «Nuevo ciclo preparado». Rocío sobre la hierba. Un cuerpo toma aire junto a una espada mellada. En la fogata alguien aparta una brasa de debajo de un tazón.
+- Solo el anfitrión puede hacer esto: cambia su mundo para siempre. Tus avances (criaturas, cosechas, pesca, lugares, hallazgos y guardianes) sí suman en su mundo.
+- Su mitad de vidrio marca el próximo apoyo. Acciona el silencio desde las dos capas.
+- Subir la Sala del Tributo atrae gente nueva. Algunos maestros solo vienen a un pueblo que ya parece un pueblo.
+- Tablón del embarcadero norte
+- Tablón del embarcadero sur
+- Tablón pintado por el cristal
+- Te deja la espada al alcance, con la empuñadura seca.
+- Te quedaste con el Corazón. La Cadena sigue, ahora en tus manos.
+- Te veo con prisa. ¿Qué necesitas saber?
+- Ten siempre un arma en la mano antes de salir. En la barra rápida eliges cuál con los números.
+- Tiempo de campaña:
+- Tienes los cinco fragmentos. La puerta del Trono del Olvido está junto a la plaza, al este. No tienes que entrar si no quieres.
+- Toca 🕹 (en la columna de la derecha) para manejar a P1 y muévelo con el stick de la izquierda.
+- Todavía no vive aquí.
+- Tras la reja hay hierba húmeda. El tazón del primer día sigue humeando en una fogata sin leña.
+- Tu diario, el objetivo que sigues y las escenas que ya viste.
+- Tubo frío entre los moldes
+- Tus tiendas guardan oro: toca «Recolectar» abajo. Vigila comida, madera y piedra en la barra de arriba.
+- Un arma refinada en la herrería pega más fuerte que una nueva de peor material. No la cambies a la ligera.
+- Un contrapeso lleva al ascensor del vestíbulo. Gira la rueda hacia el paso superior.
+- Un día te enseñaré mi colección de tornillos torcidos.
+- Un gobernante con la mano sobre un cristal del tamaño de un corazón. No le tallaron cara. En el pedestal hay un símbolo gastado: es el mismo que tienes marcado en la palma.
+- Un hilo de agua marrón cruza el brocal. El Errante mete un pie contra el mojón y sujeta la cuerda.
+- Un hombre joven toca el Corazón de Cristal para salvar el valle de una helada. Promete volver si lo necesitan. El Corazón le toma la palabra… y no la suelta nunca más.
+- Un mismo portal tiene un dintel nuevo y otro gastado. Cambia de mañana para encontrar el paso.
+- Un plano antiguo de una ciudad junto a un río, firmado con un símbolo.
+- Un plato de cerámica refleja el primer taller. Una mano gira un aro abollado hasta hacer coincidir todos los tubos con la silla central.
+- Un reflejo indica qué techo pertenecía al horno original. Alterna la capa para conservar la ruta del tiro.
+- Un registro de hace tres siglos describe a un consejero que llegó al valle «con el saber de alguien que ya lo hubiera vivido». La descripción coincide con el Errante: la cicatriz, la taza, la forma de reírse. Firmó con tu símbolo.
+- Un respiradero térmico fija la pasarela al otro lado. Enciende los tres respiraderos a la vez.
+- Un tirador alterna la pila presente con la llena de otra época. Marca la raya de hoy.
+- Una aguja vuelve al borde inicial. La segunda sigue escribiendo sobre una tira rotulada «Conciencia de custodia». En la tira del 47, el barrio bajo con la puerta todavía abierta.
+- Una ciudad pintada alrededor de una campana. El estilo no se parece a nada del valle.
+- Una ciudad sin trono, con una campana en el centro y casas que nadie del valle ha construido. Los pigmentos son antiguos, pero las técnicas que muestran todavía no existen. Esta ciudad no estuvo antes: estará.
+- Una mano descuelga una puerta con cuatro rayas en el marco. El agua cubre el umbral. Corte: la puerta otra vez en su sitio. Las rayas siguen allí.
+- Una niña del desierto iba a ser cartógrafa. El recuerdo se apaga antes de que lo sea. En su lugar, el Corazón brilla un poco más.
+- Una piedra empieza a caer desde el techo. Todo el sonido se retira a mitad de su recorrido. Entra la voz del Errante, tan cerca como tu propia respiración.
+- Una raíz acostada corta la bajada. Gira la rueda del primer regato hasta que el agua pase bajo ella.
+- Una regla flexible toma la medida de una casa construida alrededor de un árbol. En el registro antiguo dejaron constancia de la desviación para poder cuidarla. TRAZAR.
+- Una sola versión ocupará este emplazamiento.
+- Una ventana refleja un Ayuntamiento con el taller al otro lado de la calle. Tu mano gira la herramienta antes de guardarla. En el reflejo, otra mano ya terminó el gesto.
+- Vence al jefe de la región
+- Viaja a las Tierras del Ocaso (gran portal del volcán).
+- Vuelve un fragmento del aguacero: «Mi tazón primero». Sonríes y dejas el recipiente en la mesa.
+- Vínculo permanente: graba en tu arma un encantamiento que no se apaga (+10% de daño y +6% de crítico).
+- WASD o flechas para mover el mapa · rueda del ratón o
+- Ya recorriste todo lo que yo conozco.
+- ],[/^(cómo jugar|how to play)/i,
+- abrir el Archivo Antiguo (arqueología, maestría 3)
+- arqueología, que todavía no llegó
+- casillas) para explorar a tu ritmo: campamentos de monstruos con cofre, fuentes que curan, minerales en las rocas y cofres escondidos.
+- hace falta más maestría en la herrería.
+- hay un círculo rojo y una sola palabra: «cámara».
+- ninguna, ya las recorriste todas
+- pasó de unas chozas temerosas a la ciudad más grande del valle. Las mazmorras callaron, los jefes cayeron y tu nombre se cuenta junto al fuego.
+- una versión anterior a la 2.0.0-beta5
+- ya alcanzó la maestría completa. Todos sus servicios están abiertos.
+- ya está abierta al sur del portal.
+- ya pueden recibir lo que les pediste.
+- ya tiene su vínculo.
+- ¡Gracias de verdad! Esto lo cambia todo.
+- ¡Justo pensaba en ti! O en alguien parecido.
+- ¡Magnífico! Lo anotaré en la pared, donde anoto todo.
+- «Acordamos no reconocer a ningún rey que diga haber regresado. Si vuelve, lo recibiremos como a un forastero. Y si un día alguien desconecta el Corazón, la campana sonará sola».
+- «Aquí bebió el primero. Antes de él nadie gobernaba el valle. Después de él, nadie dejó de hacerlo».
+- «Cada vez que el rey vuelve, alguien del valle olvida lo que iba a ser. La Cadena no cobra en oro: cobra en mañanas».
+- «Camino al salón disponible».
+- «Comprobado con el sitial vacío. Si cae un extremo, pueden sostenerlo los dos vecinos. Para probarlo, retírese el aro y déjese correr el agua». «Toda restitución de personas requiere retorno al estado guardado».
+- «Disposición conservada. Aplicar en el trono con la corona vacante».
+- «El Corazón no fue hecho para un rey. Fue hecho para recordar. Quien reúna los cinco recuerdos primordiales, lea el registro bajo la sala y repita el Ritual del Origen podrá devolverle su función». La arqueóloga dice que los instrumentos de los recuerdos están en cada región, cerca de la mazmorra.
+- «El sujeto continúa respondiendo a los estímulos de reconstrucción. La memoria permanece fragmentada. Cuarto sello recuperado».
+- «Hoy regresó el rey. Asegura que es la primera vez que visita nuestra ciudad. Es la cuarta vez que lo escucho decir eso».
+- «La custodia continúa activa».
+- «La memoria histórica seguirá accesible. El valle dependerá de sus habitantes para afrontar la próxima catástrofe. ¿Desactivar los reinicios?»
+- «Las cinco regiones conservarán el amparo. Se perderá para siempre la facultad de reescribir una vida. ¿Liberar el Corazón?»
+- «Le gustará la daga. A mí me gustaba». «No le hables del Corazón hasta que tenga tres fragmentos». «Si pregunta por mí, que piense que me fui de viaje». Una nota está escrita con tu letra. No recuerdas haberla escrito.
+- «Podrás proteger el reino y conservar la facultad de reiniciarlo. La custodia pasará a tu conciencia. ¿Ocupar el trono?»
+- «Si el aro estuviera vacío, ¿adónde iría el calor?». Cuatro conductos ennegrecidos rodean el pedestal. Entre los moldes de platos se esconde un quinto tubo.
+- «Vi funcionar una maqueta con el centro vacío».
+- · arma épica y 📖 sabiduría
+- · clic derecho cancela. Puedes cambiarlas en Ajustes → Controles. Pasa el ratón sobre estructuras, aldeanos y animales para ver su información.
+- ¿El Errante? Se habrá ido de viaje. Esa gente nunca avisa.
+- ¿Has notado que las sombras llegan tarde?
+- ¿Lo oyó? La campana sonó sola esta mañana. Mi abuela decía que eso pasaría algún día.
+- ¿Ves la torre sin copa del Bosque? Desde ahí todo empezó a crecer.
+- × más rápido. Basta con llevarla en la mochila.
+- × más rápido. Basta con llevarlo en la mochila.
+- —A esa, el río. A las demás les pasaron otras cosas. Si vas a quedarte, elige suelo seco.
+- —Al principio, todas las noches. Luego empecé a dormir sentado.
+- —Alguien levantó esto tal como lo hago yo.
+- —Alguien tenía que disfrutar del desayuno.
+- —Alguna. Si sigues el agua bajo los alisos, vas a encontrar de dónde viene.
+- —Aún cabía gente por esa puerta.
+- —Cuando decidas qué clase de hombre fui, acuérdate también del pozo. Esa mañana quería que tuvieras agua.
+- —Después tienes el puerto y el camino de las cisternas. Si eliges nieve, mira lo que cae del borde de la cornisa. Te dirá dónde está hueca.
+- —Dos golpes juntos y un tercero tardío. Escucha la campana.
+- —Déjame tu firma. Una vez. Cuando venga otra crecida, abriré cada refugio antes de que lleguen a su puerta.
+- —En esa plaza ya no queda su árbol.
+- —En ese banco, esta es la primera. Lo hiciste tú.
+- —Era para el que venía despacio.
+- —Esa mano sabe dónde guardo mis cosas.
+- —Eso lo hiciste después de despertar. Yo no estaba.
+- —Grimvalley. Mira la piedra que hay debajo de tu pie. Ahí estuvo la puerta de alguien.
+- —Hay una mesa bajo el Ayuntamiento. Si vas a mirarla, lee también los márgenes.
+- —La mano del templo también sabía hacer esta junta.
+- —La piedra me habló. Prometió que el reino iba a durar mientras alguien siguiera vivo.
+- —La sentí desde aquí. Cada casa, cada camino y cada sello me han devuelto un poco más de este lugar.
+- —Las piedras lisas marcan dónde la gente giraba para entrar en sus casas.
+- —Le diste un día libre. ¿Qué hizo ese día?
+- —Llegas antes que la última vez.
+- —Lo era. Lo dejé tanto rato que ahora sabe a olla. Toma el mío.
+- —Lo has conseguido. Me has sido extraordinariamente útil.
+- —Lo mismo que hicieron conmigo. La Cadena necesita algo con que sostenerse. Si se corta, no habrá más reyes que vuelvan… ni más versiones de nosotros.
+- —Mañana habrá que cepillarla.
+- —Me gustaría que hubieras oído el resto de aquel día.
+- —Me pareció que ya podíamos llamarla así.
+- —Mi tazón primero. Si sabe a olla, es que funcionó.
+- —Mientras yo exista, Grimvalley jamás desaparecerá.
+- —Nadie está sentado y sigue sosteniéndose.
+- —No deberías poder hacer eso.
+- —No estás descubriendo un reino desconocido. Estás regresando al tuyo.
+- —Oí la orden que lo borró. Tuve parte en lo que te dejaron recordar. En la catedral aún gira la aguja que la escribió.
+- —Podías habérselo preguntado.
+- —Por ese lado te hará ampolla.
+- —Puedo señalar el sitio exacto donde decidiste ponerla.
+- —Quería que lo vieras con las ventanas abiertas. Se oye tu pueblo desde aquí.
+- —Sal a caminar alguna noche. Se me olvidó cuándo dejé de hacerlo.
+- —Se sentó a ver si prendía un injerto. Al invierno siguiente dio peras.
+- —Si suelto esto ahora, ¿quién va a oír la próxima campana?
+- —Si te sientas ahí, hay una cosa que quisiera que hicieras.
+- —Si tienes frío, el fuego sigue aquí.
+- —Si vuelvo un poco más atrás, puedo llegar a tiempo.
+- —Sí. Lo del pozo también lo habría hecho si esa mañana te hubieras marchado.
+- —También quisiera estar allí en persona. ¿Te acuerdas de la primera casa? Dejaste una señal donde cualquiera que entrara pudiera verla.
+- —También yo estuve allí. Hoy dejaron salir al último.
+- —Todavía me llaman así aquí abajo. Ayudé a hacer el Corazón. Mi primer invierno como Rey creí que bastaba con devolverle al valle lo que había perdido.
+- —Una espiga. Aún no teníamos harina.
+- —Una ola. Todavía me hace gracia que la tallaras tan cerca del agua.
+- —Una pieza del servicio de agua. Hay otras cuatro. Con todas y un pueblo en pie, la próxima crecida encontrará algo que la aguante.
+- —Ven a donde comenzó todo. Bajo el castillo. Te estaré esperando.
+- —Vi el agua en la plaza y di la orden con él todavía allí. Si le devolvía ese recuerdo al siguiente, ¿cómo iba a pedirle que volviera a levantarla?
+- —Yo estuve allí cuando se soltó. Sé lo que se oye después.
+- —¿Cuántas veces me senté aquí?
+- —¿Cuántas veces te la quitaste?
+- —¿El otro tazón es para mí?
+- —¿Puedes ver mi primera casa?
+- —¿Quién dio la orden de vaciarme?
+- —¿Qué les estás haciendo?
+- —¿También me anotaste cuánto tardé en beber?
+- —¿Y el hombre del injerto?
+- —¿Y si alguien quiere quedarse a sostenerla?
+- 🌀 esquiva los golpes y las pociones están en tu barra.
+- 💠 Recuerdos devueltos: +25 de vida máxima.
+- 🔔 Campana libre: las obras avanzan un 10% más rápido.
+- 🧪 En el almacén
+- 🧭 Hacia dónde ir
