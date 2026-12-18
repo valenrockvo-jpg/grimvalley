@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 11, `2.0.0-beta6-navidad8`)
+- `tTutorial.js` (nuevo): tutorial completo tocando solo lo que brilla. Antes del arreglo, se trababa en el paso 2. Ahora llega al final con 0 problemas a 1280 px y en celular emulado de 390 px. El paso 11 («Lee tu primer libro») se salta con «Siguiente» porque necesita que la biblioteca termine de construirse; ese paso no se probó.
+- `tGuardado` 0 fallas de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 fallas · `tVentanas` 53/54 (solo `vote`, B-08) · `tAudit` 0 errores.
+- Falta: que una persona haga el tutorial en un celular de verdad (con el dedo y el stick).
+
 ## Resultados del 18 de diciembre (build 10, `2.0.0-beta6-navidad7`)
 
 | Prueba | Resultado |

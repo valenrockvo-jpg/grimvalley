@@ -840,6 +840,7 @@ html.minion #needs,html.minion #hstat{display:none!important}
 .menubar .mw,.menubar .logo{display:none!important}
 .bkbtn{display:flex;align-items:center;gap:6px;height:28px;margin-right:6px;padding:0 12px;border-radius:6px;border:2px solid #5a3a1a;background:linear-gradient(#8a5a2a,#5a3a1a);color:#ffe6a0;font:700 13px var(--f-body,sans-serif);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .bkbtn:hover{filter:brightness(1.15)}
+#tut.sobrelibro{position:fixed!important;z-index:9300;visibility:visible!important;left:22px!important;right:auto!important;top:auto!important;bottom:22px!important;width:min(280px,calc(100% - 44px))!important;opacity:.97}
 #book{position:fixed;inset:0;z-index:9200;background:rgba(6,4,10,.66);display:flex;align-items:center;justify-content:center;padding:14px}
 #book[hidden]{display:none}
 #book .bk{position:relative;display:flex;width:min(900px,100%);height:min(560px,100%);background:#4a2a14;border:4px solid #2a160a;border-radius:10px;padding:14px 18px 14px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7),inset 0 0 0 2px #7a4a22;zoom:var(--hud,1)}
@@ -10635,7 +10636,7 @@ if(typeof BKADV!=='undefined')BKADV.__kit=['🎁',function(){openWin('kit')}];
 try{Object.assign(I18N_EN,{"Extras": "Extras", "Logros, estadísticas, grimorio, opiniones, clima, créditos y más.": "Achievements, stats, grimoire, opinions, weather, credits and more.", "Controles": "Controls", "Controles (teclas)": "Controls (keys)", "Ver y cambiar teclas": "View and change keys", "Mando": "Controller", "Toca un botón y pulsa la tecla nueva. Si otra acción ya la usaba, se intercambian. Las flechas siempre sirven para moverte por los menús (Enter pulsa, Retroceso vuelve).": "Tap a button and press the new key. If another action used it, they swap. Arrows always move through menus (Enter presses, Backspace goes back).", "Movimiento": "Movement", "Combate": "Combat", "Barra rápida": "Quick bar", "Menús": "Menus", "Pueblo y cámara": "Village and camera", "Arriba": "Up", "Izquierda": "Left", "Abajo": "Down", "Derecha": "Right", "Correr / embestida": "Run / dash", "Rueda de habilidades": "Ability wheel", "Cambiar de arma": "Switch weapon", "Interactuar (hablar, abrir, pescar, comer…)": "Interact (talk, open, fish, eat…)", "Casilla": "Slot", "Libro (todos los menús)": "Book (all menus)", "Volver / pausa": "Back / pause", "Recolectar todo (pueblo)": "Collect all (village)", "Velocidad del tiempo (pueblo)": "Time speed (village)", "Reparar todo (pueblo)": "Repair all (village)", "Cámara sigue a P1 (pueblo)": "Camera follows P1 (village)", "Acercar cámara": "Zoom in", "Alejar cámara": "Zoom out", "Volver a las teclas de siempre": "Back to default keys", "Pulsa una tecla…": "Press a key…", "Tecla guardada:": "Key saved:", "Teclas de siempre.": "Default keys.", "Kit de aventurero": "Adventurer kit", "Todo lo necesario para tu primera aventura en los mundos abiertos.": "Everything you need for your first adventure in the open worlds.", "El hambre y la sed solo bajan en los mundos abiertos (los 5 mapas y el Mundo Infinito). En el pueblo y en las mazmorras no.": "Hunger and thirst only drop in the open worlds (the 5 maps and the Infinite World). Not in the village or dungeons.", "¡A la aventura!": "To adventure!", "Madera": "Wood", "Piedra": "Stone", "Hierro": "Iron", "Libro": "Book"});TRX=null;if(TRC&&TRC.clear)TRC.clear()}catch(e){__gvE(e)}
 
 /* ================= 1.0 · W1: ESTABILIDAD Y GUARDADO PROFESIONAL ================= */
-var GV_VERSION='2.0.0-beta6-navidad7 · La Cadena Perpetua',GV_SAVEFMT=5;
+var GV_VERSION='2.0.0-beta6-navidad8 · La Cadena Perpetua',GV_SAVEFMT=5;
 /* --- visor del registro de errores --- */
 function errlogHTML(){var L=GVERR.list.slice().sort(function(a,b){return b.t-a.t}),x='<p class="muted">Errores que el juego atrapó sin cerrarse. Si algo raro pasa, copia esto y mándalo. Versión '+GV_VERSION+'.</p><p class="note">🐞 Para reportar un error: toca «📋 Copiar» y manda el texto contando qué estabas haciendo cuando pasó (y una captura si puedes).</p>';
   x+=L.length?'<ul class="list errl">'+L.slice(0,80).map(function(e){return'<li><b>'+esc(e.m)+'</b><small>'+esc(e.at)+' · '+e.c+'× · '+new Date(e.t).toLocaleTimeString()+'</small></li>'}).join('')+'</ul>':'<p class="note">✅ No hubo errores en esta sesión.</p>';
@@ -13857,6 +13858,44 @@ trStart();
   vp.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||e.buttons){hov.hidden=true;lastP=null;return}lastP=rel(e);showTip()});
   vp.addEventListener('pointerleave',function(){lastP=null;hov.hidden=true});
   setInterval(showTip,400);
+})();
+/* ---- build 11: el tutorial apunta a botones que existen (los menús de arriba ahora viven en el Libro) ---- */
+(function(){
+  function vis(e){return!!(e&&e.offsetParent!==null&&!e.disabled&&!e.closest('.yturn,.yunder'))}
+  function q(sel){var L=document.querySelectorAll(sel);for(var i=0;i<L.length;i++)if(vis(L[i]))return L[i];return null}
+  function bkBtn(){return q('.menubar .bkbtn')||q('#tbar .bkbtn2')}
+  function bkTab(k){if(typeof bookTabs!=='function')return -1;var t=bookTabs();for(var i=0;i<t.length;i++)if(t[i].k===k)return i;return -1}
+  function enTab(k){return typeof BOOK!=='undefined'&&BOOK.on&&BOOK.tab===bkTab(k)}
+  /* opción normal del Libro (Aldeanos, etc.): botón del Libro → pestaña → opción */
+  function bkPath(tabK,act){return function(){if(typeof BOOK==='undefined')return null;if(!BOOK.on)return bkBtn();var ti=bkTab(tabK);if(ti<0)return null;
+    if(BOOK.tab!==ti)return q('#book .bkrib [data-v="'+ti+'"]');var its=bookTabs()[ti].it;for(var j=0;j<its.length;j++)if(its[j].a===act)return q('#book .bkpl .bkit[data-v="'+j+'"]');return null}}
+  /* construir desde el Libro: Índice → apartado → estructura (pasando páginas) → «Construir» */
+  function bkBuild(key,cat){return function(){if(typeof BOOK==='undefined')return null;if(!BOOK.on)return bkBtn();var ti=bkTab('build');if(ti<0)return null;
+    if(BOOK.tab!==ti)return q('#book .bkrib [data-v="'+ti+'"]');
+    return q('#book [data-ybgo="'+key+'"]')||q('#book [data-ybsel="'+key+'"]')||q('#book [data-ybjump="'+key+'"]')||q('#book [data-ybsec="'+cat+'"]')||
+      (typeof YBS!=='undefined'&&YBS.cat&&YBS.cat!==cat?q('#book .yidx'):q('#book [data-ybpg="1"]'))}}
+  /* si lo que hay que tocar queda tapado por una ventana abierta, brilla la ✕ de esa ventana */
+  function tapa(id,e){var w=document.getElementById(id);if(!w||w.hidden||w.contains(e))return false;var r=e.getBoundingClientRect();if(!r.width)return false;var t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!(t&&w.contains(t))}
+  tutTarget=function(st){for(var i=0;i<st.sel.length;i++){var s=st.sel[i],e=typeof s==='function'?s():document.querySelector(s);if(e&&e.offsetParent!==null){if(tapa('book',e))return q('#book .bkx')||e;if(tapa('wl',e))return q('#wl .win .x')||e;return e}}
+    return !document.getElementById('wl').hidden&&/WASD|^F$|^J$|^E$/.test(st.k)?q('#wl .win .x'):null};
+  function step(t){for(var i=0;i<TUT.length;i++)if(TUT[i].t===t)return TUT[i];return null}
+  var a=step('Abre el menú Construir');if(a){a.sel=a.sel.concat([bkBuild('hunt','food')]);var ad=a.done;a.done=function(){return ad()||enTab('build')}}
+  var c=step('Elige la Cabaña de Caza');if(c)c.sel=c.sel.concat([bkBuild('hunt','food')]);
+  var v=step('Mira a tus aldeanos');if(v)v.sel=v.sel.concat([bkPath('city','vils')]);
+  var p=step('Controla a P1');if(p)p.sel=['#tpop [data-act="hero"]','#tbHero'];
+  var su=step('Suelta a P1');if(su)su.sel=['#tpop [data-act="hero"]','#tbHero'];
+  var l=step('Construye la Biblioteca del Pueblo');if(l)l.sel=['#bOk'].concat(l.sel,[bkBuild('library0','civ')]);
+  var g=step('Acelera el tiempo');if(g)g.sel=['.spd [data-i="4"]','#tbar [data-p="settings"]'];
+  /* con el Libro abierto, la caja del tutorial queda encima para que se pueda leer y tocar «Siguiente» */
+  var PR={left:'22px',right:'auto',top:'auto',bottom:'22px'},guard={};
+  setInterval(function(){var t=document.getElementById('tut');if(!t)return;var on=!!(typeof BOOK!=='undefined'&&BOOK.on&&!t.hidden);
+    /* si lo que brilla está en la mitad de abajo, la caja sube para no taparlo */
+    var hl=document.querySelector('.tut-hl'),abajo=false;if(on&&hl){var r=hl.getBoundingClientRect();abajo=r.height>0&&r.top+r.height/2>innerHeight*.5}
+    var arr=abajo?{top:Math.round(innerWidth<600?64:22)+'px',bottom:'auto'}:{top:'auto',bottom:'22px'};PR.top=arr.top;PR.bottom=arr.bottom;
+    if(on&&!t.classList.contains('sobrelibro')){for(var k in PR){guard[k]=[t.style.getPropertyValue(k),t.style.getPropertyPriority(k)];t.style.setProperty(k,PR[k],'important')}}
+    else if(!on&&t.classList.contains('sobrelibro')){for(var k2 in PR){var g=guard[k2];if(g&&g[0])t.style.setProperty(k2,g[0],g[1]);else t.style.removeProperty(k2)}}
+    else if(on){for(var k3 in PR)if(t.style.getPropertyValue(k3)!==PR[k3])t.style.setProperty(k3,PR[k3],'important')}
+    t.classList.toggle('sobrelibro',on)},150);
 })();
 window.dreamcity={state:function(){return S},mzx:{hub:function(){mzHub()},merchant:function(){var D=DUN,Z=D.mz,G=D.g;Z.ev={k:'merchant',x:(G.W>>1)*16+8,y:(G.H>>1)*16,used:false};G.deco.push({k:'mzev_merchant',x:Z.ev.x,y:Z.ev.y});G.en=[];D.spq=[];Z.kind='merchant';return [Z.ev.x,Z.ev.y]},spawn:function(list){var D=DUN;list.forEach(function(k,i){var m=mkMon(k,D.p.x-80+i*24,D.p.y-50,D.lv);m.cd=99;m.scd=99;D.g.en.push(m)})},start:function(d,l){mzStart(d,l)},next:function(){mzNext()},kill:function(){DUN.spq=[];DUN.g.en.forEach(function(e){if(e.hp>0&&!e.dead){e.hp=0;cavKill(e)}})},win:function(){DUN.mz.ph=10;mzNext()},gift:function(){giftPortal()}},skin:function(c,cls,t,mv,cast){var P=Object.assign({},PROF,{cls:cls,acc:0,item:0});AVMV=mv;drawAvatar(c.getContext('2d'),P,t,cast);AVMV=false;return CLS.length},cv2:{down:function(){caveDown()},go:function(i){caveGo(i,true)}},intx:function(){return{enter:function(id,v){intEnter(byId(id),v)},exit:intExit,get:function(){return INT},kinds:IKIND}},t33:function(){return{nearLib:nearLib,readBook:readBook,wisS:wisS,PROT:PROT,die:function(v,c){return die(v,c)},strike:function(){strike()},heroSel:heroSel,FOODCAP:function(){return FOODCAP},shift:shiftTimers}},cam:cam,vil:function(){return VIL},start:function(){startGame(0,S0('Prueba'))},T:T,astar:astar,ev:function(k){startEvent(k)},ow:function(k,i){openWin(k,i)},dem:function(i){demolish(byId(i))},undo:function(){doUndo()},spr:function(k,t){return spriteURL(k,t||1)},cav:function(){return CAVES},dun:function(){return DUN},dbg:function(){return {sim:sim,why:why,upCost:upCost,priceOf:priceOf,resNeed:resNeed,resLack:resLack,resPay:resPay,counts:counts,freeW:freeW,lvCap:lvCap,runVote:runVote,campaign:campaign,collectAll:collectAll,ORDER:ORDER,econ:econ,income:income,tk:function(x,y){return tileKind({x:x,y:y})},treeW:function(){var n=0;for(var y=1;y<MH-1;y++)for(var x=1;x<MW-1;x++)if(TREE[y][x]){for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++)if(isWater(x+dx,y+dy)){n++;dy=2;break}}return n},recalc:recalc,recruitVisitor:recruitVisitor,rebuildOcc:rebuildOcc,autoBuilders:autoBuilders,hallLv:hallLv,needVote:needVote,FP:function(){return FP},FU:function(){return FU},POP:function(){return POPCAP},timeMult:timeMult,upTime:upTime}}};
 })();

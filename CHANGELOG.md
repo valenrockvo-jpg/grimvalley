@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 11 · 2.0.0-beta6-navidad8 (18 dic 2026)
+- **Tutorial arreglado:** 4 de los 12 pasos resaltaban botones que ya no existen desde que los menús pasaron al Libro (Construir, Aldeanos, velocidad ×2). Ahora el tutorial te lleva por el Libro paso a paso (Libro → pestaña → apartado → estructura → Construir).
+- Si una ventana o el Libro tapan lo que hay que tocar, brilla su ✕ para cerrarlo. «Controlar» y «Soltar» a P1 resaltan el botón correcto. Al construir la Biblioteca se resalta «Colocar».
+- Con el Libro abierto, la caja del tutorial se ve encima y se aparta de lo que brilla (antes quedaba escondida o tapaba el botón «Construir» en el celular).
+- Prueba nueva: `pruebas/tTutorial.js` (hace el tutorial completo tocando solo lo que brilla, en PC y en celular).
+
 ## Build 10 · 2.0.0-beta6-navidad7 (18 dic 2026)
 - **Combate:** «hit-stop», una pausa cortísima al golpear fuerte o al matar, para que el golpe se sienta (se apaga con «Temblor: no» o «Animaciones: Mínimas»).
 - **Balance de las primeras mazmorras de 20 pisos:** el +30 % de vida extra de los monstruos ahora crece de a poco (0 % en la mazmorra 1, completo desde la 10) y el jefe de las mazmorras 1 a 4 tiene un poco menos de vida (80 % en la 1). Motivo: con el equipo inicial, un jugador robot nunca le sacaba más del 30 % al Rey Esqueleto.
