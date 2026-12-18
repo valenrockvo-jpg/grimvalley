@@ -2,6 +2,14 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 23 · 2.0.0-beta6-navidad20 (18 dic 2026)
+
+- Interiores: el globo de charla de los aldeanos tiene borde, colita y letra más chica (antes era una caja blanca enorme) y sale en inglés si el juego está en inglés (B-41).
+- Interiores: los consejos ya no salen adentro de un edificio en PC (antes solo en el celular); vuelven al salir.
+- Mundos abiertos: el minimapa tiene marco, la etiqueta «Mapa (M)» (en el celular solo «Mapa») y un punto de P1 que se ve; antes el punto medía menos de 1 px y el cuadro oscuro parecía un error (B-42).
+- Mundos abiertos: arte nuevo para el mecanismo de la zona (pedestal con engranaje y runa), el tablón de encargos (con «!»), el atril del recuerdo (cristal que flota) y la entrada de la mazmorra (arco de piedra con reja o escalera). Antes eran cajas lisas.
+- La etiqueta «E · …» de esos objetos se dibuja encima de P1 (antes el personaje la tapaba) y se traduce (B-43).
+
 ## Build 22 · 2.0.0-beta6-navidad19 (18 dic 2026)
 
 - En el pueblo, sin manejar a P1, las teclas de combate (K, L, U, H) ya no hacen nada. Antes K demolía, L/U pintaban o borraban caminos y H abría Aldeanos (B-40).
