@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 14 · 2.0.0-beta6-navidad11 (18 dic 2026)
+- **Al caer en una mazmorra o cueva** sale una tarjeta clara «💀 Caíste» que dice qué pasó (vuelves malherido y sin el botín) y da un consejo (esquivar y pociones). Antes solo llegaba un aviso a la campanita y se perdía entre los demás.
+- **Celular:** mientras hay un consejo abierto se esconde «Primeros pasos», que quedaba debajo y se tapaban.
+
 ## Build 13 · 2.0.0-beta6-navidad10 (18 dic 2026)
 - **Mazmorras y cuevas:** si un enemigo (que no sea fantasma) queda dentro de un muro, por una aparición o un empujón, pasa a la casilla libre más cercana. Antes podía quedar ahí y la fase no se podía terminar (B-30).
 

@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 14, `2.0.0-beta6-navidad11`)
+- Muerte forzada en la Mazmorra 1 (vida a 0): vuelve al pueblo con 31 de vida y sale la tarjeta «Caíste» (capturas a 1280 y a 390 táctil). No se probó la muerte en el mundo compartido online ni en el modo de supervivencia (`zRespawn`), que tienen su propio camino.
+- `tGuardado` 0 de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 · `tTutorial` 0 problemas (1280 y 390) · `tVentanas` 54/54 · `tAudit` 0 errores.
+
 ## Resultados del 18 de diciembre (build 13, `2.0.0-beta6-navidad10`)
 - Enemigo metido a mano dentro de un muro: vuelve al piso en menos de 1 s.
 - `tAtascados` (3 cuevas, 40 s): **0 de 179** muestras atascadas (antes entre 1 y 4 %).
