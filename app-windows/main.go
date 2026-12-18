@@ -50,7 +50,7 @@ type infoVersion struct {
 }
 
 // Versión del lanzador (.exe). Sube cuando cambia el código en Go.
-const versionApp = 3
+const versionApp = 4
 
 var (
 	dirDatos  string
@@ -317,15 +317,14 @@ window.__gvAvisoApp=function(t){try{var d=document.createElement('div');d.textCo
 addEventListener('load',function(){setTimeout(function(){enviar(false)},5000);if(window.__gvRestaurado)window.__gvAvisoApp('Se recuperaron tus partidas desde la copia de respaldo ('+window.__gvRestaurado+' datos).')});
 })();`
 
-// actualizarApp baja un .exe nuevo si version.json trae uno más nuevo y lo deja
-// en lugar del actual (Windows deja renombrar un .exe que está abierto).
-// Se usa la próxima vez que se abra el juego.
+// actualizarApp solo AVISA en el registro si hay un .exe más nuevo: ya no lo baja ni se
+// reemplaza solo. Un programa que descarga un .exe y se cambia a sí mismo es justo lo que
+// los antivirus marcan como «descargador» (falso positivo). El juego (HTML) sigue
+// actualizándose solo como siempre; un .exe nuevo se descarga a mano desde el enlace.
 func actualizarApp(cli *http.Client) {
-	exe, err := os.Executable()
-	if err != nil {
-		return
+	if exe, err := os.Executable(); err == nil {
+		os.Remove(exe + ".viejo") // restos de la versión 3, que sí se reemplazaba sola
 	}
-	os.Remove(exe + ".viejo")
 	resp, err := cli.Get(urlActualizacion + "?a=" + fmt.Sprint(time.Now().Unix()))
 	if err != nil {
 		return
@@ -333,35 +332,7 @@ func actualizarApp(cli *http.Client) {
 	var v infoVersion
 	err = json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&v)
 	resp.Body.Close()
-	if err != nil || v.App <= versionApp || v.AppURL == "" || v.AppSHA256 == "" {
-		return
+	if err == nil && v.App > versionApp {
+		log.Printf("hay una app más nueva (versión %d); se descarga a mano desde %s", v.App, v.AppURL)
 	}
-	r2, err := cli.Get(v.AppURL)
-	if err != nil {
-		log.Println("app:", err)
-		return
-	}
-	defer r2.Body.Close()
-	b, err := io.ReadAll(io.LimitReader(r2.Body, 200<<20))
-	s := sha256.Sum256(b)
-	if err != nil || r2.StatusCode != 200 || !strings.EqualFold(hex.EncodeToString(s[:]), v.AppSHA256) || len(b) < 1<<20 || string(b[:2]) != "MZ" {
-		log.Println("app: descarga mala, no se usa")
-		return
-	}
-	nuevo := exe + ".nuevo"
-	if err := os.WriteFile(nuevo, b, 0o755); err != nil {
-		log.Println("app:", err)
-		return
-	}
-	if err := os.Rename(exe, exe+".viejo"); err != nil {
-		log.Println("app:", err)
-		os.Remove(nuevo)
-		return
-	}
-	if err := os.Rename(nuevo, exe); err != nil {
-		os.Rename(exe+".viejo", exe)
-		log.Println("app:", err)
-		return
-	}
-	log.Printf("app actualizada a la versión %d (se usa al reabrir)", v.App)
 }

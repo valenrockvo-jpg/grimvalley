@@ -42,3 +42,5 @@ Cada error dice cómo se encontró. Los que dicen «medido» tienen una prueba q
 
 ## B-20 · El .exe no tiene firma digital (P0 antes de vender)
 Opera y Windows SmartScreen avisan de «virus» o «editor desconocido». Probablemente es un falso positivo (Go + sin firma + se actualiza solo), pero no está comprobado. El ícono y los datos del programa (build 5) ayudan un poco y no lo arreglan. Solución real: certificado de firma de código (pago) o distribuir por itch.io o Steam. Pendiente: resultado de VirusTotal.
+
+**Build 8 (18 dic):** para bajar las alarmas, la app 4 ya no se descarga ni se reemplaza sola (el juego sí se sigue actualizando) y el .exe ya no va despojado de símbolos (`-s -w`, que en Go suele dar falsos positivos). También se publica `descargas/Grimvalley.zip`. No se pudo comprobar si alcanza: falta que el usuario lo pruebe y el resultado de VirusTotal.

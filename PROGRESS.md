@@ -90,3 +90,6 @@ Mazmorras y cuevas con arte nuevo (`window.GVMZ` en `arte/gvnuevo.js`, ganchos e
 
 ### 18 dic · respaldo
 Respaldo del build 7 en la rama `respaldo-build7-2026-12-18`. Las etiquetas viejas solo existían en el contenedor; ahora también están como ramas en GitHub. Para volver: `git checkout respaldo-build7-2026-12-18`. No borrar esas ramas.
+
+### 18 dic · build 8 (app 4)
+El usuario sigue viendo «virus» al descargar. Se quitó la auto-actualización del .exe y el despojo de símbolos, y se agregó el .zip (B-20). Pendiente: que el usuario confirme si sigue el aviso; si sigue, la única solución de fondo es firmar el .exe (pago) o distribuir por itch.io/Steam.

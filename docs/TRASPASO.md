@@ -100,7 +100,7 @@ Repositorio **público**: `https://github.com/valenrockvo-jpg/grimvalley`, rama 
 - **Cómo se actualiza:**
   - Al abrir, lee `publicado/version.json` desde raw.githubusercontent.com.
   - Si `build` es mayor que el actual, baja el HTML, revisa su sha256 y lo usa la próxima vez que se abra el juego.
-  - Si `app` es mayor que `versionApp`, que está en `main.go` y hoy vale 2, baja el .exe nuevo, revisa su sha256 y lo cambia por el viejo renombrándolo (el .exe viejo queda como `.viejo`).
+  - Si `app` es mayor que `versionApp` (en `main.go`, hoy 4), desde la app 4 **solo lo anota en el registro**: ya no baja ni reemplaza el .exe, porque eso hacía que los antivirus lo marcaran como «descargador». Las apps 3 o anteriores sí se reemplazan solas una última vez, a la 4. El juego (HTML) sigue actualizándose solo.
 - **Para publicar una versión nueva:**
   1. Edita `grimvalley-pc.html` y sube `GV_VERSION`.
   2. Ejecuta las pruebas (sección 6).

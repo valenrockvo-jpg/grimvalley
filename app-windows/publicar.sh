@@ -13,7 +13,7 @@ cp grimvalley-pc.html publicado/grimvalley.html
 chmod u+w app-windows/juego/grimvalley.html 2>/dev/null || true
 cp grimvalley-pc.html app-windows/juego/grimvalley.html
 printf '{"build":%s,"version":"%s"}\n' "$B" "$V" > app-windows/juego/version.json
-(cd app-windows && GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w -X main.urlActualizacion=$RAW/publicado/version.json" -o ../descargas/Grimvalley.exe .)
+(cd app-windows && GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -X main.urlActualizacion=$RAW/publicado/version.json" -o ../descargas/Grimvalley.exe .)
 APP=$(grep -o 'const versionApp = [0-9]*' app-windows/main.go | grep -o '[0-9]*$')
 H=$(sha256sum publicado/grimvalley.html | cut -d' ' -f1)
 HA=$(sha256sum descargas/Grimvalley.exe | cut -d' ' -f1)

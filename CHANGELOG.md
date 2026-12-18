@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 8 · app 4 (18 dic 2026)
+- Para reducir los avisos falsos de virus: la app ya no descarga ni reemplaza su propio .exe (el juego se sigue actualizando solo) y el .exe ya no va despojado de símbolos. Datos del programa: versión 0.4.0.
+- Nueva descarga en .zip: `descargas/Grimvalley.zip`.
+- El juego no cambió respecto del build 7.
+
 ## Build 7 · 2.0.0-beta6-navidad5 (17 dic 2026)
 - **Mazmorras y cuevas con arte nuevo:** piso de losas y muros de piedra de la hoja 4, teñidos con el color de cada tema (piedra, fuego, hielo, cripta, telarañas, mina, abismo).
 - Antorchas en las paredes con luz que titila, 16 vetas de mineral con su dibujo (cobre, plata, esmeralda, diamante…), cofres chicos y grandes (cerrados y abiertos), escalera, agua y lava con textura en movimiento.
