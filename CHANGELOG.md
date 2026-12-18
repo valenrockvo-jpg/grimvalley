@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 26 · 2.0.0-beta6-navidad23 (18 dic 2026)
+
+- Arte de los objetos de acertijo de las zonas: puerta (marco de piedra, hojas de madera y cerrojo; abierta, hueco con luz), placa (letrero con clavos), receptor de luz (marco con centro que brilla al activarse), salida (poste con cartel) y espejo (marco plateado con flecha en píxeles; antes era una letra de fuente).
+
 ## Build 25 · 2.0.0-beta6-navidad22 (18 dic 2026)
 
 - Modo inglés: 108 avisos que salían mezclados (mensajes de `toast`, `notify` y `cmsg`: zonas, guardián, portal, cooperativo, sembrar, pescar, partida dañada…) ahora salen en inglés. De 818 textos de avisos queda 1 pedazo suelto («Expedición de», cubierto por las frases completas) (B-45).
