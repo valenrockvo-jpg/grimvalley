@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 19 · 2.0.0-beta6-navidad16 (18 dic 2026)
+- Libro: la página derecha, cuando no elegiste nada, ahora tiene título y dice «Elige una opción de la página izquierda» (antes el título estaba vacío). En el celular esa página repetida se esconde y quedan solo las flechas (B-37).
+- Celular: con el Libro abierto, los avisos salen arriba (tapaban las flechas del Libro) (B-37).
+- Celular, mazmorras y mundos abiertos: el consejo se corre a la derecha de la columna de botones (tapaba «Huir» y «Arma»), y sus botones «Entendido / No más consejos» ya no se salen de la tarjeta (B-37).
+
 ## Build 18 · 2.0.0-beta6-navidad15 (18 dic 2026)
 - Botones de poder de la mazmorra (PC): la letra chiquita decía Q/R; ahora muestra la tecla real (K/L de fábrica) (B-35).
 - Celular, mazmorras y mundos abiertos: el aviso de abajo («Desierto de las Cenizas…», «Expedición de…») ya no tapa los botones E y 🌀; sube por encima de los controles (B-36).

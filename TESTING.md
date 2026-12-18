@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 19, `2.0.0-beta6-navidad16`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 choques · tAudit 0 errores.
+- Capturas: Libro (1280 y Pixel 7), mochila y mundo abierto con consejo (Pixel 7). El aviso con el Libro abierto se comprobó por estilo calculado (top 6px), no en captura: no salió ningún aviso justo en ese momento.
+
 ## Resultados del 18 de diciembre (build 18, `2.0.0-beta6-navidad15`)
 - tGuardado 0/10 fallas · tMecanicas OK · tOrden 0 errores · tDanada 0 fallas · tTutorial 0 problemas (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 choques · tAudit 0 errores · tArte 0 errores.
 - Capturas en Pixel 7 emulado (mundo abierto Desierto, Mazmorra 1) y a 1280 (Mazmorra 1, visor, charco de veneno forzado).
