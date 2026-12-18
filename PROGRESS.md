@@ -100,5 +100,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 ### 18 dic · builds 10 y 11 (trabajo solo, el usuario no está)
 - Build 10: hit-stop, balance de las mazmorras 1 a 4, arte de caravana, rebaño y decoración de cueva. Prueba `tCombate.js`.
 - Build 11: el tutorial se trababa en el paso 2 porque resaltaba menús que ya no existen. Ahora guía por el Libro (B-29). Prueba `tTutorial.js`.
+- Build 12: B-16, B-17, cascada de monedas al recolectar, `tVentanas` 54/54.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390).
-- Lo que sigue en pulido: arte viejo restante (telarañas, huesos, `drawFish`, `drawCorpse`), B-16 y B-17.
+- Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

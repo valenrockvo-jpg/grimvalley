@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 12 · 2.0.0-beta6-navidad9 (18 dic 2026)
+- **Arte:** la bandera roja de la derecha del Mercado ahora ondea (B-17); al Molino ya no le quedan puntitos dorados sueltos de las aspas (B-16).
+- **Sonido:** «Recolectar todo» suena como una cascada corta de monedas (antes sonaban todas a la vez y saturaba con muchos edificios).
+- **Pruebas:** `tVentanas.js` abre la votación con un edificio: 54 de 54 (B-08 no era un bug del juego).
+
 ## Build 11 · 2.0.0-beta6-navidad8 (18 dic 2026)
 - **Tutorial arreglado:** 4 de los 12 pasos resaltaban botones que ya no existen desde que los menús pasaron al Libro (Construir, Aldeanos, velocidad ×2). Ahora el tutorial te lleva por el Libro paso a paso (Libro → pestaña → apartado → estructura → Construir).
 - Si una ventana o el Libro tapan lo que hay que tocar, brilla su ✕ para cerrarlo. «Controlar» y «Soltar» a P1 resaltan el botón correcto. Al construir la Biblioteca se resalta «Colocar».

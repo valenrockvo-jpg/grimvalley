@@ -5073,6 +5073,14 @@
     "y": 20,
     "w": 15,
     "h": 7
+   },
+   {
+    "k": "bandera",
+    "file": "sprites/edif/market_bandera2.png",
+    "x": 115,
+    "y": 28,
+    "w": 11,
+    "h": 6
    }
   ],
   "luces": [

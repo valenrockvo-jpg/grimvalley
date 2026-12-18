@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 12, `2.0.0-beta6-navidad9`)
+- `tGuardado` 0 fallas de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 fallas · `tArte` 601 cargados · `tTutorial` 0 problemas (1280 y 390) · `tVentanas` **54/54** · `tAudit` 0 errores.
+- Cascada de monedas: con 2 edificios produciendo, 2 sonidos separados 62 ms, sin errores. Con muchos edificios no se probó con oído humano.
+- `tCombate` (3 corridas con el jefe al 80 %): las 3 murieron, en las fases 1, 2 y 6. El robot se traba con enemigos quietos (hongos) y camina en línea recta, así que **no sirve para medir la dificultad**: falta que una persona juegue la Mazmorra 1.
+
 ## Resultados del 18 de diciembre (build 11, `2.0.0-beta6-navidad8`)
 - `tTutorial.js` (nuevo): tutorial completo tocando solo lo que brilla. Antes del arreglo, se trababa en el paso 2. Ahora llega al final con 0 problemas a 1280 px y en celular emulado de 390 px. El paso 11 («Lee tu primer libro») se salta con «Siguiente» porque necesita que la biblioteca termine de construirse; ese paso no se probó.
 - `tGuardado` 0 fallas de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 fallas · `tVentanas` 54/54 (la prueba ahora abre `vote` con un edificio; B-08 no era bug del juego) · `tAudit` 0 errores.

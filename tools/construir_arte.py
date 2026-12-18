@@ -134,7 +134,7 @@ EDIF = [
  ('edif/sawmill', 6, '2_2', [], {'humo': [P(.13, .01)], 'aserrin': [P(.50, .62)]}),
  ('edif/lumberyard', 6, '2_3', [], {}),
  ('extra/molino_agua', 6, '2_4', [], {}),
- ('edif/market', 6, '3_0', [], {'bandera': [P(.20, .08, .11, .08, .19), P(.55, .01, .18, .09, .54), P(.81, .18, .10, .08, .80)]}),
+ ('edif/market', 6, '3_0', [], {'bandera': [P(.20, .08, .11, .08, .19), P(.55, .01, .18, .09, .54), P(.81, .18, .10, .14, .80)]}),
  ('edif/tavern', 6, '3_1', ['edif/bar'], {'humo': [P(.22, .06)]}),
  ('edif/chapel', 6, '3_2', ['edif/temple'], {'pulso': [P(.47, .06, .05)]}),
  ('edif/ranch', 6, '3_3', [], {'humo': [P(.21, .06)]}),
@@ -500,6 +500,17 @@ def separar_aspas(im, hx, hy, r):
         tam = ndimage.sum(base[..., 3] > 0, lab, range(1, n + 1))
         for i, t in enumerate(tam):
             if t < 25: base[..., 3][lab == i + 1] = 0
+    # B-16: puntitos dorados sueltos de las aspas que quedaron en la base (fuera del emblema dorado de la torre):
+    # se pintan con el color del vecino no dorado más cercano
+    ob = base[..., 3] > 0; rgbb = base[..., :3].astype(int)
+    orob = ob & (rgbb[..., 0] > 150) & (rgbb[..., 1] > 110) & (rgbb[..., 2] < 120)
+    emblema = np.hypot(xx - .547 * W, yy - .52 * H) < .11 * W
+    suelto = orob & ~emblema & (yy > (hy + .03) * H) & (yy < (hy + .20) * H)
+    if suelto.any():
+        fuente = ob & ~orob
+        _, (iy, ix) = ndimage.distance_transform_edt(~fuente, return_indices=True)
+        base[suelto] = base[iy[suelto], ix[suelto]]
+        print('  aspas: %d puntos dorados sueltos tapados' % int(suelto.sum()))
     print('  aspas: ejes', [round(p) for p in picos])
     return Image.fromarray(base), Image.fromarray(part), (cx, cy)
 
