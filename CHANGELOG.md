@@ -2,6 +2,9 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 13 · 2.0.0-beta6-navidad10 (18 dic 2026)
+- **Mazmorras y cuevas:** si un enemigo (que no sea fantasma) queda dentro de un muro, por una aparición o un empujón, pasa a la casilla libre más cercana. Antes podía quedar ahí y la fase no se podía terminar (B-30).
+
 ## Build 12 · 2.0.0-beta6-navidad9 (18 dic 2026)
 - **Arte:** la bandera roja de la derecha del Mercado ahora ondea (B-17); al Molino ya no le quedan puntitos dorados sueltos de las aspas (B-16).
 - **Sonido:** «Recolectar todo» suena como una cascada corta de monedas (antes sonaban todas a la vez y saturaba con muchos edificios).

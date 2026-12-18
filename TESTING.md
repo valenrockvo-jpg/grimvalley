@@ -9,6 +9,12 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 13, `2.0.0-beta6-navidad10`)
+- Enemigo metido a mano dentro de un muro: vuelve al piso en menos de 1 s.
+- `tAtascados` (3 cuevas, 40 s): **0 de 179** muestras atascadas (antes entre 1 y 4 %).
+- `tCombate` (3 corridas): 2 salieron en la fase 1 y 1 en la fase 6. Mirando segundo a segundo, en la fase 1 de la Mazmorra 1 llegan 2 oleadas (la segunda con un fantasma de 57 de vida y un bárbaro de 78). El robot, que no esquiva bien, baja de 100 a 25 en unos 45 s después de usar 3 pociones. **No se tocó el balance**: hace falta una persona jugando para decidir.
+- `tGuardado` 0 de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 · `tTutorial` 0 problemas · `tVentanas` 54/54 · `tAudit` 0 errores.
+
 ## Resultados del 18 de diciembre (build 12, `2.0.0-beta6-navidad9`)
 - `tGuardado` 0 fallas de 10 · `tMecanicas` OK · `tOrden` 0 errores · `tDanada` 0 fallas · `tArte` 601 cargados · `tTutorial` 0 problemas (1280 y 390) · `tVentanas` **54/54** · `tAudit` 0 errores.
 - Cascada de monedas: con 2 edificios produciendo, 2 sonidos separados 62 ms, sin errores. Con muchos edificios no se probó con oído humano.
