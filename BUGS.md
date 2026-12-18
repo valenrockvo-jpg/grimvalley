@@ -10,7 +10,6 @@ Cada error dice cómo se encontró. Los que dicen «medido» tienen una prueba q
 ## Abiertos
 | ID | Gravedad | Error | Cómo se encontró |
 |---|---|---|---|
-| B-08 | P2 | La ventana `vote` no abre desde la prueba. Probablemente es normal: solo existe cuando hay una votación activa | `tVentanas.js`; falta confirmarlo |
 | B-09 | P2 | Con `PROF.univ=1` el P1 usa siempre `pj/0_0`. Cada una de las 28 clases ya tiene su personaje (`gvnuevo.js`, `CL`), pero solo se ve si se desactiva el aspecto universal. Decisión del usuario | Catálogo |
 | B-11 | P2 | 96 `setInterval` y 33 bucles de `requestAnimationFrame` actualizan el DOM aunque no cambie nada | Auditoría de código |
 | B-12 | P0? | **No probado en Windows real:** que la app abra, que guarde y que se actualice | No se puede probar aquí |
@@ -40,6 +39,7 @@ Cada error dice cómo se encontró. Los que dicen «medido» tienen una prueba q
 | B-27 | P0 | Una partida dañada se perdía si se empezaba otra encima; una partida «medio dañada» dejaba el juego trabado sin aviso; opciones dañadas impedían guardar opciones nuevas | Copia de los datos dañados antes de sobrescribir; vuelta al título con aviso sin tocar la ranura; reparación más fuerte; opciones dañadas se apartan | `pruebas/tDanada.js`: 10 de 10 OK |
 | B-28 | P1 | Los enemigos de las cuevas caminaban en línea recta y se trababan en paredes y esquinas | Si no ven al jugador (con el ancho del cuerpo), siguen un mapa de distancias | `pruebas/tAtascados.js`: de ~7 % de muestras atascadas a ~1–4 % |
 | B-29 | P1 | El tutorial resaltaba botones que ya no existen (menús viejos, velocidad ×2) y se trababa en el paso 2; con el Libro abierto la caja del tutorial quedaba escondida | El tutorial conoce el Libro, resalta la ✕ si algo tapa el paso y la caja se pone encima del Libro | `pruebas/tTutorial.js`: 0 problemas en PC y en celular emulado (build 11) |
+| B-08 | P2 | La ventana `vote` «no abría» en `tVentanas.js` | No era un bug del juego: la prueba la abría sin edificio. Ahora le pasa uno | `tVentanas.js` 54 de 54; votación probada a 390 y 1280: abre, votan y aprueba con la mitad, sin errores |
 | B-26 | P0 | `GVART.init` leía el bloque de arte mientras la página todavía cargaba: con el paquete grande daba «Unterminated string in JSON» y el juego podía quedar sin arte. Apareció en desarrollo del build 6, no llegó a publicarse | `init` espera a que la página termine de cargar | `tMecanicas.js`: 0 errores |
 | B-15 | P0 | (Error mío, no llegó al juego publicado) `empaquetar_arte.py --quitar` borraba 154 líneas del juego, porque su marcador también aparecía en un comentario del código | Marcador único `<!--gvassets-->` y una revisión que se niega a cambiar algo fuera del bloque de arte | Empaquetar dos veces y quitar dejó el juego idéntico byte por byte |
 

@@ -8,7 +8,7 @@ for(const [vw,vh] of [[1280,720],[1920,1080],[390,844]]){const c=await b.newCont
  await p.addInitScript(()=>{localStorage.setItem('grim-tips','{"__off":1}');localStorage.setItem('grim-sc','1')});
  await p.goto(URL);await p.waitForTimeout(1500);await p.evaluate(()=>window.dreamcity.ow('new',0));await p.waitForTimeout(300);await p.click('[data-act=startnew]');await p.waitForTimeout(2500);
  for(const k of W){const n0=pe.length;let r;try{
-  await p.evaluate(k=>{try{window.__gvdbg('closeWin&&closeWin();1')}catch(e){}window.dreamcity.ow(k, k==='b'||k==='vil'?1:0)},k);await p.waitForTimeout(250);
+  await p.evaluate(k=>{try{window.__gvdbg('closeWin&&closeWin();1')}catch(e){}window.dreamcity.ow(k, k==='b'||k==='vil'||k==='vote'?1:0)},k);await p.waitForTimeout(250);
   r=await p.evaluate(()=>{const w=document.querySelector('#wl:not([hidden]) .win, #wl:not([hidden]), .win:not([hidden])');const all=[...document.querySelectorAll('.win')].filter(x=>x.offsetParent);const el=all[all.length-1];if(!el)return {abierta:false};
    const R=el.getBoundingClientRect(),V={w:innerWidth,h:innerHeight};const fuera=R.left<-1||R.top<-1||R.right>V.w+1||R.bottom>V.h+1;
    let cort=0,ej=[];el.querySelectorAll('button,.btn,b,span,p,h3,h4,label,td').forEach(e=>{if(!e.offsetParent||!e.textContent.trim())return;const s=getComputedStyle(e);if(s.overflow==='visible'&&s.textOverflow!=='ellipsis'&&e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&s.display!=='inline'){cort++;if(ej.length<3)ej.push(e.textContent.trim().slice(0,30))}});
