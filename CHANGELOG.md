@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 16 · 2.0.0-beta6-navidad13 (18 dic 2026)
+- **Tutorial:** mostraba teclas equivocadas: «o pulsa B» para Construir (la B se quitó antes a propósito) y «Espacio» para atacar (con P1, Espacio esquiva). Ahora muestra la tecla real de «Controles»: Esc para abrir el Libro y J para atacar, y cambia si el jugador las reasigna.
+- **Consejos:** ya no aparecen en plena pelea (enemigos a menos de 10 casillas) y «Agricultura» no sale dentro de las mazmorras. En el celular, el consejo espera a que salgas de un edificio (tapaba la barra del interior).
+- **Pruebas:** `tSolapes.js` busca paneles que se pisan en 6 estados del juego y 3 tamaños de pantalla: 0 choques.
+
 ## Build 15 · 2.0.0-beta6-navidad12 (18 dic 2026)
 - **Interiores:** «Primeros pasos» ya no tapa el nombre del lugar y, en PC, los avisos flotantes salen arriba en vez de encima de la barra con «Salir».
 - **Pruebas:** `tMundos.js` (los 7 mundos abiertos). Se probó cerrar el juego dentro de una mazmorra o un mundo abierto: al volver, la partida carga en el pueblo con el oro guardado.
