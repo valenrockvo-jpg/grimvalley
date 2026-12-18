@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 18 de diciembre (build 24, `2.0.0-beta6-navidad21`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
+- Sonda nueva (no está en `pruebas/`): los 11 Primeros pasos en inglés, sin español. Capturas en inglés de pueblo, mundo abierto y Mazmorra 1. No se revisaron en inglés los diálogos de la historia ni las misiones.
+
 ## Resultados del 18 de diciembre (build 23, `2.0.0-beta6-navidad20`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas: interiores (sala, mercado, puesto, casa) a 1280; Tierras Marchitas y Tierras del Ocaso a 1280; Tierras Marchitas en Pixel 7. Sonda: Espacio e I esquivan las dos en la Mazmorra 1 (Espacio quedó como tecla extra).

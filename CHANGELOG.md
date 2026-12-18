@@ -2,6 +2,10 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 24 · 2.0.0-beta6-navidad21 (18 dic 2026)
+
+- Modo inglés jugando: los textos que salían mezclados («Elige cómo seguir the level of the agua…», «Expedición of Furia: The enemigos pegan…», «New criatura in the Grimoire…») ahora salen en inglés. Se tradujeron: nombres de los 5 mundos de la historia y los 3 que faltaban, objetivos y piezas de los mecanismos de zona, encargos, recuerdos, mazmorras de la historia, modificadores de expedición, criaturas (animales, enemigos nuevos y jefes), «Huir (½ botín)», «Fase», «dificultad», «Pueblo» del portal y los 11 «Primeros pasos» (B-44).
+
 ## Build 23 · 2.0.0-beta6-navidad20 (18 dic 2026)
 
 - Interiores: el globo de charla de los aldeanos tiene borde, colita y letra más chica (antes era una caja blanca enorme) y sale en inglés si el juego está en inglés (B-41).
