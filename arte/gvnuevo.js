@@ -196,6 +196,23 @@
     var r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),W=Math.max(24,Math.round(r.width*d)),H=Math.max(32,Math.round(r.height*d));if(c.width!==W||c.height!==H){c.width=W;c.height=H}
     var g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);var s=Math.min(H*.97/a.fh,W/a.fw),w=a.fw*s,h=a.fh*s,bob=Math.sin(t*2.4)*h*.008;
     g.imageSmoothingEnabled=s<1.5;g.drawImage(im,0,0,a.fw,a.fh,W/2-w/2,H-h-bob,w,h);c.__gvk=k}}
+
+  /* build 33: piso de los mundos abiertos con las mismas texturas que el pueblo (pasto y agua teñidos con la paleta del bioma).
+     Se reemplaza solo el relleno de fondo de cada baldosa; las motas, matas y flores se siguen dibujando encima. */
+  if(typeof yGDraw==='function'&&typeof gvSuelo==='function'&&typeof yPalOf==='function'){var oYG=yGDraw;yGDraw=function(g,kind,bk,v,X,Y){if((kind!=='g'&&kind!=='w')||GVART.bypass)return oYG.apply(this,arguments);
+    var B=yPalOf(bk),rk=bk===1||bk===3||bk===4,ok=kind==='g'?gvSuelo(g,X,Y,'suelo/pasto',B.gr[1],bk===0?.3:rk?1:.6):gvSuelo(g,X,Y,'suelo/agua',(B.water||[])[0],.45);if(!ok)return oYG.apply(this,arguments);
+    if(rk&&kind==='g'){g.globalAlpha=.72;g.fillStyle=B.gr[1];g.fillRect(X,Y,16,16);g.globalAlpha=1}
+    var key=kind+bk+':'+v;if(!YGOPS[key]){oYG.call(this,{set fillStyle(c){},fillRect:function(){}},kind,bk,v,0,0)}var ops=YGOPS[key]||[];
+    for(var n=0;n<ops.length;n++){var o=ops[n];if(o[2]>=16&&o[3]>=16)continue;g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],o[3])}}}
+
+  /* build 33: portal de vuelta al pueblo (mundos abiertos y mazmorras) con el arco de piedra de la hoja de edificios; el remolino se ve dentro del arco */
+  if(typeof DECOD!=='undefined'&&DECOD.mzret){var oMr=DECOD.mzret;DECOD.mzret=function(g,x,y,t){var a=GVART.get('edif/portal'),im=a&&GVART.img('edif/portal');if(!im||!im.complete||!im.naturalWidth)return oMr.apply(this,arguments);
+    var h=48,w=a.fw*h/a.fh,X0=Math.round(x-w/2),Y0=Math.round(y-h+6),cx=X0+w*.49,cy=Y0+h*.31,rr=w*.2;
+    g.save();g.globalCompositeOperation='lighter';var gl=g.createRadialGradient(cx,cy,1,cx,cy,rr*2.2);gl.addColorStop(0,'rgba(120,230,215,.35)');gl.addColorStop(1,'rgba(120,230,215,0)');g.fillStyle=gl;g.fillRect(cx-rr*2.2,cy-rr*2.2,rr*4.4,rr*4.4);g.restore();
+    g.fillStyle='#0c1420';g.beginPath();g.ellipse(cx,cy,rr,rr*1.05,0,0,6.283);g.fill();
+    for(var k=0;k<34;k++){var f=k/34,an=t*2.6+f*13,r2=(rr-1)*f;g.fillStyle=f<.3?'#eafffb':f<.65?'#7fe3d4':'#7a4ad0';g.fillRect(Math.round(cx+Math.cos(an)*r2),Math.round(cy+Math.sin(an)*r2*1.05),1.5,1.5)}
+    g.imageSmoothingEnabled=true;g.drawImage(im,0,0,a.fw,a.fh,X0,Y0,w,h);g.imageSmoothingEnabled=false;
+    g.fillStyle='#e8e2d0';g.font='bold 7px sans-serif';g.textAlign='center';g.fillText((typeof tr==='function'?tr('Pueblo'):'Pueblo'),x,Y0-3)}}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;

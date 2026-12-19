@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 33 · 2.0.0-beta6-navidad30 (19 dic 2026)
+
+- Mundos abiertos: el piso usa las mismas texturas que el pueblo (pasto y agua), teñidas con la paleta de cada bioma. Antes eran cuadrados lisos con motas. Desierto, nieve y ceniza llevan el pasto teñido del todo y más oscuro para no perder su color; los caminos se siguen viendo.
+- Interiores: los niños se dibujan con su sprite chico del arte nuevo (antes eran dos rectángulos).
+- Portal de vuelta al pueblo (mundos abiertos y mazmorras): ahora es el arco de piedra con enredaderas y gema turquesa de la hoja de edificios, con el remolino adentro. Antes era un cuadrado violeta de bloques.
+
 ## Build 32 · 2.0.0-beta6-navidad29 (19 dic 2026)
 
 - Interfaz: el retrato de P1 en el inventario y en la ficha del Libro, y los avatares de la tarjeta de perfil, la barra de arriba y la ventana de perfil se dibujan con el sprite nuevo a resolución de pantalla (antes, el dibujo chico ampliado y borroso).

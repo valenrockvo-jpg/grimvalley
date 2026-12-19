@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 33, `2.0.0-beta6-navidad30`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Capturas de 4 mundos abiertos (Bosque de los Susurros, Tierras Marchitas, Tierras del Ocaso, Bosque Otoñal): piso con textura, cada bioma con su color, caminos visibles. Portal nuevo con zoom. Hogar con un niño dibujado con sprite.
+- No probado: desierto y nieve en captura (usan la misma regla que el Ocaso), rendimiento en una PC lenta.
+
 ## Resultados del 19 de diciembre (build 32, `2.0.0-beta6-navidad29`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas: retrato del inventario nítido con el arma; avatar de la tarjeta de perfil (título) y de la barra de arriba nítidos; tarjetas de consejo y Primeros pasos con marco dorado y gema. No se miró la ficha de P1 del Libro (usa la misma función).

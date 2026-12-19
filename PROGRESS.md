@@ -121,5 +121,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 30 (19 dic): música de fondo nueva. Sigue: interfaz, texturas e interiores al arte nuevo (B-22).
 - Build 31 (19 dic): interiores con el arte nuevo (muebles y P1). Sigue: interfaz y texturas que quedan viejas (B-22).
 - Build 32 (19 dic): retratos de P1 en alta resolución en la interfaz y tarjetas de consejo con el estilo dorado.
+- Build 33 (19 dic): piso de los mundos abiertos con textura y niños con arte nuevo en los interiores.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).
