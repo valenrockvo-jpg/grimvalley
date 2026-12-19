@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 30, `2.0.0-beta6-navidad27`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Música grabada offline en el navegador (24 s por escena, sin errores). Nivel: antes pico 0,13 / RMS 0,019; ahora pico 0,12–0,15 / RMS 0,027–0,035 (algo más llena, sin saturar). Revisado con espectrograma: acordes, arpegio, melodía y percusión donde corresponde.
+- No probado: escucharla con oídos de verdad (solo se midió), ni en Windows real.
+
 ## Resultados del 19 de diciembre (build 29, `2.0.0-beta6-navidad26`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas con zoom en la Mazmorra 1: piernas alternadas sin raya entre cuerpo y piernas; saltos con estirón y aplaste; bastón, hacha y pico de madera en la espalda con la espada en la mano. En el pueblo P1 queda del tamaño de los aldeanos.

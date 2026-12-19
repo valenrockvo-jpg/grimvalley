@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 30 · 2.0.0-beta6-navidad27 (19 dic 2026)
+
+- Música de fondo nueva (sigue generada con Web Audio, sin archivos): pad cálido con filtro, arpegio tipo laúd, bajo, campanas y percusión suave, con reverb, filtro y compresor. La melodía ya no son notas al azar: cada escena tiene dos motivos propios que se repiten y varían en secciones (tema, variación, respiro).
+- Se mantienen las escenas: menú (las 5 músicas a elegir y «Silencio»), pueblo de día, de noche (más lenta, con zumbido grave) y con invasión (rápida, con tambor), y cada bioma de los mundos abiertos, cueva, isla y Luna de sangre. La lluvia suena igual que antes.
+- Si el motor nuevo falla, vuelve solo a la música anterior.
+
 ## Build 29 · 2.0.0-beta6-navidad26 (19 dic 2026)
 
 - P1 camina de verdad: las piernas se alternan, el cuerpo sube, baja y se mece; al correr las zancadas son más largas y rápidas. Al recibir un golpe se aplasta y tiembla; al atacar se estira hacia adelante.
