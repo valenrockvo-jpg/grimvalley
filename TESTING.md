@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 32, `2.0.0-beta6-navidad29`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Capturas: retrato del inventario nítido con el arma; avatar de la tarjeta de perfil (título) y de la barra de arriba nítidos; tarjetas de consejo y Primeros pasos con marco dorado y gema. No se miró la ficha de P1 del Libro (usa la misma función).
+
 ## Resultados del 19 de diciembre (build 31, `2.0.0-beta6-navidad28`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas de 10 interiores (hogar, salón, tienda, fragua, biblioteca, nave, sala arcana, gran salón, laboratorio, baños): muebles con contorno y sombreado, P1 con sprite nuevo, sin tarjeta de consejo encima.

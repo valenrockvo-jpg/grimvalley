@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 32 · 2.0.0-beta6-navidad29 (19 dic 2026)
+
+- Interfaz: el retrato de P1 en el inventario y en la ficha del Libro, y los avatares de la tarjeta de perfil, la barra de arriba y la ventana de perfil se dibujan con el sprite nuevo a resolución de pantalla (antes, el dibujo chico ampliado y borroso).
+- Las tarjetas de consejo y «Primeros pasos» pasan del borde violeta viejo al estilo del resto (fondo oscuro, marco dorado doble) con la gema turquesa de los diseños nuevos. La barra de progreso de Primeros pasos va de dorado a turquesa.
+
 ## Build 31 · 2.0.0-beta6-navidad28 (19 dic 2026)
 
 - Interiores con el arte nuevo: todos los muebles (camas, mesas, estantes, chimeneas, altares, barriles, tronos, calderos…) se re-pintan a la resolución de la pantalla con contorno oscuro, luz arriba a la izquierda, sombra abajo a la derecha y veta suave. Lo animado (fuego, velas, banderas, portal) sigue animado.

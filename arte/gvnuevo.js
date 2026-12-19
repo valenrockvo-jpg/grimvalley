@@ -178,6 +178,24 @@
         if(c){FC.delete(key);FC.set(key,c)}else{var w2=x1-x0+1,h2=y1-y0+1,sub=new Uint8ClampedArray(w2*h2*4);for(var r2=0;r2<h2;r2++)sub.set(d.subarray(((y0+r2)*W+x0)*4,((y0+r2)*W+x1+1)*4),r2*w2*4);
           c={cv:fup(sub,w2,h2,D),x0:x0,y0:y0,w:w2,h:h2};FC.set(key,c);if(FC.size>260)FC.delete(FC.keys().next().value)}
         g.drawImage(c.cv,x-MX-(x&7)+c.x0,y-MT+c.y0,c.w,c.h)}catch(e){od0.apply(this,arguments)}}})}
+
+  /* build 32: retrato de P1 en el inventario y en la ficha con el sprite nuevo a resolución de pantalla (antes, el lienzo chico ampliado) */
+  var pjBig=function(c,cssW,cssH,t,walk){var k=avKey(PROF),a=GVART.get(k),im=a&&GVART.img(k);if(!im||!c.getClientRects().length)return;
+    var d=Math.min(2,window.devicePixelRatio||1),W=Math.round(cssW*d),H=Math.round(cssH*d);if(c.style.width!==cssW+'px'){c.style.width=cssW+'px';c.style.height=cssH+'px'}if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+    c.__gvhi=true;var g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+    var gr=g.createRadialGradient(W/2,H*.9,2,W/2,H*.9,W*.45);gr.addColorStop(0,'rgba(214,169,68,.28)');gr.addColorStop(1,'rgba(214,169,68,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    var s=Math.min(H*.84/a.fh,W*.86/a.fw),w=a.fw*s,h=a.fh*s,bob=walk?Math.abs(Math.sin(t*9))*h*.02:Math.sin(t*2.4)*h*.006,by=H*.95;
+    g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(W/2,by,w*.28,h*.035,0,0,6.283);g.fill();
+    g.imageSmoothingEnabled=s<1.5;g.drawImage(im,0,0,a.fw,a.fh,W/2-w/2,by-h-bob,w,h);
+    try{var wk=hEq().w;if(wk&&EQ[wk]){var u=icoURL(wk),ic=u&&ICOIMG[u];if(u&&!ic){ic=new Image();ic.src=u;ICOIMG[u]=ic}if(ic&&ic.complete&&ic.naturalWidth){var z=h*.42;g.save();g.translate(W/2+w*.3,by-h*.42-bob);g.rotate(Math.sin(t*1.5)*.08);g.imageSmoothingEnabled=false;g.drawImage(ic,-z*.3,-z*.75,z,z);g.restore()}}}catch(e){}};
+  (function lp(){try{var t=performance.now()/1000,c=document.getElementById('invpv');if(c&&typeof win!=='undefined'&&win&&win.k==='heroeq'){var ph=t%7;pjBig(c,120,132,t,ph>4.5&&ph<6.5)}
+    var b=document.getElementById('p1big');if(b)pjBig(b,120,150,t,false)}catch(e){}requestAnimationFrame(lp)})();
+
+  /* build 32: los avatares del menú (tarjeta de perfil, barra de arriba, ventana de perfil) también en alta resolución */
+  if(typeof paintWiz==='function'){var oPW=paintWiz;paintWiz=function(id,t){var c=document.getElementById(id);if(!c||!c.offsetParent)return;var k=avKey(PROF),a=GVART.get(k),im=a&&GVART.img(k);if(!im)return oPW.apply(this,arguments);
+    var r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),W=Math.max(24,Math.round(r.width*d)),H=Math.max(32,Math.round(r.height*d));if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+    var g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);var s=Math.min(H*.97/a.fh,W/a.fw),w=a.fw*s,h=a.fh*s,bob=Math.sin(t*2.4)*h*.008;
+    g.imageSmoothingEnabled=s<1.5;g.drawImage(im,0,0,a.fw,a.fh,W/2-w/2,H-h-bob,w,h);c.__gvk=k}}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;
