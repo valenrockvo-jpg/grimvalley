@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 39 · 2.0.0-beta6-navidad36 (19 dic 2026)
+
+- Interfaz acorde al arte nuevo: los fondos, bordes y botones pasaron de tonos violetas fríos a madera y piedra oscura cálida, con el mismo dorado (142 colores del estilo, con la misma luminosidad y menos saturación). Los violetas brillantes de los detalles arcanos quedan igual.
+- Los íconos de la barra de arriba y del HUD tienen tonos más sobrios; al pasar el mouse recuperan su color.
+- La pantalla de título no cambió: el logo en llamas y el fondo del menú se eligen en la personalización.
+
 ## Build 38 · 2.0.0-beta6-navidad35 (19 dic 2026)
 
 - Armas en la mano con el dibujo del arte nuevo: el mismo de los íconos y de las armas en la espalda, girado en vertical y con el agarre en la mano. Vale para las 99 armas y para las herramientas que tienen ícono nuevo (hacha y pico). Antes, en la mano se veía otro dibujo más simple.

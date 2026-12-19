@@ -3,6 +3,7 @@
 
 Uso:  python3 tools/empaquetar_arte.py            (lee arte/arte.json y los PNG de arte/)
       python3 tools/empaquetar_arte.py --quitar   (vuelve a los dibujos originales)
+      python3 tools/empaquetar_arte.py --original (empaqueta sin el estilo sobrio de "_estilo" en arte.json)
 
 arte/arte.json tiene una entrada por recurso, con la clave que usa el juego (ver ASSET_MANIFEST.md):
   "enemigo/bat": {"file": "enemigos/bat.png", "fw": 16, "fh": 16, "ox": 8, "oy": 15,
@@ -10,7 +11,7 @@ arte/arte.json tiene una entrada por recurso, con la clave que usa el juego (ver
                             "hit": {"row": 2, "frames": 2, "fps": 12}}, "flip": true}
 Las claves que no tengan PNG siguen usando el dibujo original.
 """
-import base64, json, os, re, struct, sys
+import base64, io, json, os, re, struct, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JUEGO = os.path.join(RAIZ, 'grimvalley-pc.html')
@@ -24,12 +25,51 @@ def tam_png(b):
     return struct.unpack('>II', b[16:24])
 
 
+def sobrio(b):
+    """Estilo sobrio (pedido del usuario, build 40): gemas turquesa apagadas, dorados hacia bronce,
+    rosas y violetas muy fuertes más suaves y un poco menos de saturación en general. Los PNG de arte/ no se tocan."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(io.BytesIO(b)).convert('RGBA')
+    a = np.asarray(im).astype(np.float32) / 255
+    rgb, al = a[..., :3], a[..., 3:]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    v = mx
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    r, g, bl = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    d = np.maximum(mx - mn, 1e-6)
+    h = np.where(mx == r, ((g - bl) / d) % 6, np.where(mx == g, (bl - r) / d + 2, (r - g) / d + 4)) * 60
+    h = np.where(mx == mn, 0, h)
+    gema = (h >= 150) & (h <= 205) & (s > .3) & (v > .35)
+    oro = (h >= 30) & (h <= 62) & (s > .45) & (v > .62)
+    fuerte = (h >= 270) & (h <= 340) & (s > .45) & (v > .4)
+    fs = np.where(gema, .42, np.where(oro, .72, np.where(fuerte, .7, .86)))
+    fv = np.where(gema, .82, np.where(oro, .9, np.where(fuerte, .9, 1.0)))
+    s2, v2 = s * fs, v * fv
+    # HSV -> RGB
+    c = v2 * s2
+    x = c * (1 - np.abs((h / 60) % 2 - 1))
+    m = v2 - c
+    z = np.zeros_like(c)
+    k = (h // 60).astype(int) % 6
+    out = np.select([k[..., None] == i for i in range(6)],
+                    [np.stack(t, -1) for t in ((c, x, z), (x, c, z), (z, c, x), (z, x, c), (x, z, c), (c, z, x))])
+    out = out + m[..., None]
+    res = np.concatenate([out, al], -1)
+    res = np.where(al > 0, res, a)
+    o = Image.fromarray(np.clip(res * 255 + .5, 0, 255).astype(np.uint8), 'RGBA')
+    buf = io.BytesIO()
+    o.save(buf, 'PNG', optimize=True)
+    return buf.getvalue()
+
+
 def main():
     html = open(JUEGO, encoding='utf-8').read()
     html = re.sub(re.escape(INI) + r'.*?' + re.escape(FIN) + '\n?', '', html, flags=re.S)
     datos, errores = {}, []
     if '--quitar' not in sys.argv:
         man = json.load(open(os.path.join(ARTE, 'arte.json'), encoding='utf-8'))
+        fams_sobrio = set() if '--original' in sys.argv else set((man.get('_estilo') or {}).get('sobrio') or [])
         for clave, e in man.items():
             if clave.startswith('_'):
                 continue
@@ -68,6 +108,8 @@ def main():
                     q['src'] = 'data:image/png;base64,' + base64.b64encode(open(rp, 'rb').read()).decode()
                     d['parts'].append(q)
             d['flip'] = e.get('flip', True)
+            if fams_sobrio and clave.split('/')[0] in fams_sobrio:
+                b = sobrio(b)
             d['src'] = 'data:image/png;base64,' + base64.b64encode(b).decode()
             datos[clave] = d
         bloque = INI + json.dumps(datos, separators=(',', ':')).replace('</', '<\\/') + FIN + '\n'
