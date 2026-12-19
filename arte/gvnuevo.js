@@ -212,7 +212,13 @@
     var B=yPalOf(bk),rk=bk===1||bk===3||bk===4,ok=kind==='g'?gvSuelo(g,X,Y,'suelo/pasto',B.gr[1],bk===0?.3:rk?1:.6):gvSuelo(g,X,Y,'suelo/agua',(B.water||[])[0],.45);if(!ok)return oYG.apply(this,arguments);
     if(rk&&kind==='g'){g.globalAlpha=.72;g.fillStyle=B.gr[1];g.fillRect(X,Y,16,16);g.globalAlpha=1}
     var key=kind+bk+':'+v;if(!YGOPS[key]){oYG.call(this,{set fillStyle(c){},fillRect:function(){}},kind,bk,v,0,0)}var ops=YGOPS[key]||[];
-    for(var n=0;n<ops.length;n++){var o=ops[n];if(o[2]>=16&&o[3]>=16)continue;g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],o[3])}}}
+    for(var n=0;n<ops.length;n++){var o=ops[n];if(o[2]>=16&&o[3]>=16)continue;
+      /* build 36: ondas del suelo suaves (antes rayas oscuras) y flores en cruz con centro y sombra (antes cuadraditos de 2x2) */
+      if(kind==='g'&&o[3]===1&&o[2]>=8){g.globalAlpha=.22;g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],1);g.globalAlpha=.12;g.fillRect(X+o[0]+1,Y+o[1]+1,o[2]-2,1);g.globalAlpha=1;continue}
+      if(kind==='g'&&o[4]==='#f0e0ff'&&o[2]===1)continue;
+      if(kind==='g'&&o[2]===2&&o[3]===2){var fx=X+o[0],fy=Y+o[1];g.globalAlpha=.3;g.fillStyle='#000';g.fillRect(fx,fy+3,3,1);g.globalAlpha=1;g.fillStyle='#3f6b2e';g.fillRect(fx+1,fy+2,1,2);
+        g.fillStyle=o[4];g.fillRect(fx+1,fy,1,1);g.fillRect(fx,fy+1,1,1);g.fillRect(fx+2,fy+1,1,1);g.fillStyle='#fff2b0';g.fillRect(fx+1,fy+1,1,1);continue}
+      g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],o[3])}}}
 
   /* build 33: portal de vuelta al pueblo (mundos abiertos y mazmorras) con el arco de piedra de la hoja de edificios; el remolino se ve dentro del arco */
   if(typeof DECOD!=='undefined'&&DECOD.mzret){var oMr=DECOD.mzret;DECOD.mzret=function(g,x,y,t){var a=GVART.get('edif/portal'),im=a&&GVART.img('edif/portal');if(!im||!im.complete||!im.naturalWidth)return oMr.apply(this,arguments);
@@ -240,6 +246,22 @@
       g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x,y+1,CMP[k][1]*.4,2,0,0,6.283);g.fill();if(!dW(g,CMP[k][0],x,y,CMP[k][1]))return od.apply(this,arguments);
       if(k==='owfire'){var f=.6+.25*Math.sin(t*9+x)+.15*Math.sin(t*23);g.save();g.globalCompositeOperation='lighter';var gr=g.createRadialGradient(x,y-6,1,x,y-6,20);gr.addColorStop(0,'rgba(255,150,60,'+(.32*f).toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-20,y-26,40,40);g.restore()}
       else if(k==='owfont'){g.save();g.globalAlpha=.18+.1*Math.sin(t*2);g.fillStyle='#7ac0f0';g.beginPath();g.ellipse(x,y-8,14,10,0,0,6.283);g.fill();g.restore()}}})}
+  /* build 36: calaveras del suelo (owskull) re-dibujadas a mano con contorno, luz y sombra, y un hueso cruzado */
+  if(typeof DECOD!=='undefined'&&typeof DECOD.owskull==='function'){var oSk=DECOD.owskull,SKM=[
+    '...oooo.....',
+    '..owwwwo....',
+    '.owwwwwso...',
+    '.owddwdds...',
+    '.owddwddso..',
+    '..owwnwso...',
+    'oo.owtwo.oo.',
+    'owoosssoobwo',
+    '.oobbbbbbbo.',
+    'owo.oooo.owo',
+    'oo.......oo.'],SKC={o:'#221c1a',w:'#ece4cc',s:'#b3a68c',d:'#0b0910',n:'#5a4f44',t:'#d8cfb6',b:'#d6cbb0'};
+    DECOD.owskull=function(g,x,y,t){if(GVART.bypass)return oSk.apply(this,arguments);try{var fl=((x*7+y*3)&1)?1:0,x0=Math.round(x)-6,y0=Math.round(y)-8;
+      g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y+2,7,2,0,0,6.283);g.fill();
+      for(var r=0;r<SKM.length;r++){var L=SKM[r];for(var c=0;c<L.length;c++){var ch=L[fl?L.length-1-c:c];if(ch!=='.')R(g,x0+c,y0+r,1,1,SKC[ch])}}}catch(e){return oSk.apply(this,arguments)}}}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;

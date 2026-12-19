@@ -2,6 +2,13 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 36 · 2.0.0-beta6-navidad33 (19 dic 2026)
+
+- Mundos abiertos: las calaveras de los campamentos de jefe están dibujadas a mano, con contorno, sombra y un hueso cruzado (antes, un cuadradito blanco).
+- Mundos abiertos: los senderos usan la textura de empedrado teñida con el color de cada bioma y llevan un borde suave (antes, cuadrados lisos).
+- Mundos abiertos: las ondas del piso son suaves y semitransparentes (antes, rayas oscuras) y las flores sueltas tienen forma de cruz, con centro claro y tallo (antes, cuadraditos de 2×2).
+- Mundos abiertos: los pájaros que cruzan el cielo tienen alas en V que aletean (antes parecían rayitas) y las mariposas tienen alas de arriba y de abajo, cuerpo y sombra.
+
 ## Build 35 · 2.0.0-beta6-navidad32 (19 dic 2026)
 
 - Campamentos de los mundos abiertos: carpa, fogata (con su resplandor) y fuente con los dibujos de la hoja de edificios. Las calaveras del suelo siguen con el dibujo simple.
