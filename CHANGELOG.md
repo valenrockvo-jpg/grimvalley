@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 31 · 2.0.0-beta6-navidad28 (19 dic 2026)
+
+- Interiores con el arte nuevo: todos los muebles (camas, mesas, estantes, chimeneas, altares, barriles, tronos, calderos…) se re-pintan a la resolución de la pantalla con contorno oscuro, luz arriba a la izquierda, sombra abajo a la derecha y veta suave. Lo animado (fuego, velas, banderas, portal) sigue animado.
+- P1 adentro de los edificios usa el mismo sprite nuevo y la misma animación de caminar que afuera, con el tamaño de los aldeanos (antes se veía borroso con el dibujo chico viejo).
+- Los consejos ya no aparecen un instante (con su clic) al estar adentro de un edificio (B-46).
+
 ## Build 30 · 2.0.0-beta6-navidad27 (19 dic 2026)
 
 - Música de fondo nueva (sigue generada con Web Audio, sin archivos): pad cálido con filtro, arpegio tipo laúd, bajo, campanas y percusión suave, con reverb, filtro y compresor. La melodía ya no son notas al azar: cada escena tiene dos motivos propios que se repiten y varían en secciones (tema, variación, respiro).

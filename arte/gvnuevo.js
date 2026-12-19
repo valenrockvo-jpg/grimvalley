@@ -146,6 +146,38 @@
     g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x-1,y+13,36,3);
     if(!persona(g,'animal/horse',x+29,y+14,false,1,t,.8)){}
     g.drawImage(im,x,y+15-h+b,w,h)}}
+
+  /* build 31: interiores con el arte nuevo. Cada mueble se dibuja como antes en un lienzo chico y se re-pinta a la
+     resolución de la pantalla con contorno oscuro, luz arriba y a la izquierda, sombra abajo y a la derecha y una veta
+     suave (madera, piedra, tela). Lo animado (fuego, velas, banderas) sigue animado: cada cuadro distinto se guarda. */
+  if(typeof FURN!=='undefined'){
+    var FS=document.createElement('canvas'),FG=FS.getContext('2d',{willReadFrequently:true}),FC=new Map(),MX=12,MT=40;window.GVFURN={on:true,cache:FC};
+    var nz=function(x,y){var h=Math.imul(x*374761393+y*668265263|0,1274126177);h^=h>>>13;h=Math.imul(h,1103515245);return((h>>>8)&1023)/1023};
+    var fup=function(s,w,h,D){var o=document.createElement('canvas');o.width=w*D;o.height=h*D;var oc=o.getContext('2d'),out=oc.createImageData(w*D,h*D),od=out.data,WD=w*D;
+      var A=function(x,y){return x<0||y<0||x>=w||y>=h?0:s[(y*w+x)*4+3]};
+      var same=function(x,y,i){if(x<0||y<0||x>=w||y>=h)return false;var j=(y*w+x)*4;return s[j+3]>160&&Math.abs(s[j]-s[i])+Math.abs(s[j+1]-s[i+1])+Math.abs(s[j+2]-s[i+2])<30};
+      for(var y=0;y<h;y++)for(var x=0;x<w;x++){var i=(y*w+x)*4,a=s[i+3],r=s[i],gg=s[i+1],b=s[i+2],lum=(r+gg+b)/3,solid=a>160,dark=lum<30,gold=r>170&&gg>120&&b<110&&r>b+70,
+          eT=solid&&!same(x,y-1,i),eB=solid&&!same(x,y+1,i),eL=solid&&!same(x-1,y,i),eR=solid&&!same(x+1,y,i);
+        for(var iy=0;iy<D;iy++)for(var ix=0;ix<D;ix++){var X=x*D+ix,Y=y*D+iy,q=(Y*WD+X)*4;
+          if(a<8){if((ix===D-1&&A(x+1,y)>160)||(ix===0&&A(x-1,y)>160)||(iy===D-1&&A(x,y+1)>160)||(iy===0&&A(x,y-1)>160)){od[q]=10;od[q+1]=7;od[q+2]=16;od[q+3]=255}continue}
+          var f=1;if(solid&&!dark){
+            if(eT&&iy===0)f+=gold?.32:.2;else if(eT&&iy===1&&D>=4)f+=.07;
+            if(eB&&iy===D-1)f-=.26;else if(eB&&iy===D-2&&D>=4)f-=.08;
+            if(eL&&ix===0)f+=.09;if(eR&&ix===D-1)f-=.15;
+            f+=(nz((X/3|0)+Y*13,Y)-.5)*(gold?.06:.11);f-=(y/h)*.06;
+            if(gold&&eT&&eL&&ix<2&&iy<2)f+=.35}
+          od[q]=Math.max(0,Math.min(255,r*f));od[q+1]=Math.max(0,Math.min(255,gg*f));od[q+2]=Math.max(0,Math.min(255,b*f));od[q+3]=a}}
+      oc.putImageData(out,0,0);return o};
+    Object.keys(FURN).forEach(function(k){var F=FURN[k],od0=F.d;if(typeof od0!=='function')return;F.d=function(g,x,y,t,o){if(!GVFURN.on||!g.getTransform)return od0.apply(this,arguments);
+      try{var W=F.w+MX*2,H=F.h+MT+8;if(FS.width<W||FS.height<H){FS.width=Math.max(FS.width,W);FS.height=Math.max(FS.height,H)}
+        FG.setTransform(1,0,0,1,0,0);FG.globalAlpha=1;FG.globalCompositeOperation='source-over';FG.clearRect(0,0,FS.width,FS.height);od0.call(this,FG,MX+(x&7),MT,t,o);
+        var im=FG.getImageData(0,0,W,H),d=im.data,hh=2166136261,x0=W,y0=H,x1=-1,y1=-1;
+        for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++){var j=(yy*W+xx)*4;if(d[j+3]>3){d[j+3]=d[j+3]>160?d[j+3]:(d[j+3]&0xf0);if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;hh=Math.imul(hh^(j+d[j]*7+d[j+1]*131+d[j+2]*1031+d[j+3]*7919),16777619)}}
+        if(x1<0)return;x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(W-1,x1+1);y1=Math.min(H-1,y1+1);
+        var D=Math.max(2,Math.min(6,Math.round(g.getTransform().a)||2)),key=k+'|'+(hh>>>0)+'|'+D,c=FC.get(key);
+        if(c){FC.delete(key);FC.set(key,c)}else{var w2=x1-x0+1,h2=y1-y0+1,sub=new Uint8ClampedArray(w2*h2*4);for(var r2=0;r2<h2;r2++)sub.set(d.subarray(((y0+r2)*W+x0)*4,((y0+r2)*W+x1+1)*4),r2*w2*4);
+          c={cv:fup(sub,w2,h2,D),x0:x0,y0:y0,w:w2,h:h2};FC.set(key,c);if(FC.size>260)FC.delete(FC.keys().next().value)}
+        g.drawImage(c.cv,x-MX-(x&7)+c.x0,y-MT+c.y0,c.w,c.h)}catch(e){od0.apply(this,arguments)}}})}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;
