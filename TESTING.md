@@ -10,7 +10,7 @@
 - Sensación al jugar con mando.
 
 ## Resultados del 19 de diciembre (build 37, `2.0.0-beta6-navidad34`)
-- SUITE_PENDIENTE
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas: Gran salón con las telarañas nuevas (con zoom); peces nadando y saltando dibujados aparte; atril sin leer, leído y con el dibujo anterior, dibujados aparte.
 - No probado: un atril dentro de una zona jugando la historia; peces del pueblo vistos jugando.
 
