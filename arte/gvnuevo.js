@@ -262,6 +262,13 @@
     DECOD.owskull=function(g,x,y,t){if(GVART.bypass)return oSk.apply(this,arguments);try{var fl=((x*7+y*3)&1)?1:0,x0=Math.round(x)-6,y0=Math.round(y)-8;
       g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y+2,7,2,0,0,6.283);g.fill();
       for(var r=0;r<SKM.length;r++){var L=SKM[r];for(var c=0;c<L.length;c++){var ch=L[fl?L.length-1-c:c];if(ch!=='.')R(g,x0+c,y0+r,1,1,SKC[ch])}}}catch(e){return oSk.apply(this,arguments)}}}
+  /* build 37: telarañas de esquina de los interiores con hilos radiales, anillos combados y brillo (antes tres rayas) */
+  if(typeof FURN!=='undefined'&&FURN.cobweb){var oCw=FURN.cobweb.d;FURN.cobweb.d=function(g,x,y,t,o){if(typeof GVART!=='undefined'&&GVART.bypass)return oCw.apply(this,arguments);try{
+    var s=o&&o.r?-1:1,cx=o&&o.r?x+10:x,cy=y,L=11,A=[0,.42,.85,1.25,1.5707];g.save();g.lineCap='round';
+    g.strokeStyle='rgba(232,226,208,.5)';g.lineWidth=.45;g.beginPath();for(var i=0;i<A.length;i++){g.moveTo(cx,cy);g.lineTo(cx+s*Math.cos(A[i])*L,cy+Math.sin(A[i])*L)}g.stroke();
+    g.strokeStyle='rgba(232,226,208,.38)';g.lineWidth=.35;g.beginPath();[3.5,6.5,9.2].forEach(function(r){for(var i=0;i<A.length-1;i++){var a0=A[i],a1=A[i+1],am=(a0+a1)/2,rr=r*.82;
+      var x0=cx+s*Math.cos(a0)*r,y0=cy+Math.sin(a0)*r,x1=cx+s*Math.cos(a1)*r,y1=cy+Math.sin(a1)*r;if(i===0)g.moveTo(x0,y0);g.quadraticCurveTo(cx+s*Math.cos(am)*rr,cy+Math.sin(am)*rr,x1,y1)}});g.stroke();
+    var gl=.25+.25*Math.sin(t*1.3+x);g.fillStyle='rgba(255,255,255,'+gl.toFixed(3)+')';g.fillRect(cx+s*4.6-.5,cy+3.2-.5,1,1);g.restore()}catch(e){return oCw.apply(this,arguments)}}}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;

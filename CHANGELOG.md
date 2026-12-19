@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 37 · 2.0.0-beta6-navidad34 (19 dic 2026)
+
+- Interiores: las telarañas de las esquinas tienen hilos que salen de la esquina, anillos combados y un brillo suave (antes, tres rayas).
+- Peces del pueblo: la silueta en el agua es ahusada, con cola que se mueve y aleta (antes, un rectángulo con dos rayas). Al saltar se ven con cola, aleta, ojo y gotas, igual que los peces que saltan en los mundos abiertos.
+- Atriles de la historia (zonas): atril de madera con poste, tablero inclinado y libro abierto que brilla mientras no se leyó (antes, una caja lisa).
+
 ## Build 36 · 2.0.0-beta6-navidad33 (19 dic 2026)
 
 - Mundos abiertos: las calaveras de los campamentos de jefe están dibujadas a mano, con contorno, sombra y un hueso cruzado (antes, un cuadradito blanco).
