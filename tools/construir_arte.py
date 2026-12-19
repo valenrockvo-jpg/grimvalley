@@ -516,6 +516,12 @@ def separar_aspas(im, hx, hy, r):
 
 def main():
     arte = {'_LEEME': 'Generado por tools/construir_arte.py desde arte/recortes/. Ver ANIMATIONS.md y ASSET_MANIFEST.md.'}
+    try:  # conserva el estilo elegido (por ejemplo, el sobrio del build 40)
+        prev = json.load(open(os.path.join(RAIZ, 'arte', 'arte.json'), encoding='utf-8'))
+        if '_estilo' in prev:
+            arte['_estilo'] = prev['_estilo']
+    except Exception:
+        pass
     for row in CRIATURAS + EXTRA:
         clave, h, c, fam, mira = row[:5]
         alto = row[5] if len(row) > 5 else HOY[clave][1] + (4 if clave.startswith('jefe/') else 2)

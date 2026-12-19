@@ -1,5 +1,16 @@
 {
  "_LEEME": "Generado por tools/construir_arte.py desde arte/recortes/. Ver ANIMATIONS.md y ASSET_MANIFEST.md.",
+ "_estilo": {
+  "nota": "Familias que se empaquetan con el estilo sobrio (pedido del usuario, build 40). Los PNG no se tocan; para volver al original: python3 tools/empaquetar_arte.py --original o vaciar la lista.",
+  "sobrio": [
+   "edif",
+   "enemigo",
+   "jefe",
+   "aldeano",
+   "pj",
+   "animal"
+  ]
+ },
  "enemigo/bat": {
   "file": "sprites/enemigo/bat.png",
   "fw": 87,

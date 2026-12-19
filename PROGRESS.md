@@ -128,5 +128,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 37 (19 dic): telarañas de los interiores, peces y atriles de la historia con arte nuevo.
 - Build 38 (19 dic): armas en la mano con el arte nuevo y animaciones de sacar el arma, abrir cofres, puertas y usar objetos. Siguen: interfaz acorde al arte nuevo y rediseño más sobrio de construcciones, enemigos y personajes (pedido del usuario).
 - Build 39 (19 dic): interfaz en tonos madera y piedra cálida (antes violeta). Sigue: rediseño más sobrio de construcciones, enemigos y personajes (pedido del usuario).
+- Build 40 (19 dic): estilo sobrio (gemas, dorados y colores fuertes atenuados) en construcciones, enemigos y personajes. Falta la opinión del usuario: si quiere más o menos atenuado se cambian los factores de `sobrio()` en `tools/empaquetar_arte.py`.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

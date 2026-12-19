@@ -470,3 +470,7 @@ El código de dibujo viejo de criaturas y personajes queda solo como respaldo si
 - `docs/catalogo/*.png`: catálogo visual del arte actual (`tools/catalogo_arte.py`).
 - `pruebas/tManifest.js`: vuelve a medir todo. Se usa si cambia un dibujo.
 - `pruebas/tArte.js`: prueba que los PNG reemplacen a los originales.
+
+## Estilo sobrio (build 40)
+
+`arte/arte.json` tiene `_estilo.sobrio` con las familias (`edif`, `enemigo`, `jefe`, `aldeano`, `pj`, `animal`) que `tools/empaquetar_arte.py` atenúa al meterlas en el juego. Los PNG no se tocan. `--original` empaqueta sin el estilo. `tools/construir_arte.py` conserva `_estilo` al regenerar `arte.json`.

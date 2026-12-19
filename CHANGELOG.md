@@ -2,6 +2,12 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 40 · 2.0.0-beta6-navidad37 (19 dic 2026)
+
+- Estilo sobrio (pedido del usuario) en construcciones, enemigos, jefes, P1, aldeanos y animales: las gemas turquesa quedan apagadas, los dorados pasan a bronce, los rosas y violetas muy fuertes se suavizan y todo baja un poco de saturación.
+- Los PNG de `arte/` no cambian: el atenuado se hace al empaquetar (`tools/empaquetar_arte.py`, lista `_estilo.sobrio` en `arte/arte.json`). Para volver al original: `python3 tools/empaquetar_arte.py --original`.
+- Es un primer paso tonal: la forma de los dibujos es la misma (siguen los emblemas de aro y gema y los carteles grandes).
+
 ## Build 39 · 2.0.0-beta6-navidad36 (19 dic 2026)
 
 - Interfaz acorde al arte nuevo: los fondos, bordes y botones pasaron de tonos violetas fríos a madera y piedra oscura cálida, con el mismo dorado (142 colores del estilo, con la misma luminosidad y menos saturación). Los violetas brillantes de los detalles arcanos quedan igual.
