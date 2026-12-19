@@ -9,6 +9,10 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 34, `2.0.0-beta6-navidad31`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Captura con zoom de un mecanismo (contorno y sombreado) y baldosas sueltas de roca con veta (piedra y cobre) dibujadas aparte. No se jugó un acertijo completo.
+
 ## Resultados del 19 de diciembre (build 33, `2.0.0-beta6-navidad30`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas de 4 mundos abiertos (Bosque de los Susurros, Tierras Marchitas, Tierras del Ocaso, Bosque Otoñal): piso con textura, cada bioma con su color, caminos visibles. Portal nuevo con zoom. Hogar con un niño dibujado con sprite.

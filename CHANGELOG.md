@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 34 · 2.0.0-beta6-navidad31 (19 dic 2026)
+
+- Objetos de los acertijos de las zonas (mecanismo, tablón, atril, entrada, puerta, placa, válvula, espejo, brasero, etc.) con el mismo re-pintado que los muebles: contorno oscuro, luz y sombra. Las letras de las placas se siguen escribiendo nítidas, aparte.
+- Mundos abiertos: las rocas sueltas con mineral usan los dibujos de vetas del arte nuevo (los mismos de las mazmorras). Las vetas dentro de las montañas siguen con el dibujo anterior.
+
 ## Build 33 · 2.0.0-beta6-navidad30 (19 dic 2026)
 
 - Mundos abiertos: el piso usa las mismas texturas que el pueblo (pasto y agua), teñidas con la paleta de cada bioma. Antes eran cuadrados lisos con motas. Desierto, nieve y ceniza llevan el pasto teñido del todo y más oscuro para no perder su color; los caminos se siguen viendo.
