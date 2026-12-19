@@ -2,6 +2,15 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 38 · 2.0.0-beta6-navidad35 (19 dic 2026)
+
+- Armas en la mano con el dibujo del arte nuevo: el mismo de los íconos y de las armas en la espalda, girado en vertical y con el agarre en la mano. Vale para las 99 armas y para las herramientas que tienen ícono nuevo (hacha y pico). Antes, en la mano se veía otro dibujo más simple.
+- Animaciones de acciones de P1:
+  - sacar el arma de la espalda: la mano va al hombro y el arma pasa por encima de la cabeza hasta la mano, con un destello (al equiparla, al cambiarla o al volver a mostrarla);
+  - abrir un cofre: P1 mira al cofre, se agacha, estira la mano y levanta la tapa;
+  - abrir una puerta (entrar o salir de un edificio, puertas y entradas de las zonas): da un paso y empuja;
+  - usar un objeto (muebles de los interiores, mecanismos, atriles y demás objetos de las zonas): estira la mano.
+
 ## Build 37 · 2.0.0-beta6-navidad34 (19 dic 2026)
 
 - Interiores: las telarañas de las esquinas tienen hilos que salen de la esquina, anillos combados y un brillo suave (antes, tres rayas).

@@ -126,5 +126,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 35 (19 dic): montañas y vetas de montaña con arte nuevo.
 - Build 36 (19 dic): calaveras, senderos, flores, ondas, pájaros y mariposas de los mundos abiertos con arte nuevo.
 - Build 37 (19 dic): telarañas de los interiores, peces y atriles de la historia con arte nuevo.
+- Build 38 (19 dic): armas en la mano con el arte nuevo y animaciones de sacar el arma, abrir cofres, puertas y usar objetos. Siguen: interfaz acorde al arte nuevo y rediseño más sobrio de construcciones, enemigos y personajes (pedido del usuario).
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

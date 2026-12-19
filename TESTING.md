@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 38, `2.0.0-beta6-navidad35`)
+- SUITE_PENDIENTE
+- Capturas: 20 armas y herramientas dibujadas con el arte viejo y el nuevo, lado a lado; espada, hacha (dos manos) y báculo en reposo y golpeando en un mundo abierto; cuadros seguidos de sacar la espada, abrir un cofre y empujar una puerta.
+- No probado: las animaciones disparadas jugando de verdad (en las capturas se dispararon a mano); la caña de pescar sigue con su dibujo anterior porque no tiene ícono nuevo; las manos siguen siendo bolitas.
+
 ## Resultados del 19 de diciembre (build 37, `2.0.0-beta6-navidad34`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas: Gran salón con las telarañas nuevas (con zoom); peces nadando y saltando dibujados aparte; atril sin leer, leído y con el dibujo anterior, dibujados aparte.

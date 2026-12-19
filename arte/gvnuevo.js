@@ -53,8 +53,15 @@
     var m=GVW.mvA,s=Math.sin(GVW.ph),c=Math.cos(GVW.ph),sx=1,sy=sq,ox=0;
     if(GVW.hurt>0){var kh=GVW.hurt/.28;sx=1+.12*kh;sy=1-.1*kh;ox=-2*kh+(Math.random()-.5)*2*kh}
     else if(typeof WSW!=='undefined'&&WSW&&WSW.k!=='__held'&&WSW.t0&&now-WSW.t0<WSW.dur){var e=(now-WSW.t0)/WSW.dur,ss=Math.sin(e*Math.PI);sx=1+.08*ss;sy=sq*(1-.06*ss);ox=2.5*ss}
+    /* build 38: poses de acción (cofre, puerta, usar, sacar el arma) */
+    var AC=GVW.hurt>0||typeof window.gvActP!=='function'?null:window.gvActP(),HB=null;
+    if(AC){var ap=AC.p,ae=ap<.3?easeO(ap/.3):ap<.72?1:Math.max(0,1-(ap-.72)/.28);
+      if(AC.k==='chest'){sy*=1-.15*ae;sx*=1+.05*ae;ox+=2.5*ae;HB=[W*.22+4*ae,-H*.42*(1-.15*ae)+2*ae-(ap>.45&&ap<.8?3*Math.sin((ap-.45)/.35*Math.PI):0)]}
+      else if(AC.k==='door'){ox+=3*ae;sx*=1+.03*ae;HB=[W*.26+5*ae,-H*.58]}
+      else if(AC.k==='use'){ox+=1.5*ae;HB=[W*.24+3*ae,-H*.55-1.5*ae]}
+      else if(AC.k==='draw'){var s2=Math.sin(ap*Math.PI);sx*=1-.04*s2;ox-=1.2*s2}}
     var Wb=W*sx,Hb=H*sy,top=-Hb;
-    if(m<.02){gvBack(g,Wb,Hb,0,ox);g.drawImage(im,0,0,a.fw,a.fh,ox-Wb/2,top,Wb,Hb);g.restore();return}
+    if(m<.02){gvBack(g,Wb,Hb,0,ox);g.drawImage(im,0,0,a.fw,a.fh,ox-Wb/2,top,Wb,Hb);if(HB&&typeof wBall==='function')wBall(g,ox+HB[0],HB[1]);g.restore();return}
     var L=.8,sy0=Math.round(a.fh*L),legTop=top+Hb*L,lh=Hb-Hb*L,hw=Math.floor(a.fw/2);
     var str=(run?2.6:1.7)*m,lift=(run?2.8:1.9)*m,bob=-Math.abs(c)*(run?1.5:.9)*m;
     var lxL=s*str,lxR=-s*str,lyL=-Math.max(0,c)*lift,lyR=-Math.max(0,-c)*lift;
@@ -64,7 +71,7 @@
     g.drawImage(im,0,sy0-ov,hw,a.fh-sy0+ov,ox-Wb/2+lxL,legTop-ov*py+lyL,Wb*hw/a.fw+.6,lh+ov*py);
     g.drawImage(im,hw,sy0-ov,a.fw-hw,a.fh-sy0+ov,ox-Wb/2+Wb*hw/a.fw+lxR,legTop-ov*py+lyR,Wb*(a.fw-hw)/a.fw,lh+ov*py);
     g.save();g.translate(ox,legTop+bob);g.rotate(s*.03*m*(run?1.5:1));g.drawImage(im,0,0,a.fw,sy0+1,-Wb/2,-Hb*L,Wb,Hb*L+Hb/a.fh);g.restore();
-    g.restore()}}
+    if(HB&&typeof wBall==='function')wBall(g,ox+HB[0],HB[1]+bob);g.restore()}}
 
   /* aldeanos: cada combinación de ropa y pelo cae siempre en el mismo aldeano de la hoja 2 */
   var ALD=['aldeano/0_0','aldeano/0_1','aldeano/0_2','aldeano/0_3','aldeano/0_4','aldeano/0_5','aldeano/0_6','aldeano/1_0','aldeano/1_1','aldeano/1_2','aldeano/1_3','aldeano/1_4','aldeano/1_5','aldeano/1_6'];
@@ -269,6 +276,29 @@
     g.strokeStyle='rgba(232,226,208,.38)';g.lineWidth=.35;g.beginPath();[3.5,6.5,9.2].forEach(function(r){for(var i=0;i<A.length-1;i++){var a0=A[i],a1=A[i+1],am=(a0+a1)/2,rr=r*.82;
       var x0=cx+s*Math.cos(a0)*r,y0=cy+Math.sin(a0)*r,x1=cx+s*Math.cos(a1)*r,y1=cy+Math.sin(a1)*r;if(i===0)g.moveTo(x0,y0);g.quadraticCurveTo(cx+s*Math.cos(am)*rr,cy+Math.sin(am)*rr,x1,y1)}});g.stroke();
     var gl=.25+.25*Math.sin(t*1.3+x);g.fillStyle='rgba(255,255,255,'+gl.toFixed(3)+')';g.fillRect(cx+s*4.6-.5,cy+3.2-.5,1,1);g.restore()}catch(e){return oCw.apply(this,arguments)}}}
+  /* build 38: armas en la mano con el dibujo del arte nuevo (el mismo de los íconos y de la espalda), giradas en vertical y con el agarre calculado */
+  if(typeof wArtOf==='function'&&typeof wKind==='function'){var oWAO=wArtOf,WNEW={},GRIP={sword:[.83],dagger:[.78],axe:[.92,.68],pick:[.92,.68],hammer:[.92,.68],scythe:[.92,.68],mace:[.86],spear:[.74],staff:[.72],wand:[.82],bow:[.52],xbow:[.66],book:[.7],sling:[.8]};
+    var wFromIco=function(im,e,kind){var book=kind==='book',N=book?36:48,c0=document.createElement('canvas');c0.width=N;c0.height=N;var q=c0.getContext('2d',{willReadFrequently:true});q.imageSmoothingEnabled=false;q.translate(N/2,N/2);if(!book)q.rotate(-Math.PI/4);q.drawImage(im,0,0,e.fw,e.fh,-16,-16,32,32);
+      var d=q.getImageData(0,0,N,N).data,x0=N,y0=N,x1=-1,y1=-1;for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(d[(y*N+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return null;
+      var W=x1-x0+1,H=y1-y0+1,c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(c0,x0,y0,W,H,0,0,W,H);
+      var G=GRIP[kind]||[.8],gy=Math.round(H*G[0]),row=function(yy){yy=Math.max(0,Math.min(H-1,yy));var a=0,n=0;for(var x=0;x<W;x++)if(d[((yy+y0)*N+x+x0)*4+3]>60){a+=x;n++}return n?a/n:W/2},gx=Math.round(row(gy)),tip=null;
+            return{c:c,gx:gx,gy:gy,g2y:G[1]!=null?Math.round(H*G[1]):null,tip:tip,ico:1}};
+    wArtOf=function(k){if(!k||GVART.bypass)return oWAO(k);if(WNEW[k])return WNEW[k];if(WNEW[k]===null)return oWAO(k);var key,kind;
+      if(k.indexOf('tool:')===0){var q=k.split(':');kind=q[1];key='icono/tool_'+q[1]+'_'+(q[2]||1)}else{if(!EQ[k])return oWAO(k);kind=wKind(k);key='icono/'+k}
+      var e=GVART.get(key),im=e&&GVART.img(key);if(!e){WNEW[k]=null;return oWAO(k)}if(!im||!im.complete||!im.naturalWidth)return oWAO(k);
+      try{WNEW[k]=wFromIco(im,e,kind)}catch(x){WNEW[k]=null}return WNEW[k]||oWAO(k)};window.GVWNEW=WNEW}
+  /* build 38: acciones de P1 con animación: abrir cofres, puertas, usar objetos y sacar el arma de la espalda */
+  (function(){var DUR={draw:380,door:420,chest:560,use:360};
+    window.gvAct=function(k,d){GVW.act={k:k,t0:performance.now(),dur:d||DUR[k]||360}};
+    window.gvActP=function(){var A=GVW.act;if(!A)return null;var p=(performance.now()-A.t0)/A.dur;if(!(p>=0&&p<1)){GVW.act=null;return null}return{k:A.k,p:p}};
+    if(typeof drawWpnHand==='function'){var oDWH=drawWpnHand;drawWpnHand=function(g,x,y,f,k,p){try{if(k&&EQ[k]&&!GVART.bypass){var now=performance.now();if(k!==GVW.wk||now-(GVW.wT||0)>700){if(!GVW.act||GVW.act.k==='draw')gvAct('draw')}GVW.wk=k;GVW.wT=now;
+        var AC=gvActP();if(AC&&AC.k==='draw'&&p<0){var q=AC.p,e=easeO(q),rest=wRestAng(k),bx=x-f*7,by=y-9,hx=bx+(x-bx)*e,hy=by+(y-by)*e-7*Math.sin(q*Math.PI),ang=(1-e)*(-.5)+e*rest-1.4*Math.sin(q*Math.PI);
+          var keep=WSW;WSW=null;try{drawWpnAt(g,hx,hy,f,k,ang,-1)}finally{WSW=keep}wBall(g,hx,hy);if(q>.72&&q<.9){g.globalAlpha=.8;R(g,Math.round(hx+f*3),Math.round(hy-9),1,1,'#fff');R(g,Math.round(hx+f*5),Math.round(hy-6),1,1,'#fff');g.globalAlpha=1}return}}}catch(er){}return oDWH.apply(this,arguments)}}
+    if(typeof dunOpen==='function'){var oDO=dunOpen;dunOpen=function(c){try{var P=DUN&&DUN.p;if(P&&c){P.f=c.x<P.x?-1:1}gvAct('chest')}catch(e){}return oDO.apply(this,arguments)}}
+    if(typeof intEnter==='function'){var oIE=intEnter;intEnter=function(){var r=oIE.apply(this,arguments);try{if(INT)gvAct('door')}catch(e){}return r}}
+    if(typeof intExit==='function'){var oIX=intExit;intExit=function(){var was=!!INT,r=oIX.apply(this,arguments);try{if(was)gvAct('door')}catch(e){}return r}}
+    if(typeof intAct==='function'){var oIA=intAct;intAct=function(){try{if(INT)gvAct('use')}catch(e){}return oIA.apply(this,arguments)}}
+    if(typeof zNearO==='function'){var oZN=zNearO;zNearO=function(){var n=oZN.apply(this,arguments);if(n&&typeof n.use==='function'&&!n.use.__gv){var u=n.use;n.use=function(){try{var P=DUN&&DUN.p;if(P)P.f=n.x<P.x?-1:1;gvAct(n.k==='door'||n.k==='ent'||n.k==='exit'?'door':'use')}catch(e){}return u.apply(this,arguments)};n.use.__gv=1}return n}}})();
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;
