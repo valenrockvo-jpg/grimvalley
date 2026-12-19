@@ -117,5 +117,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 26: arte de los objetos de acertijo (puerta, placa, receptor, salida, espejo).
 - Build 27: válvula, brasero y fuente de luz.
 - Build 28: palanca. Fin del trabajo solo del 18 dic. Falta que el usuario pruebe en Windows real (B-12, B-20) y juegue la Mazmorra 1; la historia en inglés queda pendiente (`docs/INGLES_PENDIENTE.md`).
+- Build 29 (19 dic): animación de caminar/correr/esquivar de P1, P1 más chico en el pueblo y armas/herramientas en la espalda. Siguen: música de fondo y pasar interfaz, texturas e interiores al arte nuevo (B-22).
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).

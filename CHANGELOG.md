@@ -2,6 +2,14 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 29 · 2.0.0-beta6-navidad26 (19 dic 2026)
+
+- P1 camina de verdad: las piernas se alternan, el cuerpo sube, baja y se mece; al correr las zancadas son más largas y rápidas. Al recibir un golpe se aplasta y tiembla; al atacar se estira hacia adelante.
+- Esquivas (salto de lado, salto atrás, dash): se estira al despegar, encoge las piernas en el aire y se aplasta al caer.
+- En el pueblo P1 se dibuja más chico (×0,8), con un tamaño parecido al de los aldeanos. En mazmorras sigue igual.
+- Armas y herramientas en la espalda: lo que llevás en la barra o equipado y no tenés en la mano (hasta 3) se ve colgado detrás de P1. Largas (bastón, lanza, arco, guadaña, caña, pala) y medianas (espada, hacha, martillo, picos y hachas de herramienta) por encima de los hombros; chicas (daga, varita, libro) a la cintura.
+- No hay escudo como objeto en el juego (los «escudos» son poderes), así que no hay escudo para colgar.
+
 ## Build 28 · 2.0.0-beta6-navidad25 (18 dic 2026)
 
 - Palanca de acertijo en píxeles: base con ranura, vara de madera y pomo (rojo apagada, dorado activada). Antes era una línea de vector.

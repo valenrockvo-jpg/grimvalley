@@ -17,11 +17,54 @@
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,24,32);g.fillStyle='rgba(0,0,0,.45)';g.fillRect(4,30,15,2);
     var s=Math.min(24/a.fw,31/a.fh),w=a.fw*s,h=a.fh*s,br=(typeof AVMV!=='undefined'&&AVMV)?0:Math.round((Math.sin(t*2.4)+1)/2);
     g.imageSmoothingEnabled=true;g.drawImage(im,0,0,a.fw,a.fh,12-w/2,31-h+br,w,h-br);g.canvas.__gvk=k;g.canvas.__gvt=t}}
-  /* en el mundo se dibuja el personaje en alta resolución, no el lienzo chico de 24×32 */
+  /* en el mundo se dibuja el personaje en alta resolución, no el lienzo chico de 24×32.
+     build 29: P1 camina de verdad (las piernas se alternan, el cuerpo sube y baja y se mece, corre con zancadas largas),
+     se aplasta al recibir un golpe y se estira al atacar. En el pueblo P1 mide parecido a los aldeanos (×0,8). */
+  var GVW={ph:0,last:0,mvA:0,hp:null,hurt:0};window.GVW=GVW;
+  /* build 29: lo que P1 lleva en la barra (armas y herramientas que no tiene en la mano) se ve colgado en la espalda */
+  var GVB={t:0,l:[]};window.GVB=GVB;function gvBackList(){var now=performance.now();if(now-GVB.t<250)return GVB.l;GVB.t=now;var l=[];
+    try{var h=S.hero,q=hEq(),inDun=typeof DUN!=='undefined'&&DUN,hk=inDun?'':heldKey(),ar=hbArr(h),cand=[q.w].concat(ar),seen={};
+      var inHand=inDun||!hk||hk==='hero'?q.w:'';if(!inDun&&hk&&hk!=='hero'&&!wVisible())inHand='';if(!inDun&&wVisible()&&hk==='hero')inHand=q.w;
+      for(var i=0;i<cand.length&&l.length<3;i++){var k=cand[i]==='hero'?q.w:cand[i];if(!k||seen[k]||k===inHand||k===hk)continue;seen[k]=1;var e=EQ[k];if(!e||(e.s!=='w'&&e.s!=='x'))continue;if(k!==q.w&&!(inv()[k]>0))continue;
+        var u=icoURL(k);if(!u)continue;var im=ICOIMG[u];if(!im){im=new Image();im.src=u;ICOIMG[u]=im}var sh=e.s==='x'?(/^(pick|axe)_/.test(k)?'axe':k==='rod'||k==='shovel'?'staff':'tool'):wShape(k);l.push({im:im,sh:sh})}}catch(e){}
+    GVB.l=l;return l}
+  /* dibuja en coordenadas locales del personaje (pies en 0,0; la espalda tapada por el cuerpo) */
+  function gvBack(g,W,H,bob,ox){var l=gvBackList();if(!l.length)return;var big=0,mid=0,sm=0;
+    for(var i=0;i<l.length;i++){var it=l[i],im=it.im;if(!im.complete||!im.naturalWidth)continue;var sh=it.sh,sz,cx,cy,rt;
+      if(sh==='staff'||sh==='spear'||sh==='bow'||sh==='scythe'){sz=H*1.05;cx=ox+(big?-W*.12:W*.12);cy=-H*.62+bob;rt=big?Math.PI/2:0;big++}
+      else if(sh==='dagger'||sh==='wand'||sh==='book'||sh==='pick'||sh==='tool'){sz=H*.44;cx=ox+(sm?W*.34:-W*.34);cy=-H*.36+bob;rt=sm?Math.PI*.6:Math.PI*.1;sm++}
+      else{sz=H*.8;cx=ox+(mid?-W*.14:W*.14);cy=-H*.7+bob;rt=mid?0:Math.PI/2;mid++}
+      g.save();g.translate(cx,cy);g.rotate(rt);g.drawImage(im,-sz/2,-sz/2,sz,sz);g.restore()}}
   if(typeof blitAv==='function'){var oBl=blitAv;blitAv=function(g,src,x,y,w,h,flip,lean,rot){var k=src&&src.__gvk,a=k&&GVART.get(k),im=a&&GVART.img(k);if(!im)return oBl.apply(this,arguments);
-    var t=src.__gvt||0,H=h*1.12,W=a.fw*H/a.fh,sq=1+Math.sin(t*2.4)*.012;
-    g.save();g.translate(Math.round(x),Math.round(y));if(rot){g.translate(0,-h/2);g.rotate(rot);g.translate(0,h/2)}if(flip)g.scale(-1,1);if(lean)g.transform(1,0,-lean,1,0,0);
-    g.imageSmoothingEnabled=false;g.drawImage(im,0,0,a.fw,a.fh,-W/2,-H*sq,W,H*sq);g.restore()}}
+    var hero=typeof HCV!=='undefined'&&src===HCV,town=!(typeof DUN!=='undefined'&&DUN),esc=hero&&town&&w===18?.8:1;
+    var t=src.__gvt||0,H=h*1.12*esc,W=a.fw*H/a.fh,sq=1+Math.sin(t*2.4)*.012,now=performance.now();
+    /* esquiva en curso (salto de lado, voltereta, dash): progreso 0..1 */
+    var dg=null;if(hero&&w===18&&g.globalAlpha>.99){try{if(!town&&DUN.p.dg&&DUN.p.dash>0)dg={k:DUN.p.dg.k,pr:1-DUN.p.dash/DUN.p.dg.dur};else if(town&&S.hero.dg&&S.hero.dg.t0)dg={k:S.hero.dg.k,pr:(Date.now()-S.hero.dg.t0)/S.hero.dg.dur}}catch(e){}if(dg&&!(dg.pr>=0&&dg.pr<1))dg=null}
+    var main=hero&&w===18&&g.globalAlpha>.99&&!rot&&!dg,walk=main&&(lean===.07||lean===.24),run=lean===.24;
+    if(main){var dt=Math.min(.1,Math.max(0,(now-(GVW.last||now))/1000));GVW.last=now;GVW.mvA+=((walk?1:0)-GVW.mvA)*Math.min(1,dt*12);if(walk)GVW.ph+=dt*(run?15:10.5);
+      var hp=null;try{hp=town?S.hero.hp:aHp()}catch(e){}if(GVW.hp!=null&&hp!=null&&hp<GVW.hp-.5)GVW.hurt=.28;GVW.hp=hp;if(GVW.hurt>0)GVW.hurt-=dt}
+    g.save();g.translate(Math.round(x),Math.round(y));if(rot){g.translate(0,-H/2);g.rotate(rot);g.translate(0,H/2)}if(flip)g.scale(-1,1);if(lean)g.transform(1,0,-lean,1,0,0);
+    g.imageSmoothingEnabled=false;
+    if(dg){/* salto: se estira al subir, encoge las piernas en el aire y se aplasta al caer */var pr=dg.pr,ar=Math.sin(pr*Math.PI),dsx=1,dsy=1;
+      if(dg.k==='dash'){dsx=1.12;dsy=.92}else if(pr<.15){var q=pr/.15;dsy=1+.14*q;dsx=1-.08*q}else if(pr>.82){var q2=(pr-.82)/.18;dsy=1-.16*Math.sin(q2*Math.PI);dsx=1+.12*Math.sin(q2*Math.PI)}else{dsy=1.06;dsx=.97}
+      var Wd=W*dsx,Hd=H*dsy,Ld=.8,s0=Math.round(a.fh*Ld),tuck=(dg.k==='hopL'||dg.k==='hopR'||dg.k==='back')?ar*2.2:0;
+      gvBack(g,Wd,Hd,0,0);g.drawImage(im,0,s0,a.fw,a.fh-s0,-Wd/2,-Hd*(1-Ld)-tuck,Wd,Hd*(1-Ld));g.drawImage(im,0,0,a.fw,s0+1,-Wd/2,-Hd,Wd,Hd*Ld+Hd/a.fh);g.restore();return}
+    if(!main){g.drawImage(im,0,0,a.fw,a.fh,-W/2,-H*sq,W,H*sq);g.restore();return}
+    var m=GVW.mvA,s=Math.sin(GVW.ph),c=Math.cos(GVW.ph),sx=1,sy=sq,ox=0;
+    if(GVW.hurt>0){var kh=GVW.hurt/.28;sx=1+.12*kh;sy=1-.1*kh;ox=-2*kh+(Math.random()-.5)*2*kh}
+    else if(typeof WSW!=='undefined'&&WSW&&WSW.k!=='__held'&&WSW.t0&&now-WSW.t0<WSW.dur){var e=(now-WSW.t0)/WSW.dur,ss=Math.sin(e*Math.PI);sx=1+.08*ss;sy=sq*(1-.06*ss);ox=2.5*ss}
+    var Wb=W*sx,Hb=H*sy,top=-Hb;
+    if(m<.02){gvBack(g,Wb,Hb,0,ox);g.drawImage(im,0,0,a.fw,a.fh,ox-Wb/2,top,Wb,Hb);g.restore();return}
+    var L=.8,sy0=Math.round(a.fh*L),legTop=top+Hb*L,lh=Hb-Hb*L,hw=Math.floor(a.fw/2);
+    var str=(run?2.6:1.7)*m,lift=(run?2.8:1.9)*m,bob=-Math.abs(c)*(run?1.5:.9)*m;
+    var lxL=s*str,lxR=-s*str,lyL=-Math.max(0,c)*lift,lyR=-Math.max(0,-c)*lift;
+    /* las piernas empiezan unas filas más arriba (quedan tapadas por el cuerpo) para que no se abra una raya al subir */
+    var ov=Math.round(a.fh*.035),py=Hb/a.fh;
+    gvBack(g,Wb,Hb,bob,ox);
+    g.drawImage(im,0,sy0-ov,hw,a.fh-sy0+ov,ox-Wb/2+lxL,legTop-ov*py+lyL,Wb*hw/a.fw+.6,lh+ov*py);
+    g.drawImage(im,hw,sy0-ov,a.fw-hw,a.fh-sy0+ov,ox-Wb/2+Wb*hw/a.fw+lxR,legTop-ov*py+lyR,Wb*(a.fw-hw)/a.fw,lh+ov*py);
+    g.save();g.translate(ox,legTop+bob);g.rotate(s*.03*m*(run?1.5:1));g.drawImage(im,0,0,a.fw,sy0+1,-Wb/2,-Hb*L,Wb,Hb*L+Hb/a.fh);g.restore();
+    g.restore()}}
 
   /* aldeanos: cada combinación de ropa y pelo cae siempre en el mismo aldeano de la hoja 2 */
   var ALD=['aldeano/0_0','aldeano/0_1','aldeano/0_2','aldeano/0_3','aldeano/0_4','aldeano/0_5','aldeano/0_6','aldeano/1_0','aldeano/1_1','aldeano/1_2','aldeano/1_3','aldeano/1_4','aldeano/1_5','aldeano/1_6'];

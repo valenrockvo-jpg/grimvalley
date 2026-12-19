@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Resultados del 19 de diciembre (build 29, `2.0.0-beta6-navidad26`)
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Capturas con zoom en la Mazmorra 1: piernas alternadas sin raya entre cuerpo y piernas; saltos con estirón y aplaste; bastón, hacha y pico de madera en la espalda con la espada en la mano. En el pueblo P1 queda del tamaño de los aldeanos.
+- No probado: cómo se ve la mano con el arma con P1 más chico en el pueblo (posición pensada para el tamaño anterior), ni la espalda con todas las combinaciones de armas.
+
 ## Resultados del 18 de diciembre (build 28, `2.0.0-beta6-navidad25`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto).
 - Sonda: 6 veces la I con P1 junto a un aldeano: siempre esquiva, nunca abre la ventana de hablar.
