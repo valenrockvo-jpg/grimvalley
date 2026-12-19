@@ -9447,7 +9447,7 @@ DECOD.lifelayer=function(g,x,y,t){var D=DUN;if(!D||!D.life)return;D.life.a.forEa
     if(a>=1&&!F.dust){F.dust=1;try{fxw(X+8+F.dir*16,Y+12,14,'rgba(200,190,170,.9)',{v:40,a:Math.PI,sp:6.28,flat:1,l:.8,s:2.5,r:18});fxw(X+8,Y,10,'#3a7a3a',{v:30,up:20,g:60,l:1,s:2,r:12})}catch(x){__gvE(x)}}return true})};
 /* aves y clima por encima de todo (antes de la oscuridad de las cuevas) */
 function lifePost(g,t){var D=DUN,G=D&&D.g;if(!G||!G.ow||D.hub||(G.mw&&G.mw.L>0))return;var L=D.life,p=D.p;
-  if(L)L.b.forEach(function(b){for(var i=0;i<b.n;i++){var bx=Math.round(b.x+i*9*(b.vx>0?-1:1)),by=Math.round(b.y+(i%2)*6),wf=Math.sin(b.ph+i)>0;g.globalAlpha=.25;R(g,bx-2,by+38,5,1,'#000');g.globalAlpha=1;R(g,bx-1,by,3,1,'#2a2733');R(g,bx-3,by-(wf?2:0),2,1,'#2a2733');R(g,bx+2,by-(wf?2:0),2,1,'#2a2733')}});
+  if(L)L.b.forEach(function(b){for(var i=0;i<b.n;i++){var bx=Math.round(b.x+i*9*(b.vx>0?-1:1)),by=Math.round(b.y+(i%2)*6),wf=Math.sin(b.ph+i)>0;g.globalAlpha=.2;R(g,bx-3,by+38,7,1,'#000');R(g,bx-1,by+39,3,1,'#000');g.globalAlpha=1;/* build 36: aves con alas en V que aletean (antes rayitas) */var fp=Math.sin(b.ph*1.3+i*1.7),wu=fp>.35?-2:fp<-.35?1:-1,dr=b.vx>0?1:-1;R(g,bx-1,by,3,1,'#1d1824');R(g,bx+dr*2,by-1,1,1,'#1d1824');R(g,bx-dr*2,by+1,1,1,'#1d1824');R(g,bx-2,by+wu*.5|0,1,1,'#2a2433');R(g,bx+2,by+wu*.5|0,1,1,'#2a2433');R(g,bx-3,by+wu,1,1,'#2a2433');R(g,bx+3,by+wu,1,1,'#2a2433');if(wu<0){R(g,bx-4,by+wu-1,1,1,'#3a3346');R(g,bx+4,by+wu-1,1,1,'#3a3346')}else{R(g,bx-1,by+1,3,1,'#4a4458')}}});
   var tx=Math.floor(p.x/16),ty=Math.floor(p.y/16),bi=lifeBiome(G,Math.max(0,Math.min(G.W-1,tx)),Math.max(0,Math.min(G.H-1,ty)));if(bi===5)bi=0;else if(bi===6)bi=2;
   var n=bi===3?70:bi===4?40:bi===0?14:bi===2?18:10;for(var i=0;i<n;i++){var s1=((i*977+13)%1000)/1000,s2=((i*631+71)%1000)/1000,W=560,H=360,xx,yy;
     if(bi===3){xx=p.x-W/2+((s1*W+t*(10+i%5*4)+Math.sin(t+i)*8)%W+W)%W;yy=p.y-H/2+((s2*H+t*(26+i%7*5))%H+H)%H;R(g,Math.round(xx),Math.round(yy),i%4?1:2,i%4?1:2,'#ffffff')}
@@ -10654,7 +10654,7 @@ if(typeof BKADV!=='undefined')BKADV.__kit=['🎁',function(){openWin('kit')}];
 try{Object.assign(I18N_EN,{"Extras": "Extras", "Logros, estadísticas, grimorio, opiniones, clima, créditos y más.": "Achievements, stats, grimoire, opinions, weather, credits and more.", "Controles": "Controls", "Controles (teclas)": "Controls (keys)", "Ver y cambiar teclas": "View and change keys", "Mando": "Controller", "Toca un botón y pulsa la tecla nueva. Si otra acción ya la usaba, se intercambian. Las flechas siempre sirven para moverte por los menús (Enter pulsa, Retroceso vuelve).": "Tap a button and press the new key. If another action used it, they swap. Arrows always move through menus (Enter presses, Backspace goes back).", "Movimiento": "Movement", "Combate": "Combat", "Barra rápida": "Quick bar", "Menús": "Menus", "Pueblo y cámara": "Village and camera", "Arriba": "Up", "Izquierda": "Left", "Abajo": "Down", "Derecha": "Right", "Correr / embestida": "Run / dash", "Rueda de habilidades": "Ability wheel", "Cambiar de arma": "Switch weapon", "Interactuar (hablar, abrir, pescar, comer…)": "Interact (talk, open, fish, eat…)", "Casilla": "Slot", "Libro (todos los menús)": "Book (all menus)", "Volver / pausa": "Back / pause", "Recolectar todo (pueblo)": "Collect all (village)", "Velocidad del tiempo (pueblo)": "Time speed (village)", "Reparar todo (pueblo)": "Repair all (village)", "Cámara sigue a P1 (pueblo)": "Camera follows P1 (village)", "Acercar cámara": "Zoom in", "Alejar cámara": "Zoom out", "Volver a las teclas de siempre": "Back to default keys", "Pulsa una tecla…": "Press a key…", "Tecla guardada:": "Key saved:", "Teclas de siempre.": "Default keys.", "Kit de aventurero": "Adventurer kit", "Todo lo necesario para tu primera aventura en los mundos abiertos.": "Everything you need for your first adventure in the open worlds.", "El hambre y la sed solo bajan en los mundos abiertos (los 5 mapas y el Mundo Infinito). En el pueblo y en las mazmorras no.": "Hunger and thirst only drop in the open worlds (the 5 maps and the Infinite World). Not in the village or dungeons.", "¡A la aventura!": "To adventure!", "Madera": "Wood", "Piedra": "Stone", "Hierro": "Iron", "Libro": "Book"});TRX=null;if(TRC&&TRC.clear)TRC.clear()}catch(e){__gvE(e)}
 
 /* ================= 1.0 · W1: ESTABILIDAD Y GUARDADO PROFESIONAL ================= */
-var GV_VERSION='2.0.0-beta6-navidad32 · La Cadena Perpetua',GV_SAVEFMT=5;
+var GV_VERSION='2.0.0-beta6-navidad33 · La Cadena Perpetua',GV_SAVEFMT=5;
 /* --- visor del registro de errores --- */
 function errlogHTML(){var L=GVERR.list.slice().sort(function(a,b){return b.t-a.t}),x='<p class="muted">Errores que el juego atrapó sin cerrarse. Si algo raro pasa, copia esto y mándalo. Versión '+GV_VERSION+'.</p><p class="note">🐞 Para reportar un error: toca «📋 Copiar» y manda el texto contando qué estabas haciendo cuando pasó (y una captura si puedes).</p>';
   x+=L.length?'<ul class="list errl">'+L.slice(0,80).map(function(e){return'<li><b>'+esc(e.m)+'</b><small>'+esc(e.at)+' · '+e.c+'× · '+new Date(e.t).toLocaleTimeString()+'</small></li>'}).join('')+'</ul>':'<p class="note">✅ No hubo errores en esta sesión.</p>';
@@ -11018,7 +11018,8 @@ function yVolTree(g,x,y){R(g,x+3,y+14,10,2,'rgba(0,0,0,.35)');R(g,x+7,y+2,3,13,'
   yGDraw(g,'g',bk,Math.floor(h*24),X,Y);
   /* orilla como en la aldea */
   var B2=yPalOf(bk);function wat(q){return q===4||q===5}if(x>0&&wat(O.K[i-1]))R(g,X,Y,3,16,B2.shore);if(wat(O.K[i+1]))R(g,X+13,Y,3,16,B2.shore);if(y>0&&wat(O.K[i-G.W]))R(g,X,Y,16,3,B2.shore);if(wat(O.K[i+G.W]))R(g,X,Y+13,16,3,B2.shore);
-  if(k===1){var P=OWM[bk]?OWM[bk].pal:OWM[0].pal,Wd=G.W,lp=x>0&&O.K[i-1]===1,rp=O.K[i+1]===1,upp=y>0&&O.K[i-Wd]===1,dp=O.K[i+Wd]===1,pc=yPathC(bk);R(g,X+3,Y+3,10,10,pc[0]);if(lp)R(g,X,Y+3,3,10,pc[0]);if(rp)R(g,X+13,Y+3,3,10,pc[0]);if(upp)R(g,X+3,Y,10,3,pc[0]);if(dp)R(g,X+3,Y+13,10,3,pc[0]);if(h<.5)R(g,X+4+Math.floor(h2*7),Y+4+Math.floor(h*7),2,2,pc[1]);if(h2>.75)R(g,X+9,Y+10,1,1,pc[1]);return}
+  if(k===1){var P=OWM[bk]?OWM[bk].pal:OWM[0].pal,Wd=G.W,lp=x>0&&O.K[i-1]===1,rp=O.K[i+1]===1,upp=y>0&&O.K[i-Wd]===1,dp=O.K[i+Wd]===1,pc=yPathC(bk);/* build 36: sendero con empedrado teñido y borde suave (antes cuadrados planos) */if(typeof gvSuelo==='function'){var rs=[[3,3,10,10]];if(lp)rs.push([0,3,3,10]);if(rp)rs.push([13,3,3,10]);if(upp)rs.push([3,0,10,3]);if(dp)rs.push([3,13,10,3]);g.save();g.beginPath();for(var ri=0;ri<rs.length;ri++)g.rect(X+rs[ri][0],Y+rs[ri][1],rs[ri][2],rs[ri][3]);g.clip();var okp=gvSuelo(g,X,Y,'suelo/piedra',pc[0],.85);if(okp){g.globalAlpha=.5;g.fillStyle=pc[0];g.fillRect(X,Y,16,16)}g.restore();g.globalAlpha=1;
+    if(okp){g.globalAlpha=.45;var ec=pc[1];if(!upp)R(g,X+3,Y+3,10,1,ec);if(!dp)R(g,X+3,Y+12,10,1,ec);if(!lp)R(g,X+3,Y+3,1,10,ec);if(!rp)R(g,X+12,Y+3,1,10,ec);if(lp){R(g,X,Y+3,3,1,ec);R(g,X,Y+12,3,1,ec)}if(rp){R(g,X+13,Y+3,3,1,ec);R(g,X+13,Y+12,3,1,ec)}if(upp){R(g,X+3,Y,1,3,ec);R(g,X+12,Y,1,3,ec)}if(dp){R(g,X+3,Y+13,1,3,ec);R(g,X+12,Y+13,1,3,ec)}g.globalAlpha=1;return}}R(g,X+3,Y+3,10,10,pc[0]);if(lp)R(g,X,Y+3,3,10,pc[0]);if(rp)R(g,X+13,Y+3,3,10,pc[0]);if(upp)R(g,X+3,Y,10,3,pc[0]);if(dp)R(g,X+3,Y+13,10,3,pc[0]);if(h<.5)R(g,X+4+Math.floor(h2*7),Y+4+Math.floor(h*7),2,2,pc[1]);if(h2>.75)R(g,X+9,Y+10,1,1,pc[1]);return}
   if(k===0){var nwat=wat(O.K[i+1])||(x>0&&wat(O.K[i-1]))||wat(O.K[i+G.W])||(y>0&&wat(O.K[i-G.W]));if(nwat&&h2<.22&&(bk===0||bk===2||bk===5||bk===6)){yDI(g,ySpr('rd'+bk,function(q,a,b){reeds(q,a,b)}),X-12,Y-26)}return}
   var calm=OPT.calm,wind=calm?0:Math.sin(t*.5)*1.2+Math.sin(t*1.3)*.6,sw=calm?0:Math.max(-3,Math.min(3,Math.round(Math.sin(t*1.8+x*.71+y*.37)*1.4+wind)));
   if(k===2){if(bk===1){yDrawSway(g,ySpr('palm',function(q,a,b){palm(q,a,b)}),X-12,Y-26,t,x,y,calm)}else if(bk===2){yDrawSway(g,ySpr('willow',function(q,a,b){willow(q,a,b)}),X-12,Y-26,t,x,y,calm)}else if(bk===4){yDI(g,ySpr('vtree',function(q,a,b){yVolTree(q,a,b)}),X-12,Y-24)}
@@ -11080,7 +11081,10 @@ function yAmbTick(dt){var D=DUN,G=D&&D.g;if(!G||!G.ow||D.hub||(G.mw&&G.mw.L>0)){
     else if(q.vx!=null){q.x+=q.vx*dt;q.y+=(q.vy||0)*dt}return true})}
 setInterval(function(){try{yAmbTick(.05)}catch(e){__gvE(e)}},50);
 function yAmbDraw(g,t){YAMB.forEach(function(q){var a=Math.min(1,q.t*3,(q.l-q.t)*2);g.globalAlpha=a;
-  if(q.k==='bfly'){var w=Math.sin(q.ph)>0?2:1,x=Math.round(q.x),y=Math.round(q.y-6);R(g,x-w,y,w,2,q.c);R(g,x+1,y,w,2,q.c);R(g,x,y,1,2,'#0b0910')}
+  if(q.k==='bfly'){/* build 36: mariposa con alas de arriba y abajo, tono oscuro, cuerpo y sombra (antes dos rectangulitos) */var fo=Math.sin(q.ph),x=Math.round(q.x),y=Math.round(q.y-6+Math.sin(q.ph*.37)*1.5),ga=g.globalAlpha;g.globalAlpha=ga*.18;R(g,x-2,y+8,5,1,'#000');g.globalAlpha=ga;
+    if(fo>.2){R(g,x-3,y-1,2,2,q.c);R(g,x+2,y-1,2,2,q.c);R(g,x-2,y+1,1,1,q.c);R(g,x+2,y+1,1,1,q.c);R(g,x-3,y-1,1,1,'rgba(0,0,0,.35)');R(g,x+3,y-1,1,1,'rgba(0,0,0,.35)');R(g,x-1,y,1,1,'rgba(255,255,255,.55)');R(g,x+1,y,1,1,'rgba(255,255,255,.55)')}
+    else if(fo>-.5){R(g,x-2,y-1,1,2,q.c);R(g,x+1,y-1,1,2,q.c);R(g,x-1,y+1,1,1,q.c);R(g,x+1,y+1,1,1,q.c)}
+    else{R(g,x-1,y-2,1,2,q.c);R(g,x+1,y-2,1,2,q.c)}R(g,x,y-1,1,3,'#1a1420');R(g,x,y-2,1,1,'#3a2e3a')}
   else if(q.k==='fly'){var gl=.5+.5*Math.sin(q.t*5+q.ph*3);g.globalAlpha=a*gl*.35;R(g,Math.round(q.x)-2,Math.round(q.y)-2,5,5,q.c);g.globalAlpha=a*gl;R(g,Math.round(q.x),Math.round(q.y),1,1,'#ffffff')}
   else if(q.k==='fish'){var p=q.t/q.l,hy=Math.sin(p*Math.PI)*9,x2=Math.round(q.x-6+p*12);if(p<.92)R(g,x2-2,Math.round(q.y-hy)-1,5,2,'#cfd8e0');R(g,Math.round(q.x)-4+Math.round(p*3),Math.round(q.y)+1,8-Math.round(p*4),1,'rgba(255,255,255,.5)')}
   else R(g,Math.round(q.x),Math.round(q.y),q.k==='leaf'?2:1,1,q.c)});g.globalAlpha=1}
@@ -13830,7 +13834,13 @@ var GVVISOR=(function(){var el=null,raf=0,ST={cat:'enemigo',k:null,anim:'idle',d
     var B=yPalOf(bk),rk=bk===1||bk===3||bk===4,ok=kind==='g'?gvSuelo(g,X,Y,'suelo/pasto',B.gr[1],bk===0?.3:rk?1:.6):gvSuelo(g,X,Y,'suelo/agua',(B.water||[])[0],.45);if(!ok)return oYG.apply(this,arguments);
     if(rk&&kind==='g'){g.globalAlpha=.72;g.fillStyle=B.gr[1];g.fillRect(X,Y,16,16);g.globalAlpha=1}
     var key=kind+bk+':'+v;if(!YGOPS[key]){oYG.call(this,{set fillStyle(c){},fillRect:function(){}},kind,bk,v,0,0)}var ops=YGOPS[key]||[];
-    for(var n=0;n<ops.length;n++){var o=ops[n];if(o[2]>=16&&o[3]>=16)continue;g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],o[3])}}}
+    for(var n=0;n<ops.length;n++){var o=ops[n];if(o[2]>=16&&o[3]>=16)continue;
+      /* build 36: ondas del suelo suaves (antes rayas oscuras) y flores en cruz con centro y sombra (antes cuadraditos de 2x2) */
+      if(kind==='g'&&o[3]===1&&o[2]>=8){g.globalAlpha=.22;g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],1);g.globalAlpha=.12;g.fillRect(X+o[0]+1,Y+o[1]+1,o[2]-2,1);g.globalAlpha=1;continue}
+      if(kind==='g'&&o[4]==='#f0e0ff'&&o[2]===1)continue;
+      if(kind==='g'&&o[2]===2&&o[3]===2){var fx=X+o[0],fy=Y+o[1];g.globalAlpha=.3;g.fillStyle='#000';g.fillRect(fx,fy+3,3,1);g.globalAlpha=1;g.fillStyle='#3f6b2e';g.fillRect(fx+1,fy+2,1,2);
+        g.fillStyle=o[4];g.fillRect(fx+1,fy,1,1);g.fillRect(fx,fy+1,1,1);g.fillRect(fx+2,fy+1,1,1);g.fillStyle='#fff2b0';g.fillRect(fx+1,fy+1,1,1);continue}
+      g.fillStyle=o[4];g.fillRect(X+o[0],Y+o[1],o[2],o[3])}}}
 
   /* build 33: portal de vuelta al pueblo (mundos abiertos y mazmorras) con el arco de piedra de la hoja de edificios; el remolino se ve dentro del arco */
   if(typeof DECOD!=='undefined'&&DECOD.mzret){var oMr=DECOD.mzret;DECOD.mzret=function(g,x,y,t){var a=GVART.get('edif/portal'),im=a&&GVART.img('edif/portal');if(!im||!im.complete||!im.naturalWidth)return oMr.apply(this,arguments);
@@ -13858,6 +13868,22 @@ var GVVISOR=(function(){var el=null,raf=0,ST={cat:'enemigo',k:null,anim:'idle',d
       g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x,y+1,CMP[k][1]*.4,2,0,0,6.283);g.fill();if(!dW(g,CMP[k][0],x,y,CMP[k][1]))return od.apply(this,arguments);
       if(k==='owfire'){var f=.6+.25*Math.sin(t*9+x)+.15*Math.sin(t*23);g.save();g.globalCompositeOperation='lighter';var gr=g.createRadialGradient(x,y-6,1,x,y-6,20);gr.addColorStop(0,'rgba(255,150,60,'+(.32*f).toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-20,y-26,40,40);g.restore()}
       else if(k==='owfont'){g.save();g.globalAlpha=.18+.1*Math.sin(t*2);g.fillStyle='#7ac0f0';g.beginPath();g.ellipse(x,y-8,14,10,0,0,6.283);g.fill();g.restore()}}})}
+  /* build 36: calaveras del suelo (owskull) re-dibujadas a mano con contorno, luz y sombra, y un hueso cruzado */
+  if(typeof DECOD!=='undefined'&&typeof DECOD.owskull==='function'){var oSk=DECOD.owskull,SKM=[
+    '...oooo.....',
+    '..owwwwo....',
+    '.owwwwwso...',
+    '.owddwdds...',
+    '.owddwddso..',
+    '..owwnwso...',
+    'oo.owtwo.oo.',
+    'owoosssoobwo',
+    '.oobbbbbbbo.',
+    'owo.oooo.owo',
+    'oo.......oo.'],SKC={o:'#221c1a',w:'#ece4cc',s:'#b3a68c',d:'#0b0910',n:'#5a4f44',t:'#d8cfb6',b:'#d6cbb0'};
+    DECOD.owskull=function(g,x,y,t){if(GVART.bypass)return oSk.apply(this,arguments);try{var fl=((x*7+y*3)&1)?1:0,x0=Math.round(x)-6,y0=Math.round(y)-8;
+      g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y+2,7,2,0,0,6.283);g.fill();
+      for(var r=0;r<SKM.length;r++){var L=SKM[r];for(var c=0;c<L.length;c++){var ch=L[fl?L.length-1-c:c];if(ch!=='.')R(g,x0+c,y0+r,1,1,SKC[ch])}}}catch(e){return oSk.apply(this,arguments)}}}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;

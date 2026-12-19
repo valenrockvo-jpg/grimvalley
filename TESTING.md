@@ -10,7 +10,7 @@
 - Sensación al jugar con mando.
 
 ## Resultados del 19 de diciembre (build 36, `2.0.0-beta6-navidad33`)
-- SUITE_PENDIENTE
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Capturas: calavera vieja contra la nueva con zoom; Desierto de las Cenizas con las calaveras junto al cofre del jefe, el sendero empedrado y los pájaros nuevos; las 5 mariposas en sus tres poses de aleteo dibujadas aparte.
 - No probado: senderos y flores de los otros biomas en captura (usan la misma regla), vista de celular de los mundos abiertos.
 
