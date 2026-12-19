@@ -2,6 +2,11 @@
 
 El historial de versiones anteriores a la 2.0.0-beta6 está en `docs/GRIMVALLEY_CHANGELOG.md`.
 
+## Build 35 · 2.0.0-beta6-navidad32 (19 dic 2026)
+
+- Campamentos de los mundos abiertos: carpa, fogata (con su resplandor) y fuente con los dibujos de la hoja de edificios. Las calaveras del suelo siguen con el dibujo simple.
+- Mundos abiertos: las montañas usan la textura de roca del arte nuevo teñida con el color de cada bioma (antes, bloques lisos con motas), y sus vetas de mineral usan los mismos dibujos de vetas que las mazmorras.
+
 ## Build 34 · 2.0.0-beta6-navidad31 (19 dic 2026)
 
 - Objetos de los acertijos de las zonas (mecanismo, tablón, atril, entrada, puerta, placa, válvula, espejo, brasero, etc.) con el mismo re-pintado que los muebles: contorno oscuro, luz y sombra. Las letras de las placas se siguen escribiendo nítidas, aparte.

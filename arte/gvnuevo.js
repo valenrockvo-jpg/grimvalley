@@ -168,6 +168,13 @@
             if(gold&&eT&&eL&&ix<2&&iy<2)f+=.35}
           od[q]=Math.max(0,Math.min(255,r*f));od[q+1]=Math.max(0,Math.min(255,gg*f));od[q+2]=Math.max(0,Math.min(255,b*f));od[q+3]=a}}
       oc.putImageData(out,0,0);return o};
+    /* re-pintado genérico de un lienzo de trabajo: recorta, cachea por contenido y devuelve {cv,x0,y0,w,h} */
+    GVFURN.up=function(SG,W,H,g,pref,cache){var im=SG.getImageData(0,0,W,H),d=im.data,hh=2166136261,x0=W,y0=H,x1=-1,y1=-1;
+      for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++){var j=(yy*W+xx)*4;if(d[j+3]>3){d[j+3]=d[j+3]>160?d[j+3]:(d[j+3]&0xf0);if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;hh=Math.imul(hh^(j+d[j]*7+d[j+1]*131+d[j+2]*1031+d[j+3]*7919),16777619)}}
+      if(x1<0)return null;x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(W-1,x1+1);y1=Math.min(H-1,y1+1);
+      var D=Math.max(2,Math.min(6,Math.round(g.getTransform().a)||2)),key=pref+'|'+(hh>>>0)+'|'+D,c=cache.get(key);
+      if(c){cache.delete(key);cache.set(key,c);return c}var w2=x1-x0+1,h2=y1-y0+1,sub=new Uint8ClampedArray(w2*h2*4);for(var r2=0;r2<h2;r2++)sub.set(d.subarray(((y0+r2)*W+x0)*4,((y0+r2)*W+x1+1)*4),r2*w2*4);
+      c={cv:fup(sub,w2,h2,D),x0:x0,y0:y0,w:w2,h:h2};cache.set(key,c);if(cache.size>200)cache.delete(cache.keys().next().value);return c};
     Object.keys(FURN).forEach(function(k){var F=FURN[k],od0=F.d;if(typeof od0!=='function')return;F.d=function(g,x,y,t,o){if(!GVFURN.on||!g.getTransform)return od0.apply(this,arguments);
       try{var W=F.w+MX*2,H=F.h+MT+8;if(FS.width<W||FS.height<H){FS.width=Math.max(FS.width,W);FS.height=Math.max(FS.height,H)}
         FG.setTransform(1,0,0,1,0,0);FG.globalAlpha=1;FG.globalCompositeOperation='source-over';FG.clearRect(0,0,FS.width,FS.height);od0.call(this,FG,MX+(x&7),MT,t,o);
@@ -199,7 +206,9 @@
 
   /* build 33: piso de los mundos abiertos con las mismas texturas que el pueblo (pasto y agua teñidos con la paleta del bioma).
      Se reemplaza solo el relleno de fondo de cada baldosa; las motas, matas y flores se siguen dibujando encima. */
-  if(typeof yGDraw==='function'&&typeof gvSuelo==='function'&&typeof yPalOf==='function'){var oYG=yGDraw;yGDraw=function(g,kind,bk,v,X,Y){if((kind!=='g'&&kind!=='w')||GVART.bypass)return oYG.apply(this,arguments);
+  if(typeof yGDraw==='function'&&typeof gvSuelo==='function'&&typeof yPalOf==='function'){var oYG=yGDraw;yGDraw=function(g,kind,bk,v,X,Y){if((kind!=='g'&&kind!=='w'&&kind!=='m')||GVART.bypass)return oYG.apply(this,arguments);
+    /* build 35: montañas con la textura de roca teñida con su color */
+    if(kind==='m'){var MC=(typeof YMT!=='undefined'&&(YMT[bk]||YMT[0]))||null;if(!MC||!gvSuelo(g,X,Y,'suelo/roca',MC[0][1],.85))return oYG.apply(this,arguments);g.globalAlpha=.5;g.fillStyle=MC[0][1];g.fillRect(X,Y,16,16);g.globalAlpha=1;return}
     var B=yPalOf(bk),rk=bk===1||bk===3||bk===4,ok=kind==='g'?gvSuelo(g,X,Y,'suelo/pasto',B.gr[1],bk===0?.3:rk?1:.6):gvSuelo(g,X,Y,'suelo/agua',(B.water||[])[0],.45);if(!ok)return oYG.apply(this,arguments);
     if(rk&&kind==='g'){g.globalAlpha=.72;g.fillStyle=B.gr[1];g.fillRect(X,Y,16,16);g.globalAlpha=1}
     var key=kind+bk+':'+v;if(!YGOPS[key]){oYG.call(this,{set fillStyle(c){},fillRect:function(){}},kind,bk,v,0,0)}var ops=YGOPS[key]||[];
@@ -213,6 +222,24 @@
     for(var k=0;k<34;k++){var f=k/34,an=t*2.6+f*13,r2=(rr-1)*f;g.fillStyle=f<.3?'#eafffb':f<.65?'#7fe3d4':'#7a4ad0';g.fillRect(Math.round(cx+Math.cos(an)*r2),Math.round(cy+Math.sin(an)*r2*1.05),1.5,1.5)}
     g.imageSmoothingEnabled=true;g.drawImage(im,0,0,a.fw,a.fh,X0,Y0,w,h);g.imageSmoothingEnabled=false;
     g.fillStyle='#e8e2d0';g.font='bold 7px sans-serif';g.textAlign='center';g.fillText((typeof tr==='function'?tr('Pueblo'):'Pueblo'),x,Y0-3)}}
+
+  /* build 34: objetos de los acertijos de las zonas (mecanismo, tablón, atril, puerta, placa, válvula, espejo, brasero…) con el mismo
+     re-pintado que los muebles: contorno oscuro, luz y sombra por pieza. El texto (letras de las placas) se escribe aparte, nítido. */
+  if(typeof zDrawO==='function'&&window.GVFURN&&GVFURN.up){var oZd=zDrawO,ZS=document.createElement('canvas'),ZG=ZS.getContext('2d',{willReadFrequently:true}),ZC=new Map(),ZW=96,ZH=96,AX=48,AY=72;ZS.width=ZW;ZS.height=ZH;
+    zDrawO=function(g,ob,t){if(!GVFURN.on||!g.getTransform||(typeof GVART!=='undefined'&&GVART.bypass))return oZd.apply(this,arguments);
+      try{var x=Math.round(ob.x),y=Math.round(ob.y),txt=[];ZG.setTransform(1,0,0,1,0,0);ZG.globalAlpha=1;ZG.globalCompositeOperation='source-over';ZG.clearRect(0,0,ZW,ZH);
+        ZG.fillText=function(s,a,b){txt.push([s,a-AX+x,b-AY+y,ZG.font,ZG.fillStyle,ZG.textAlign,ZG.globalAlpha])};ZG.strokeText=function(){};
+        var o2=Object.create(ob);o2.x=AX+(ob.x-x);o2.y=AY+(ob.y-y);oZd.call(this,ZG,o2,t);
+        var r=GVFURN.up(ZG,ZW,ZH,g,'z'+ob.k,ZC);if(r)g.drawImage(r.cv,x-AX+r.x0,y-AY+r.y0,r.w,r.h);
+        for(var i=0;i<txt.length;i++){var q=txt[i];g.save();g.font=q[3];g.fillStyle=q[4];g.textAlign=q[5];g.globalAlpha=q[6];g.fillText(q[0],q[1],q[2]);g.restore()}}catch(e){return oZd.apply(this,arguments)}}}
+
+  /* build 35: campamentos de los mundos abiertos con dibujos de la hoja de edificios: carpa, fogata, fuente y calavera */
+  if(typeof DECOD!=='undefined'){var dW=function(g,k,x,y,w){var a=GVART.get(k),im=a&&GVART.img(k);if(!im||!im.complete||!im.naturalWidth)return false;var h=a.fh*w/a.fw;g.imageSmoothingEnabled=true;g.drawImage(im,0,0,a.fw,a.fh,Math.round(x-w/2),Math.round(y-h+2),w,h);g.imageSmoothingEnabled=false;return true};
+    var CMP={owtent:['edif/tent',26],owfire:['edif/bonfire',18],owfont:['edif/fountain',26]};
+    Object.keys(CMP).forEach(function(k){var od=DECOD[k];if(typeof od!=='function')return;DECOD[k]=function(g,x,y,t){if(GVART.bypass)return od.apply(this,arguments);
+      g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x,y+1,CMP[k][1]*.4,2,0,0,6.283);g.fill();if(!dW(g,CMP[k][0],x,y,CMP[k][1]))return od.apply(this,arguments);
+      if(k==='owfire'){var f=.6+.25*Math.sin(t*9+x)+.15*Math.sin(t*23);g.save();g.globalCompositeOperation='lighter';var gr=g.createRadialGradient(x,y-6,1,x,y-6,20);gr.addColorStop(0,'rgba(255,150,60,'+(.32*f).toFixed(3)+')');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(x-20,y-26,40,40);g.restore()}
+      else if(k==='owfont'){g.save();g.globalAlpha=.18+.1*Math.sin(t*2);g.fillStyle='#7ac0f0';g.beginPath();g.ellipse(x,y-8,14,10,0,0,6.283);g.fill();g.restore()}}})}
   /* rebaño de los corrales: ovejas y cabras de la hoja 2 (antes vacas y cabras de píxeles sueltos) */
   if(typeof drawHerd==='function'){var oHe=drawHerd;drawHerd=function(g,b,sx,sy,t){if(!GVART.get('animal/sheep')||!GVART.get('animal/goat'))return oHe.apply(this,arguments);
     var n=Math.min(b.herd||0,6),ph=b.id*1.7,W=(T[b.type].fw||4)*TS,Hh=(T[b.type].fh||3)*TS;for(var i=0;i<n;i++){/* pastan delante del establo (el dibujo nuevo ocupa todo el terreno) */var px=sx+6+(i*(W-12)/Math.max(1,n-1))+Math.round(Math.sin(t*.25+i+ph)*3),py=sy+Hh+1+(i%2)*3,mv=Math.abs(Math.cos(t*.25+i+ph))>.6;

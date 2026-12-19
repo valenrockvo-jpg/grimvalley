@@ -123,5 +123,6 @@ Partidas dañadas (B-27), versión y beta en el inicio, enemigos que rodean pare
 - Build 32 (19 dic): retratos de P1 en alta resolución en la interfaz y tarjetas de consejo con el estilo dorado.
 - Build 33 (19 dic): piso de los mundos abiertos con textura y niños con arte nuevo en los interiores.
 - Build 34 (19 dic): objetos de acertijo re-pintados y vetas nuevas en las rocas sueltas de los mundos abiertos.
+- Build 35 (19 dic): montañas y vetas de montaña con arte nuevo.
 - Antes de publicar, correr también `tTutorial.js` (a 1280 y a 390), `tMundos.js` y `tSolapes.js`.
 - Lo que sigue en pulido: lo que queda de B-22 (arte viejo menor) y B-11 (rendimiento).
