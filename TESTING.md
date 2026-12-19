@@ -10,7 +10,7 @@
 - Sensación al jugar con mando.
 
 ## Resultados del 19 de diciembre (build 40, `2.0.0-beta6-navidad37`)
-- SUITE_PENDIENTE
+- tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Reempaquetar con `--original` deja el HTML idéntico (se comprobó antes de activar el estilo).
 - Capturas: casa, capilla, aldeano y mago (original y sobrio, lado a lado); pueblo completo con el estilo sobrio.
 - No probado: cómo se ven todos los enemigos y jefes uno por uno; que el usuario esté de acuerdo con el nivel de atenuado.
