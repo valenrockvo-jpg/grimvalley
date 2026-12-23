@@ -9,6 +9,11 @@
 - Teléfonos de verdad.
 - Sensación al jugar con mando.
 
+## Revisión del 23 de diciembre (congelación, build 40 `2.0.0-beta6-navidad37`, sin cambios en el juego)
+- Suite completa: tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
+- Entrega: el zip trae solo `Grimvalley.exe`; no hay `.p12` en el repo ni en el historial; no hay scripts con claves; `publicado/grimvalley.html` es idéntico al juego y los sha256 del juego y del .exe coinciden con `publicado/version.json`.
+- No se corrió (la tarea programada del 13 de diciembre lo pedía, pero sus scripts, el bot de historia, el APK y las carpetas de build eran del contenedor anterior y no existen; además la campaña lineal y el APK quedaron fuera por decisión del usuario): bot de los 3 desenlaces, partida larga tLife, rendimiento aud8/tProf contra la beta5, partidas de la beta4 a la beta7, instalación del APK encima.
+
 ## Resultados del 19 de diciembre (build 40, `2.0.0-beta6-navidad37`)
 - tGuardado 0/10 · tMecanicas OK · tOrden 0 · tDanada 0 · tTutorial 0 (1280 y 390) · tVentanas 0 de 54 · tMundos sin errores · tSolapes 0 · tAudit 0 · tIngles 1 («Español», correcto) · tArte 0.
 - Reempaquetar con `--original` deja el HTML idéntico (se comprobó antes de activar el estilo).
